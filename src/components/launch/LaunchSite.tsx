@@ -63,7 +63,7 @@ export default function LaunchSite({
         <p className="preview" role="note">
           Preview: {preview.label}. Sign-ups from this page go to a test list.
           <Link href="/launch-preview/before">Now</Link>
-          <Link href="/launch-preview/first">15 March</Link>
+          <Link href="/launch-preview/first">1 March</Link>
           <Link href="/launch-preview/whole">June</Link>
         </p>
       )}

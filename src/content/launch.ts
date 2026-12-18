@@ -13,7 +13,7 @@
 
 export const OPENS = {
   /** The first stretch, 20 markers, Chipping Campden to Cleeve Hill. Confirmed. */
-  firstStretch: "2027-03-15",
+  firstStretch: "2027-03-01",
   /**
    * The whole Way, all 50 markers. Planning date only: public copy says just
    * "June 2027". Change this if the day moves; the site flips on it.
@@ -282,7 +282,7 @@ export function copyFor(moment: Moment) {
     heroWhen: whole
       ? "Fifty plates, Chipping Campden to Bath"
       : before
-        ? "First plates: Chipping Campden, 15 March 2027"
+        ? "First plates: Chipping Campden, 1 March 2027"
         : "Twenty plates up now, Chipping Campden to Cleeve Hill",
     walkHeading: before
       ? "Twenty plates. The first 22 miles. Walk them here first."
@@ -293,19 +293,19 @@ export function copyFor(moment: Moment) {
     joinHeading: whole
       ? "Fifty plates, Chipping Campden to Bath."
       : before
-        ? "The first twenty plates go up on 15 March 2027."
+        ? "The first twenty plates go up on 1 March 2027."
         : "Twenty plates are on the posts now.",
     joinText: whole
       ? "All the way along the Cotswold Way, on the posts that are already there."
       : before
         ? "Chipping Campden to Cleeve Hill. The rest of the Way, on to Bath, follows in June."
-        : "Chipping Campden to Cleeve Hill, since 15 March. The rest of the Way, on to Bath, follows in June.",
+        : "Chipping Campden to Cleeve Hill, since 1 March. The rest of the Way, on to Bath, follows in June.",
     primaryCta: "Get the stories",
     secondaryCta: before ? "Walk the first stretch" : "Start at Chipping Campden",
     southText: whole
       ? "From Cleeve Hill the Way runs another 80 miles along the edge of the Cotswolds, past Painswick, Dursley and Wotton-under-Edge, to Bath Abbey. Since June all 50 plates are on the trail."
       : "From Cleeve Hill the Way runs another 80 miles along the edge of the Cotswolds, past Painswick, Dursley and Wotton-under-Edge, to Bath Abbey. In June the other 30 plates go up, and all 50 are on the trail.",
-    fullStory: before ? "The full story is on the post from 15 March." : "The full story is on the post: walk up and tap.",
+    fullStory: before ? "The full story is on the post from 1 March." : "The full story is on the post: walk up and tap.",
     paperHeading: whole
       ? "A story from the Cotswold Way, every fortnight."
       : before
@@ -323,7 +323,7 @@ export function copyFor(moment: Moment) {
             when: "From December",
             what: "A story from the first stretch every fortnight: the people and places behind the plates, checked before it's sent.",
           },
-          { when: "14 March", what: "One email the evening before the first stretch opens." },
+          { when: "28 February", what: "One email the evening before the first stretch opens." },
           { when: "June", what: "One email when the whole Way opens." },
         ]
       : whole
@@ -350,13 +350,13 @@ export function copyFor(moment: Moment) {
  * sign-up as the consent record, so bump SIGNUP_CONSENT_VERSION whenever any
  * of them change.
  */
-export const SIGNUP_CONSENT_VERSION = "2026-10-24";
+export const SIGNUP_CONSENT_VERSION = "2026-12-18";
 
 export function signupWordsFor(moment: Moment) {
   return {
     button:
       moment === "before"
-        ? "Pressing the button means we email you a story from the first stretch every fortnight until 15 March, and tell you when each stretch opens. Nothing else unless you tick a box above. Every email has an unsubscribe link."
+        ? "Pressing the button means we email you a story from the first stretch every fortnight until 1 March, and tell you when each stretch opens. Nothing else unless you tick a box above. Every email has an unsubscribe link."
         : moment === "first"
           ? "Pressing the button means we email you a story from further along the Way every fortnight, and tell you when the whole Way opens in June. Nothing else unless you tick a box above. Every email has an unsubscribe link."
           : "Pressing the button means we email you a story from the Cotswold Way every fortnight. Nothing else unless you tick a box above. Every email has an unsubscribe link.",

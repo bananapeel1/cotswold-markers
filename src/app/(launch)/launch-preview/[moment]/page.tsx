@@ -5,12 +5,12 @@ import LaunchSite from "@/components/launch/LaunchSite";
 import { PREVIEW_DAYS, type Moment } from "@/content/launch";
 
 /**
- * Review pages for the homepage's three moments: now, 15 March and June.
+ * Review pages for the homepage's three moments: now, 1 March and June.
  * Only on preview deployments and local runs; the live site 404s them.
  */
 const LABELS: Record<Moment, string> = {
-  before: "the site as it is now, before 15 March",
-  first: "the site from 15 March 2027, when the first stretch opens",
+  before: "the site as it is now, before 1 March",
+  first: "the site from 1 March 2027, when the first stretch opens",
   whole: "the site from June 2027, when the whole Way opens",
 };
 

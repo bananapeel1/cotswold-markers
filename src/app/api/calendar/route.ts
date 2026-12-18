@@ -30,7 +30,7 @@ export async function GET(request: NextRequest) {
   const time = request.nextUrl.searchParams.get("time") ?? "09:30";
   const t = TIME.exec(time);
   if (!DAY.test(day) || Number.isNaN(Date.parse(day)) || !t || day < OPENS.firstStretch || day > "2030-12-31") {
-    return Response.json({ error: "Pick a day from 15 March 2027 and a start time." }, { status: 400 });
+    return Response.json({ error: "Pick a day from 1 March 2027 and a start time." }, { status: 400 });
   }
 
   const start = ukInstant(day, Number(t[1]) * 60 + Number(t[2]));

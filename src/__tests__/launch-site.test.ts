@@ -8,21 +8,21 @@ import { GET as calendar } from "@/app/api/calendar/route";
 describe("which version of the site shows", () => {
   it("switches on the UK date, not UTC", () => {
     // 23:30 UTC on 13 June is already 00:30 on 14 June in British Summer Time
-    expect(ukDate(new Date("2027-03-15T00:30:00Z"))).toBe("2027-03-15");
+    expect(ukDate(new Date("2027-03-01T00:30:00Z"))).toBe("2027-03-01");
     expect(ukDate(new Date("2027-06-13T23:30:00Z"))).toBe("2027-06-14");
   });
 
-  it("opens the first stretch on 15 March and the whole Way on the June date", () => {
+  it("opens the first stretch on 1 March and the whole Way on the June date", () => {
     expect(momentOn("2026-10-26")).toBe("before");
-    expect(momentOn("2027-03-14")).toBe("before");
+    expect(momentOn("2027-02-28")).toBe("before");
     expect(momentOn(OPENS.firstStretch)).toBe("first");
     expect(momentOn("2027-06-13")).toBe("first");
     expect(momentOn(OPENS.wholeWay)).toBe("whole");
   });
 
   it("counts whole weeks to each opening", () => {
-    expect(weeksBetween("2026-10-26", OPENS.firstStretch)).toBe(20);
-    expect(weeksBetween(OPENS.firstStretch, OPENS.wholeWay)).toBe(13);
+    expect(weeksBetween("2026-10-26", OPENS.firstStretch)).toBe(18);
+    expect(weeksBetween(OPENS.firstStretch, OPENS.wholeWay)).toBe(15);
   });
 
   it("never promises the whole Way before June", () => {
@@ -33,7 +33,7 @@ describe("which version of the site shows", () => {
   });
 
   it("only says the full story is on the post once it is", () => {
-    expect(copyFor("before").fullStory).toMatch(/from 15 March/);
+    expect(copyFor("before").fullStory).toMatch(/from 1 March/);
     expect(copyFor("first").fullStory).toMatch(/walk up and tap/);
   });
 
@@ -90,16 +90,16 @@ describe("strip map layout", () => {
 describe("sun at Chipping Campden", () => {
   it("gives sunrise and sunset in UK time for the opening day", () => {
     const t = sunTimes(OPENS.firstStretch);
-    // solar noon there is about 12:17 GMT in mid-March, with just under 12 hours of daylight
-    expect(ukTime(t.rise)).toMatch(/^06:2\d$/);
-    expect(ukTime(t.set)).toMatch(/^18:1\d$/);
+    // solar noon there is about 12:20 GMT on 1 March, with just under 11 hours of daylight
+    expect(ukTime(t.rise)).toMatch(/^06:5\d$/);
+    expect(ukTime(t.set)).toMatch(/^17:4\d$/);
     // and the longest and shortest days
     expect(ukTime(sunTimes("2027-06-21").rise)).toMatch(/^04:4\d$/);
     expect(ukTime(sunTimes("2026-12-21").set)).toMatch(/^15:5\d$/);
   });
 
   it("describes the light at a moment in the day", () => {
-    expect(liveLine(OPENS.firstStretch, 12 * 60).line).toMatch(/12:00, and the sun's up until 18:/);
+    expect(liveLine(OPENS.firstStretch, 12 * 60).line).toMatch(/12:00, and the sun's up until 17:/);
     expect(liveLine(OPENS.firstStretch, 3 * 60).line).toMatch(/still dark/);
   });
 });
@@ -125,7 +125,7 @@ describe("GET /api/calendar", () => {
   });
 
   it("refuses days before the first stretch opens and malformed input", async () => {
-    expect((await get("day=2027-03-01&time=09:30")).status).toBe(400);
+    expect((await get("day=2027-02-28&time=09:30")).status).toBe(400);
     expect((await get("day=tomorrow&time=09:30")).status).toBe(400);
     expect((await get("day=2027-03-20&time=25:00")).status).toBe(400);
   });
