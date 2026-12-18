@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
+import { isProduction } from "@/lib/appEnv";
 import LaunchSite from "@/components/launch/LaunchSite";
 import { PREVIEW_DAYS, type Moment } from "@/content/launch";
 
@@ -26,7 +27,7 @@ export function generateStaticParams() {
 
 export default async function LaunchPreview({ params }: { params: Promise<{ moment: string }> }) {
   const { moment } = await params;
-  if (process.env.VERCEL_ENV === "production" || !(moment in PREVIEW_DAYS)) notFound();
+  if (isProduction() || !(moment in PREVIEW_DAYS)) notFound();
   const m = moment as Moment;
   return <LaunchSite moment={m} day={PREVIEW_DAYS[m]} preview={{ label: LABELS[m] }} />;
 }

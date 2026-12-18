@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { getDb, isFirestoreAvailable, getAdminAuth, verifyAppCheckToken } from "@/lib/firebase";
-import { FieldValue } from "firebase-admin/firestore";
+import { FieldValue, type Firestore } from "@/lib/gcp/firestore";
 import { checkBadges, calculateStreak, type ScanEntry, type PhotoStats } from "@/lib/badges";
 import { calculateScanXP, calculateSegmentTimes } from "@/lib/xp";
 import { loadGameConfig } from "@/lib/gameConfig";
@@ -253,7 +253,7 @@ function getSeasonFromMonth(month: number): string {
   return "unknown";
 }
 
-async function getPhotoStats(db: FirebaseFirestore.Firestore, userId: string): Promise<PhotoStats> {
+async function getPhotoStats(db: Firestore, userId: string): Promise<PhotoStats> {
   try {
     const snapshot = await db
       .collection("communityPhotos")

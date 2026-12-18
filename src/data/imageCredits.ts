@@ -2,8 +2,7 @@
 // of the CC licences those photos carry. Server-only (reads from disk); pass
 // the credit into client components as a prop.
 
-import { readFile } from "fs/promises";
-import path from "path";
+import { readPublicFile } from "@/lib/publicFile";
 
 export interface ImageCredit {
   shortCode: string;
@@ -20,8 +19,7 @@ let cache: Map<string, ImageCredit> | null = null;
 async function loadCredits(): Promise<Map<string, ImageCredit>> {
   if (cache) return cache;
   try {
-    const filePath = path.join(process.cwd(), "public/data/image-credits.json");
-    const records = JSON.parse(await readFile(filePath, "utf-8")) as ImageCredit[];
+    const records = JSON.parse(await readPublicFile("data/image-credits.json")) as ImageCredit[];
     const map = new Map(records.map((r) => [r.shortCode.toUpperCase(), r]));
     cache = map;
     return map;

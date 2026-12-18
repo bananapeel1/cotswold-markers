@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
     `That day: sunrise ${ukTime(sun.rise)}, sunset ${ukTime(sun.set)}.`,
     "Look out for the TrailTap plates on the waymark posts: tap or scan one for the story of where you're standing.",
     "On the trail, follow the Countryside Code: close gates, keep dogs under control, take your litter home.",
-    "https://www.trailtap.uk",
+    "https://trailtap.uk",
   ].join("\n");
 
   const ics = [
@@ -59,7 +59,7 @@ export async function GET(request: NextRequest) {
     `LOCATION:${esc("Market Hall, High Street, Chipping Campden")}`,
     "GEO:52.0505;-1.7802",
     `DESCRIPTION:${esc(description)}`,
-    "URL:https://www.trailtap.uk",
+    "URL:https://trailtap.uk",
     "END:VEVENT",
     "END:VCALENDAR",
     "",

@@ -51,3 +51,15 @@ next-env.d.ts
 
 # CesiumJS static assets, copied from node_modules by scripts/copy-cesium.mjs
 /public/cesium/
+.spacefast/state.json
+/.spacefast-*
+.spacefast/.spacefast-*
+.spacefast/.space-link-*.tmp
+
+# Generated at build time from public/data
+/src/generated/
+
+# Spacefast / OpenNext build output
+/.open-next/
+/.spacefast/build.json
+/.spacefast/next-build.json

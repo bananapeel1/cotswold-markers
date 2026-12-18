@@ -1,5 +1,4 @@
-import { readFile } from "fs/promises";
-import path from "path";
+import { readPublicFile } from "@/lib/publicFile";
 import type { Marker } from "./types";
 import { getDb, isFirestoreAvailable } from "@/lib/firebase";
 import { readWithFallback } from "@/lib/firestoreRead";
@@ -14,8 +13,7 @@ async function getMarkersFromFirestore(): Promise<Marker[]> {
 }
 
 async function getMarkersFromFile(): Promise<Marker[]> {
-  const filePath = path.join(process.cwd(), "public/data/markers.json");
-  const data = await readFile(filePath, "utf-8");
+  const data = await readPublicFile("data/markers.json");
   return JSON.parse(data) as Marker[];
 }
 

@@ -25,7 +25,7 @@ export function createRateLimiter({ windowMs, max }: { windowMs: number; max: nu
   };
 }
 
-/** Best-effort client IP from Vercel's forwarding headers. */
+/** Best-effort client IP from the proxy's forwarding headers. */
 export function clientIp(request: Request): string {
   return (
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||

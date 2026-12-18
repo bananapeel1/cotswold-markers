@@ -11,7 +11,7 @@
  * or malformed doc can never break badge/XP awarding — anything missing or
  * invalid silently falls back to the defaults in badges.ts / xp.ts.
  *
- * Do NOT import this from client components (it pulls in firebase-admin).
+ * Do NOT import this from client components (it pulls in the server-only Firebase clients).
  * Clients get the merged config from GET /api/game-config via useGameConfig.
  */
 

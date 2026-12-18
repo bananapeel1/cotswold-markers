@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { getDb, isFirestoreAvailable } from "@/lib/firebase";
 import { verifySession } from "@/lib/auth";
-import { FieldValue } from "firebase-admin/firestore";
+import { FieldValue } from "@/lib/gcp/firestore";
 
 export const dynamic = "force-dynamic";
 

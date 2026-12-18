@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "tsx scripts/validate-data.ts",
+    "prebuild": "tsx scripts/validate-data.ts && node scripts/generate-public-data.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "postinstall": "node scripts/generate-public-data.mjs",
+    "deploy:preview": "sf publish --target preview"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
@@ -17,8 +19,9 @@
     "@xmldom/xmldom": "^0.9.10",
     "firebase": "^12.11.0",
     "firebase-admin": "^13.7.0",
+    "jose": "^6.3.1",
     "mapbox-gl": "^3.20.0",
-    "next": "16.2.1",
+    "next": "~16.5.3",
     "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -31,7 +34,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.1",
+    "eslint-config-next": "~16.5.3",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
     "typescript": "^5",

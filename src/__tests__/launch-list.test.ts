@@ -116,13 +116,19 @@ describe("POST /api/launch-list", () => {
     await POST(makeRequest({ email: "walker@example.com" }));
     expect(mockCollectionFn).toHaveBeenLastCalledWith("launchListTest");
 
-    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("APP_ENV", "preview");
     await POST(makeRequest({ email: "walker@example.com" }));
     expect(mockCollectionFn).toHaveBeenLastCalledWith("launchListTest");
 
-    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("APP_ENV", "production");
     await POST(makeRequest({ email: "walker@example.com" }));
     expect(mockCollectionFn).toHaveBeenLastCalledWith("launchList");
+  });
+
+  it("ignores the old VERCEL_ENV setting", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    await POST(makeRequest({ email: "walker@example.com" }));
+    expect(mockCollectionFn).toHaveBeenLastCalledWith("launchListTest");
   });
 
   it("gives the same answer when the email is already on the list", async () => {

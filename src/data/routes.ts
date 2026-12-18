@@ -1,5 +1,4 @@
-import { readFile } from "fs/promises";
-import path from "path";
+import { readPublicFile } from "@/lib/publicFile";
 import type { CircularRoute, AccessibleSection, ElevationPoint } from "./types";
 import { getDb, isFirestoreAvailable } from "@/lib/firebase";
 import { readWithFallback } from "@/lib/firestoreRead";
@@ -14,8 +13,7 @@ interface RoutesData {
 // Repo JSON is the first-boot seed / emergency fallback; Firestore holds the
 // live, dashboard-editable copy (collections: routes, accessibleSections).
 async function getRoutesDataFromFile(): Promise<RoutesData> {
-  const filePath = path.join(process.cwd(), "public/data/routes.json");
-  const data = await readFile(filePath, "utf-8");
+  const data = await readPublicFile("data/routes.json");
   return JSON.parse(data) as RoutesData;
 }
 
@@ -81,8 +79,7 @@ async function readGeometry(source: string): Promise<string | null> {
     if (!res.ok) return null;
     return res.text();
   }
-  const filePath = path.join(process.cwd(), "public", source.replace(/^\//, ""));
-  return readFile(filePath, "utf-8");
+  return readPublicFile(source);
 }
 
 /**

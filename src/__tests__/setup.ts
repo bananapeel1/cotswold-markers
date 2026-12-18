@@ -6,14 +6,14 @@ vi.mock("next/cache", () => ({
   revalidateTag: vi.fn(),
 }));
 
-// ---- Mock firebase-admin/app ----
-vi.mock("firebase-admin/app", () => ({
+// ---- Mock @/lib/gcp/app (stand-in for firebase-admin/app) ----
+vi.mock("@/lib/gcp/app", () => ({
   initializeApp: vi.fn(() => ({ name: "mock-app" })),
   getApps: vi.fn(() => [{ name: "mock-app" }]),
   cert: vi.fn(() => ({})),
 }));
 
-// ---- Mock firebase-admin/firestore ----
+// ---- Mock @/lib/gcp/firestore (stand-in for firebase-admin/firestore) ----
 const mockDoc = {
   exists: false,
   data: vi.fn(() => ({})),
@@ -45,14 +45,14 @@ const mockDb = {
   collection: vi.fn(() => mockCollection),
 };
 
-vi.mock("firebase-admin/firestore", () => ({
+vi.mock("@/lib/gcp/firestore", () => ({
   getFirestore: vi.fn(() => mockDb),
   FieldValue: {
     increment: vi.fn((n: number) => ({ _increment: n }),),
   },
 }));
 
-// ---- Mock firebase-admin/auth ----
+// ---- Mock @/lib/gcp/auth (stand-in for firebase-admin/auth) ----
 const mockAuth = {
   verifySessionCookie: vi.fn(async () => {
     throw new Error("Invalid session cookie");
@@ -64,7 +64,7 @@ const mockAuth = {
   })),
 };
 
-vi.mock("firebase-admin/auth", () => ({
+vi.mock("@/lib/gcp/auth", () => ({
   getAuth: vi.fn(() => mockAuth),
 }));
 

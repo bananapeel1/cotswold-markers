@@ -176,7 +176,7 @@ export const DEFAULT_SITE_CONTENT: SiteContentMap = {
       },
       {
         heading: "Third-party services",
-        body: "Google Firebase: Authentication, database, and file storage. See the Firebase Privacy Policy at https://firebase.google.com/support/privacy\n\nMapbox: Trail maps. See the Mapbox Privacy Policy at https://www.mapbox.com/legal/privacy\n\nVercel: Hosting. See the Vercel Privacy Policy at https://vercel.com/legal/privacy-policy",
+        body: "Google Firebase: Authentication, database, and file storage. See the Firebase Privacy Policy at https://firebase.google.com/support/privacy\n\nMapbox: Trail maps. See the Mapbox Privacy Policy at https://www.mapbox.com/legal/privacy\n\nSpacefast (Automattic): Hosting. See the Automattic Privacy Policy at https://automattic.com/privacy/",
       },
       {
         heading: "Cookies",

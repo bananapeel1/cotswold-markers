@@ -1,11 +1,42 @@
-import { initializeApp, getApps, cert, type ServiceAccount } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
-import { getAuth as getAdminAuthInstance } from "firebase-admin/auth";
-import { getAppCheck as getAdminAppCheck } from "firebase-admin/app-check";
-import { getStorage } from "firebase-admin/storage";
+import { initializeApp, getApps, cert, type ServiceAccount } from "@/lib/gcp/app";
+import { getFirestore } from "@/lib/gcp/firestore";
+import { getAuth as getAdminAuthInstance } from "@/lib/gcp/auth";
+import { getAppCheck as getAdminAppCheck } from "@/lib/gcp/app-check";
+import { getStorage } from "@/lib/gcp/storage";
 
 /** Default Firebase Storage bucket for uploaded content (audio, images). */
 const STORAGE_BUCKET = "thecotswoldsway-2c218.firebasestorage.app";
+
+/**
+ * Parses the service-account JSON. Some env tools (dotenv, `vercel env pull`) turn
+ * the private key's "\n" escapes into real line breaks, which JSON.parse
+ * rejects inside a string; escape raw control characters inside strings first.
+ */
+export function parseServiceAccountKey(raw: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    let out = "";
+    let inString = false;
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw[i];
+      if (inString) {
+        if (ch === "\\") {
+          out += ch + (raw[++i] ?? "");
+          continue;
+        }
+        if (ch === '"') inString = false;
+        else if (ch === "\n") { out += "\\n"; continue; }
+        else if (ch === "\r") { out += "\\r"; continue; }
+        else if (ch === "\t") { out += "\\t"; continue; }
+      } else if (ch === '"') {
+        inString = true;
+      }
+      out += ch;
+    }
+    return JSON.parse(out);
+  }
+}
 
 function getApp() {
   if (getApps().length) return getApps()[0];
@@ -13,12 +44,12 @@ function getApp() {
   // Option 1: Service account JSON string in env var
   const keyJson = process.env.FIREBASE_SERVICE_ACCOUNT_KEY;
   if (keyJson) {
-    const serviceAccount = JSON.parse(keyJson) as ServiceAccount;
+    const serviceAccount = parseServiceAccountKey(keyJson) as ServiceAccount;
     return initializeApp({ credential: cert(serviceAccount) });
   }
 
   // Option 2: GOOGLE_APPLICATION_CREDENTIALS file path (set automatically by gcloud CLI)
-  // firebase-admin picks this up via Application Default Credentials
+  // @/lib/gcp/app reads that key file lazily (local dev only)
   return initializeApp({ projectId: "thecotswoldsway-2c218" });
 }
 
@@ -37,7 +68,7 @@ export function getAdminAuth() {
   return getAdminAuthInstance(app);
 }
 
-/** Firebase Storage bucket handle (firebase-admin). */
+/** Firebase Storage bucket handle. */
 export function getStorageBucket() {
   const app = getApp();
   return getStorage(app).bucket(STORAGE_BUCKET);

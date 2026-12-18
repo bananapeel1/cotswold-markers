@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/"],
       },
     ],
-    sitemap: `${process.env.NEXT_PUBLIC_BASE_URL || "https://www.trailtap.uk"}/sitemap.xml`,
+    sitemap: `${process.env.NEXT_PUBLIC_BASE_URL || "https://trailtap.uk"}/sitemap.xml`,
   };
 }

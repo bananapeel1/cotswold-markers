@@ -98,7 +98,7 @@ their marker from a dropdown so links can't break.
 4. **New POI types or story categories** beyond the current lists.
 5. **The app's offline page and app-icon/name** (PWA shell).
 6. **Links/bold inside body text** on legal pages and stories.
-7. **Firebase, Vercel, ElevenLabs account settings** — platform consoles.
+7. **Firebase, Spacefast, ElevenLabs account settings** — platform consoles.
 8. The repo's JSON files slowly go stale — they're only an emergency
    fallback; your real backup is the Settings download.
 
@@ -114,9 +114,12 @@ npx tsx scripts/set-storage-cors.ts               # lets maps load admin-uploade
 npx tsx scripts/seed-firestore.ts                 # creates the routes collections (safe: create-missing only)
 ```
 
-Also add **`ELEVENLABS_API_KEY`** to the Vercel project's environment
-variables (Settings → Environment Variables) so the audio button works in
-production, then redeploy once.
+Also add **`ELEVENLABS_API_KEY`** to the Spacefast Space's variables so the
+audio button works in production, then deploy once (see README → Deploying):
+
+```bash
+sf env set ELEVENLABS_API_KEY --space trailtap --value-from-stdin
+```
 
 ## Health-check walkthrough (do this after any big change)
 

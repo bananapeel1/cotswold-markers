@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { ogAssets } from "@/generated/ogAssets";
 import { FIRST_STRETCH_KM } from "@/content/launch";
 import { KEY, bigMapProjection, pts } from "@/lib/launch/geo";
 
@@ -11,13 +10,11 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
-  const fonts = join(process.cwd(), "node_modules/@fontsource/inter/files");
-  const [extraBold, medium, logo] = await Promise.all([
-    readFile(join(fonts, "inter-latin-800-normal.woff")),
-    readFile(join(fonts, "inter-latin-500-normal.woff")),
-    readFile(join(process.cwd(), "public/images/logo.png")),
-  ]);
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+  // Fonts and logo are embedded at build time (scripts/generate-public-data.mjs):
+  // Worker runtimes have no node_modules or /public on disk to read them from
+  const extraBold = Buffer.from(ogAssets.interExtraBold, "base64");
+  const medium = Buffer.from(ogAssets.interMedium, "base64");
+  const logoSrc = `data:image/png;base64,${ogAssets.logoPng}`;
 
   // The whole Way, as on the homepage's map: the first stretch in marker orange
   const { W, H, P } = bigMapProjection();

@@ -10,6 +10,7 @@
 
 import { createHash } from "node:crypto";
 import { getDb } from "@/lib/firebase";
+import { isProduction } from "@/lib/appEnv";
 
 export interface LaunchListEntry {
   /** Trimmed and lowercased. */
@@ -51,7 +52,7 @@ export function launchListDocId(email: string): string {
  * adds anyone to the list that gets emailed.
  */
 export const launchListCollection = () =>
-  process.env.VERCEL_ENV === "production" ? "launchList" : "launchListTest";
+  isProduction() ? "launchList" : "launchListTest";
 
 // gRPC status code Firestore returns from create() when the doc already exists
 const ALREADY_EXISTS = 6;

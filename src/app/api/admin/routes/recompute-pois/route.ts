@@ -1,6 +1,5 @@
-import { readFile } from "fs/promises";
+import { readPublicFile } from "@/lib/publicFile";
 import { invalidateContent } from "@/lib/firestoreRead";
-import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, isFirestoreAvailable } from "@/lib/firebase";
 import { verifyAdmin } from "@/lib/auth";
@@ -24,8 +23,7 @@ async function readGeometry(source: string): Promise<string | null> {
     if (!res.ok) return null;
     return res.text();
   }
-  const filePath = path.join(process.cwd(), "public", source.replace(/^\//, ""));
-  return readFile(filePath, "utf-8");
+  return readPublicFile(source);
 }
 
 export async function POST(request: NextRequest) {

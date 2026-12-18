@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export function proxy(request: NextRequest) {
+export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Only protect /admin routes
   if (pathname.startsWith("/admin")) {
     const cookie = request.cookies.get("__session");
 
-    // Proxy runs on Edge — can only check cookie existence here.
+    // Middleware runs on Edge (kept as middleware.ts, not proxy.ts, so it stays on the Edge runtime for Spacefast) — can only check cookie existence here.
     // Actual session validation + admin role check happens in each API route
     // via verifyAdmin() which runs in the Node.js runtime.
     if (!cookie?.value) {

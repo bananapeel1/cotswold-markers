@@ -1,5 +1,4 @@
-import { readFile } from "fs/promises";
-import path from "path";
+import { readPublicFile } from "@/lib/publicFile";
 import type { POI } from "./types";
 import { getDb, isFirestoreAvailable } from "@/lib/firebase";
 import { readWithFallback } from "@/lib/firestoreRead";
@@ -13,8 +12,7 @@ async function getPOIsFromFirestore(): Promise<POI[]> {
 }
 
 async function getPOIsFromFile(): Promise<POI[]> {
-  const filePath = path.join(process.cwd(), "public/data/pois.json");
-  const data = await readFile(filePath, "utf-8");
+  const data = await readPublicFile("data/pois.json");
   return JSON.parse(data) as POI[];
 }
 
