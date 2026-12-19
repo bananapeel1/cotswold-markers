@@ -139,8 +139,16 @@ export default async function MarkerPageView({
           </div>
         </section>
 
-        {/* 2a. Emergency info — high on the page, in the server HTML */}
-        {marker.emergencyInfo?.gridReference && <EmergencyBanner info={marker.emergencyInfo} />}
+        {/* 2a. A quick way to the emergency details, which sit folded further down */}
+        {marker.emergencyInfo?.gridReference && (
+          <a
+            href="#emergency"
+            className="mx-4 -mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-error rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-error"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-base" style={{ fontVariationSettings: "'FILL' 1" }}>emergency</span>
+            Emergency: 999 and your grid reference
+          </a>
+        )}
 
         {/* 2b. Partner — right under the map */}
         {supporter && (
@@ -218,6 +226,9 @@ export default async function MarkerPageView({
             .map((m) => m.id)}
           scanSource={source}
         />}
+
+        {/* 11b. Emergency info — folded under the badges; still in the server HTML */}
+        {marker.emergencyInfo?.gridReference && <EmergencyBanner info={marker.emergencyInfo} />}
 
         {/* 12. Report & Help — minimal footer links */}
         <div className="mx-4 space-y-1.5 pb-24">
