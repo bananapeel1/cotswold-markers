@@ -55,12 +55,12 @@
   },
   {
     "shortCode": "CW07",
-    "filename": "stanway-house.jpg",
-    "photographer": "mattbuck",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Stanway_House_MMB_02.jpg",
-    "wikimediaTitle": "File:Stanway House MMB 02.jpg",
-    "description": "Two swans on the Stanway Fountain lake in Gloucestershire."
+    "filename": "cw-04-stanway-house.jpg",
+    "photographer": "Mdpeeters",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Stanway_House_gatehouse.jpg",
+    "wikimediaTitle": "File:The Stanway House gatehouse.jpg",
+    "description": "The Grade I gatehouse of about 1630, the best-known view of Stanway from the lane by the church; 4032 x 3024, 2017."
   },
   {
     "shortCode": "CW08",
@@ -419,8 +419,8 @@
     "photographer": "Rick Crowley",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sir_Bevil_Grenville%E2%80%99s_Monument,_Lansdown_Battlefield,_near_Bath_(geograph_1816688).jpg",
-    "wikimediaTitle": "File:Sir Bevil Grenville\u2019s Monument, Lansdown Battlefield, near Bath (geograph 1816688).jpg",
-    "description": "Sir Bevil Grenville\u2019s Monument, Lansdown Battlefield, near Bath"
+    "wikimediaTitle": "File:Sir Bevil Grenville’s Monument, Lansdown Battlefield, near Bath (geograph 1816688).jpg",
+    "description": "Sir Bevil Grenville’s Monument, Lansdown Battlefield, near Bath"
   },
   {
     "shortCode": "CW48",
@@ -448,5 +448,68 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bath_Abbey_Nave_Fan_Vaulting,_Somerset,_UK_-_Diliff.jpg",
     "wikimediaTitle": "File:Bath Abbey Nave Fan Vaulting, Somerset, UK - Diliff.jpg",
     "description": "Bath Abbey's nave, viewed from the east looking west."
+  },
+  {
+    "shortCode": "CW51",
+    "filename": "cw-51-kiftsgate-stone.jpg",
+    "photographer": "Michael Dibb",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Kiftsgate_Stone_-_geograph.org.uk_-_1912620.jpg",
+    "wikimediaTitle": "File:The Kiftsgate Stone - geograph.org.uk - 1912620.jpg",
+    "description": "Shows the scheduled Kiftsgate Stone itself, the subject of this marker's story; photographer's note calls it a holed stone. In trees, so may be dark."
+  },
+  {
+    "shortCode": "CW52",
+    "filename": "cw-52-above-broadway.jpg",
+    "photographer": "Philip Halling",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_over_Broadway_to_Bredon_Hill_-_geograph.org.uk_-_7725115.jpg",
+    "wikimediaTitle": "File:View over Broadway to Bredon Hill - geograph.org.uk - 7725115.jpg",
+    "description": "View over Broadway to Bredon Hill from the Cotswold Way; only 1600 px wide."
+  },
+  {
+    "shortCode": "CW53",
+    "filename": "cw-53-shenberrow-ridge.jpg",
+    "photographer": "Derek Harper",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cotswold_Way_on_Shenberrow_Hill_-_geograph.org.uk_-_7356402.jpg",
+    "wikimediaTitle": "File:Cotswold Way on Shenberrow Hill - geograph.org.uk - 7356402.jpg",
+    "description": "The Cotswold Way on Shenberrow Hill (same grid square as the plate), wide landscape format."
+  },
+  {
+    "shortCode": "CW54",
+    "filename": "cw-54-stanton.jpg",
+    "photographer": "Colin Park",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Village_street,_Stanton_-_geograph.org.uk_-_6408938.jpg",
+    "wikimediaTitle": "File:Village street, Stanton - geograph.org.uk - 6408938.jpg",
+    "description": "Village street, Stanton, wide landscape format (5184 x 2920)."
+  },
+  {
+    "shortCode": "CW55",
+    "filename": "cw-55-stanway-hill.jpg",
+    "photographer": "Michael Dibb",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Down_the_escarpment_-_geograph.org.uk_-_2354085.jpg",
+    "wikimediaTitle": "File:Down the escarpment - geograph.org.uk - 2354085.jpg",
+    "description": "The Cotswold Way descending the escarpment towards Wood Stanway, about 55 m from the plate; shows the steep slope."
+  },
+  {
+    "shortCode": "CW56",
+    "filename": "cw-56-beckbury-camp.jpg",
+    "photographer": "Colin Park",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cromwell%27s_Seat,_Beckbury_near_Hailes_-_geograph.org.uk_-_5248358.jpg",
+    "wikimediaTitle": "File:Cromwell's Seat, Beckbury near Hailes - geograph.org.uk - 5248358.jpg",
+    "description": "Cromwell's Seat at Beckbury, the monument the marker's story is about; wide format 5184 x 2920."
+  },
+  {
+    "shortCode": "CW57",
+    "filename": "cw-57-cleeve-ring.jpg",
+    "photographer": "Colin Park",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trig_point_at_The_Ring,_Cleeve_Cloud,_Cotswold_Hills_-_geograph.org.uk_-_5618978.jpg",
+    "wikimediaTitle": "File:Trig point at The Ring, Cleeve Cloud, Cotswold Hills - geograph.org.uk - 5618978.jpg",
+    "description": "Trig point at The Ring, Cleeve Cloud: the marker's namesake spot, wide format."
   }
 ]

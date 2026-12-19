@@ -23,12 +23,12 @@ export default async function MarkerPage({
   searchParams,
 }: {
   params: Promise<{ markerId: string }>;
-  searchParams: Promise<{ source?: string }>;
+  searchParams: Promise<{ source?: string; from?: string }>;
 }) {
   const { markerId } = await params;
-  const { source } = await searchParams;
+  const { source, from } = await searchParams;
   const marker = await getMarkerById(markerId);
   if (!marker) notFound();
 
-  return <MarkerPageView marker={marker} source={source} />;
+  return <MarkerPageView marker={marker} source={source} fromPilot={from === "pilot"} />;
 }

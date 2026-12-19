@@ -27,6 +27,8 @@ import MarkerReport from "@/components/MarkerReport";
 import MarkerHint from "@/components/MarkerHint";
 import SignUpNudge from "@/components/SignUpNudge";
 import { SEASONAL_NOTES } from "@/data/seasonal";
+import { PILOT_PLATES, pilotPlateFor } from "@/content/pilot";
+import { OPENS, ukDate } from "@/content/launch";
 
 /**
  * The full marker page. /m/[markerId] renders it for real plates; the
@@ -38,9 +40,12 @@ export default async function MarkerPageView({
   source,
   supporter,
   preview = false,
+  fromPilot = false,
 }: {
   marker: Marker;
   source?: string;
+  /** Opened from /pilot: show the plate's number and a way back to the pilot map */
+  fromPilot?: boolean;
   supporter?: DemoSponsor;
   preview?: boolean;
 }) {
@@ -97,6 +102,18 @@ export default async function MarkerPageView({
         {preview && supporter && (
           <p className="mx-4 mt-4 text-center text-[11px] font-bold uppercase tracking-widest text-secondary bg-surface-container rounded-full py-2">
             Preview · how {supporter.name} would appear
+          </p>
+        )}
+
+        {fromPilot && pilotPlateFor(marker.id) && (
+          <p className="mx-4 mt-4 flex items-center justify-between gap-3 rounded-md bg-surface-container px-4 py-3 text-sm text-on-surface">
+            <span>
+              <strong className="font-headline">Plate {pilotPlateFor(marker.id)!.plate} of {PILOT_PLATES.length}</strong>
+              {" · "}TrailTap pilot{ukDate() >= OPENS.firstStretch ? "" : ", from 1 March 2027"}
+            </span>
+            <a href={`/pilot#${pilotPlateFor(marker.id)!.plate}`} className="shrink-0 font-bold text-primary underline underline-offset-4">
+              Pilot map
+            </a>
           </p>
         )}
 

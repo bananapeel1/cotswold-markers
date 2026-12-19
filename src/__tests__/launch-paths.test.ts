@@ -6,6 +6,7 @@ describe("isLaunchPath", () => {
     expect(isLaunchPath("/")).toBe(true);
     expect(isLaunchPath("/index")).toBe(true);
     expect(isLaunchPath("/launch-preview/first")).toBe(true);
+    expect(isLaunchPath("/pilot")).toBe(true);
   });
 
   it("leaves the app's pages alone", () => {
