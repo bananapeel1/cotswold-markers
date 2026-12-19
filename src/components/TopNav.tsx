@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { MenuButton } from "./MenuDrawer";
 
 export default function TopNav({ transparent = false }: { transparent?: boolean }) {
@@ -14,8 +13,11 @@ export default function TopNav({ transparent = false }: { transparent?: boolean 
       <div className="max-w-7xl mx-auto h-full flex items-center justify-between">
         {/* Left: logo */}
         <Link href="/development" className="flex items-center gap-2">
-          <Image
-            src="/images/logo.png"
+          {/* 96 px WebP (6 KB) for the 32 px slot, sent as is: the image
+              optimiser would re-encode the 302 px PNG and cannot be cached. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo-96.webp"
             alt="TrailTap"
             width={32}
             height={32}

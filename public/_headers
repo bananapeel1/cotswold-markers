@@ -1,0 +1,16 @@
+# Caching for files in public/. Without these, Spacefast sends no-store and
+# phones re-download photos, the logo and map data on every page.
+
+# Photos, logos and icons: names change when the file changes.
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/icons/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Map and place data: can be edited, so an hour, then served stale while it refreshes.
+/data/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/cotswold-way.geojson
+  Content-Type: application/geo+json

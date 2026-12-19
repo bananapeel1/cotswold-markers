@@ -50,9 +50,18 @@ export default function ScanTracker({
   const [newBadges, setNewBadges] = useState<string[]>([]);
   const [showAllBadges, setShowAllBadges] = useState(false);
   const [selectedBadge, setSelectedBadge] = useState<string | null>(null);
+  // The page is cached for everyone, so the tap source (?source=nfc|qr) is
+  // read here in the browser. Only used inside the effect below, never in
+  // what renders, so server and browser HTML still match.
+  const [urlSource] = useState<string | undefined>(() =>
+    typeof window === "undefined"
+      ? undefined
+      : new URLSearchParams(window.location.search).get("source") ?? undefined
+  );
+  const source = scanSource ?? urlSource;
 
   // Record scan on mount — ONLY when arriving via physical QR/NFC scan
-  const isPhysicalScan = scanSource === "qr" || scanSource === "nfc";
+  const isPhysicalScan = source === "qr" || source === "nfc";
   useEffect(() => {
     if (loading) return;
     if (!isPhysicalScan) return;
@@ -61,7 +70,7 @@ export default function ScanTracker({
     recordScan(
       markerId,
       weather ? { temp: weather.temperature, code: weather.weatherCode, isRaining: weather.isRaining } : undefined,
-      scanSource
+      source
     ).then((earned) => {
       setJustScanned(true);
       if (earned.length > 0) setNewBadges(earned);
@@ -149,7 +158,7 @@ export default function ScanTracker({
           </span>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-bold truncate">{currentSegment}</p>
-            <p className="text-[10px] text-secondary">
+            <p className="text-xs text-secondary">
               {sectionComplete ? "Section complete!" : `${sectionScanned}/${segmentMarkerIds.length} markers scanned`}
             </p>
           </div>
@@ -168,7 +177,7 @@ export default function ScanTracker({
           {streak.current > 0 && (
             <div className="flex items-center gap-1 bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded-full">
               <span aria-hidden="true" className="material-symbols-outlined text-xs">local_fire_department</span>
-              <span className="text-[10px] font-bold">{streak.current} day streak</span>
+              <span className="text-xs font-bold">{streak.current} day streak</span>
             </div>
           )}
         </div>
@@ -212,7 +221,7 @@ export default function ScanTracker({
 
         {/* Next milestone hint */}
         {nextBadge && !isComplete && (
-          <p className="text-[11px] text-secondary mt-3">
+          <p className="text-xs text-secondary mt-3">
             {scansToNext} more scan{scansToNext !== 1 ? "s" : ""} to earn &ldquo;{nextBadge.name}&rdquo;
           </p>
         )}
@@ -263,7 +272,7 @@ export default function ScanTracker({
             const categoryBadges = badgeDefs.filter((b) => b.category === category);
             return (
               <div key={category} className="mb-4 last:mb-0">
-                <p className="text-[10px] font-bold text-secondary uppercase tracking-widest mb-2 capitalize">{category}</p>
+                <p className="text-xs font-bold text-secondary uppercase tracking-widest mb-2 capitalize">{category}</p>
                 <div className="grid grid-cols-3 gap-2">
                   {categoryBadges.map((badge) => {
                     const earned = badges.includes(badge.id);
@@ -281,15 +290,15 @@ export default function ScanTracker({
                         >
                           {badge.icon}
                         </span>
-                        <span className="text-[10px] font-bold leading-tight">{badge.name}</span>
+                        <span className="text-xs font-bold leading-tight">{badge.name}</span>
                         {earned && (
-                          <span className="text-[8px] text-primary/70 mt-0.5 leading-tight">{badge.description}</span>
+                          <span className="text-xs text-primary/70 mt-0.5 leading-tight">{badge.description}</span>
                         )}
                         {!earned && badge.category !== "secret" && (
-                          <span className="text-[8px] text-secondary mt-0.5 leading-tight">{badge.description}</span>
+                          <span className="text-xs text-secondary mt-0.5 leading-tight">{badge.description}</span>
                         )}
                         {!earned && badge.category === "secret" && (
-                          <span className="text-[8px] text-secondary mt-0.5">???</span>
+                          <span className="text-xs text-secondary mt-0.5">???</span>
                         )}
                       </button>
                     );

@@ -1,4 +1,12 @@
-export const dynamic = "force-dynamic";
+// Built on first visit, then cached and rebuilt at most every 5 minutes.
+// Marker edits in /admin call revalidateTag, which refreshes it at once.
+// Nothing here reads the query string: ?source and ?from are read in the
+// browser (ScanTracker, PilotPlateLine), so one cached copy serves all.
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 import { notFound } from "next/navigation";
 import { getMarkerById } from "@/data/markers";
@@ -20,15 +28,12 @@ export async function generateMetadata({
 
 export default async function MarkerPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ markerId: string }>;
-  searchParams: Promise<{ source?: string; from?: string }>;
 }) {
   const { markerId } = await params;
-  const { source, from } = await searchParams;
   const marker = await getMarkerById(markerId);
   if (!marker) notFound();
 
-  return <MarkerPageView marker={marker} source={source} fromPilot={from === "pilot"} />;
+  return <MarkerPageView marker={marker} />;
 }

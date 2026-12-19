@@ -111,7 +111,7 @@ export default function ContextualPrompts({
       <div className="flex items-center justify-between px-2">
         <h3 className="font-headline font-bold text-lg">{title}</h3>
         {weather && (
-          <span className="text-[10px] font-bold text-secondary flex items-center gap-1 bg-surface-container px-3 py-1 rounded-full">
+          <span className="text-xs font-bold text-secondary flex items-center gap-1 bg-surface-container px-3 py-1 rounded-full">
             <span aria-hidden="true" className="material-symbols-outlined text-xs">{getWeatherIcon(weather)}</span>
             {Math.round(weather.temperature)}°C · {weather.description}
           </span>
@@ -135,7 +135,7 @@ export default function ContextualPrompts({
                 style={{ borderLeft: `3px solid ${cat.accent}` }}
               >
                 {nearest?.sponsored && (
-                  <span className="self-start -mt-1 mb-2 text-[9px] font-bold uppercase tracking-widest text-on-primary-fixed bg-primary-fixed px-2 py-0.5 rounded-full">
+                  <span className="self-start -mt-1 mb-2 text-xs font-bold uppercase tracking-widest text-on-primary-fixed bg-primary-fixed px-2 py-0.5 rounded-full">
                     Partner
                   </span>
                 )}
@@ -145,13 +145,13 @@ export default function ContextualPrompts({
                   </span>
                 </div>
                 <p className="font-headline font-bold text-sm">{cat.label}</p>
-                <p className="text-[11px] text-secondary leading-tight mt-1 line-clamp-2">
+                <p className="text-sm text-secondary leading-tight mt-1 line-clamp-2">
                   {nearest
                     ? nearest.name
                     : "None nearby — check the next village."}
                 </p>
                 {nearest && (
-                  <span className="inline-flex items-center gap-1 mt-auto pt-2 text-[10px] font-bold text-primary">
+                  <span className="inline-flex items-center gap-1 mt-auto pt-2 text-xs font-bold text-primary">
                     <span aria-hidden="true" className="material-symbols-outlined text-xs">
                       near_me
                     </span>
@@ -187,10 +187,10 @@ export default function ContextualPrompts({
                 )}
               </p>
               {nearest.openingHours && (
-                <p className="text-[10px] text-secondary">{nearest.openingHours}</p>
+                <p className="text-sm text-secondary">{nearest.openingHours}</p>
               )}
             </div>
-            <span className="text-[10px] font-bold text-primary flex items-center gap-1 flex-shrink-0">
+            <span className="text-xs font-bold text-primary flex items-center gap-1 flex-shrink-0">
               <span aria-hidden="true" className="material-symbols-outlined text-xs">near_me</span>
               {formatDist(nearest.dist)}
             </span>
@@ -225,23 +225,23 @@ export default function ContextualPrompts({
               <div className="flex items-center gap-2 mb-1 flex-wrap">
                 <p className="font-bold text-sm">{poi.name}</p>
                 {poi.sponsored && (
-                  <span className="text-[9px] font-bold uppercase tracking-wider bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full">
+                  <span className="text-xs font-bold uppercase tracking-wider bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full">
                     Partner
                   </span>
                 )}
-                <span className="text-[9px] font-bold uppercase tracking-wider bg-surface-container-high px-2 py-0.5 rounded-full text-secondary">
+                <span className="text-xs font-bold uppercase tracking-wider bg-surface-container-high px-2 py-0.5 rounded-full text-secondary">
                   {getTypeLabel(poi.type)}
                 </span>
-                <span className="text-[10px] font-bold text-primary ml-auto">
+                <span className="text-xs font-bold text-primary ml-auto">
                   {formatDist(poi.dist)}
                 </span>
               </div>
-              <p className="text-[11px] text-secondary leading-snug mb-2">
+              <p className="text-sm text-secondary leading-snug mb-2">
                 {poi.description}
               </p>
               <div className="flex items-center justify-between">
                 {poi.openingHours ? (
-                  <p className="text-[10px] text-on-surface-variant flex items-center gap-1">
+                  <p className="text-sm text-on-surface-variant flex items-center gap-1">
                     <span aria-hidden="true" className="material-symbols-outlined text-xs">
                       schedule
                     </span>
@@ -252,7 +252,7 @@ export default function ContextualPrompts({
                   href={directionsUrl(poi.latitude, poi.longitude)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 bg-primary text-on-primary text-[10px] font-bold px-3 py-1.5 rounded-full active:scale-95 transition-transform"
+                  className="flex items-center gap-1 bg-primary text-on-primary text-xs font-bold px-3 py-1.5 rounded-full active:scale-95 transition-transform"
                 >
                   <span aria-hidden="true" className="material-symbols-outlined text-xs">
                     directions_walk

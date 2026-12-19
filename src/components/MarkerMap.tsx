@@ -82,7 +82,7 @@ export default function MarkerMap({
       // Add trail line
       m.addSource("trail", {
         type: "geojson",
-        data: "/data/cotswold-way.geojson",
+        data: "/data/cotswold-way-lite.json",
       });
       m.addLayer({
         id: "trail-line",

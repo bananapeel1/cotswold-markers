@@ -51,9 +51,9 @@ export default function TrailProgress({
                   {stop.name}
                 </p>
                 {isFirst ? (
-                  <p className="text-[11px] text-secondary">You are here · Mile {stop.trailMile} · {stop.elevation_m}m</p>
+                  <p className="text-sm text-secondary">You are here · Mile {stop.trailMile} · {stop.elevation_m}m</p>
                 ) : (
-                  <p className="text-[11px] text-secondary flex items-center gap-2">
+                  <p className="text-sm text-secondary flex items-center gap-2">
                     <span>{distance} mi</span>
                     <span className="text-tertiary font-bold">
                       ~{formatWalkTime(distance)}
