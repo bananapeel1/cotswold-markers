@@ -23,7 +23,7 @@ export default function SupporterCard({
     <section className="mx-4 bg-surface-container-lowest rounded-md shadow-ambient p-5">
       <div className="flex items-center justify-between mb-3">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-[10px] font-bold uppercase tracking-widest font-label">
-          <span className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>
+          <span aria-hidden="true" className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>
             star
           </span>
           Partner
@@ -48,7 +48,7 @@ export default function SupporterCard({
           rel="noopener noreferrer"
           className="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-on-primary rounded-full py-3 font-bold text-sm active:scale-95 transition-transform"
         >
-          <span className="material-symbols-outlined text-lg">near_me</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-lg">near_me</span>
           Directions
         </a>
         <a

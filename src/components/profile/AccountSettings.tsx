@@ -155,7 +155,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
       {/* Display Name */}
       <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
         <div className="flex items-center gap-2 mb-4">
-          <span className="material-symbols-outlined text-primary text-base">badge</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-base">badge</span>
           <h2 className="font-headline font-bold text-primary text-lg">Display Name</h2>
         </div>
         <div className="flex gap-2">
@@ -177,7 +177,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
         </div>
         {nameSuccess && (
           <p className="text-xs text-primary mt-2 flex items-center gap-1">
-            <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
             Name updated
           </p>
         )}
@@ -187,7 +187,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
       {hasPassword && (
         <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
           <div className="flex items-center gap-2 mb-4">
-            <span className="material-symbols-outlined text-primary text-base">lock</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-primary text-base">lock</span>
             <h2 className="font-headline font-bold text-primary text-lg">Change Password</h2>
           </div>
           <div className="space-y-3">
@@ -208,7 +208,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
             {pwError && <p className="text-xs text-error">{pwError}</p>}
             {pwSuccess && (
               <p className="text-xs text-primary flex items-center gap-1">
-                <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
                 Password changed
               </p>
             )}
@@ -226,7 +226,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
       {/* Linked Accounts */}
       <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
         <div className="flex items-center gap-2 mb-4">
-          <span className="material-symbols-outlined text-primary text-base">link</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-base">link</span>
           <h2 className="font-headline font-bold text-primary text-lg">Linked Accounts</h2>
         </div>
         <div className="space-y-3">
@@ -260,11 +260,11 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
           {hasPassword && (
             <div className="flex items-center justify-between p-3 bg-surface-container rounded-md">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-secondary text-lg">mail</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-secondary text-lg">mail</span>
                 <span className="text-sm font-bold">Email &amp; Password</span>
               </div>
               <span className="text-xs text-primary font-bold flex items-center gap-1">
-                <span className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
                 Active
               </span>
             </div>
@@ -275,7 +275,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
       {/* Data & Privacy */}
       <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
         <div className="flex items-center gap-2 mb-4">
-          <span className="material-symbols-outlined text-primary text-base">shield</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-base">shield</span>
           <h2 className="font-headline font-bold text-primary text-lg">Data &amp; Privacy</h2>
         </div>
         <div className="space-y-2">
@@ -284,7 +284,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
             disabled={exporting}
             className="w-full flex items-center gap-3 p-3 bg-surface-container rounded-md text-left active:scale-[0.98] transition-transform"
           >
-            <span className="material-symbols-outlined text-primary text-lg">download</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-primary text-lg">download</span>
             <div>
               <p className="text-sm font-bold">{exporting ? "Exporting..." : "Export My Data"}</p>
               <p className="text-[10px] text-secondary">Download all your scans, badges, and journal entries as JSON</p>
@@ -295,7 +295,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
             onClick={handleSignOut}
             className="w-full flex items-center gap-3 p-3 bg-surface-container rounded-md text-left active:scale-[0.98] transition-transform"
           >
-            <span className="material-symbols-outlined text-secondary text-lg">logout</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-secondary text-lg">logout</span>
             <p className="text-sm font-bold text-secondary">Sign Out</p>
           </button>
         </div>
@@ -304,7 +304,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
       {/* Danger Zone */}
       <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient border border-error/20">
         <div className="flex items-center gap-2 mb-4">
-          <span className="material-symbols-outlined text-error text-base">warning</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-error text-base">warning</span>
           <h2 className="font-headline font-bold text-error text-lg">Danger Zone</h2>
         </div>
         {!showDeleteConfirm ? (
@@ -312,7 +312,7 @@ export default function AccountSettings({ user }: AccountSettingsProps) {
             onClick={() => setShowDeleteConfirm(true)}
             className="w-full flex items-center gap-3 p-3 bg-error/5 rounded-md text-left active:scale-[0.98] transition-transform"
           >
-            <span className="material-symbols-outlined text-error text-lg">delete_forever</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-error text-lg">delete_forever</span>
             <div>
               <p className="text-sm font-bold text-error">Delete Account</p>
               <p className="text-[10px] text-secondary">Permanently delete your account and all data</p>

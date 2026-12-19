@@ -42,7 +42,7 @@ export default function FriendProgress({ userScanCount, userBadgeCount }: { user
   return (
     <div className="bg-surface-container-low rounded-xl p-5">
       <h2 className="font-headline font-bold text-primary text-lg mb-4 flex items-center gap-2">
-        <span className="material-symbols-outlined text-base">group</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-base">group</span>
         Trail Buddies
       </h2>
 
@@ -54,7 +54,7 @@ export default function FriendProgress({ userScanCount, userBadgeCount }: { user
             onClick={copyLink}
             className="flex-1 bg-primary-fixed text-on-primary-fixed px-4 py-2.5 rounded-full text-xs font-bold flex items-center justify-center gap-2 active:scale-95 transition-all"
           >
-            <span className="material-symbols-outlined text-sm">
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">
               {copied ? "check" : "content_copy"}
             </span>
             {copied ? "Copied!" : "Copy Link"}
@@ -63,7 +63,7 @@ export default function FriendProgress({ userScanCount, userBadgeCount }: { user
             onClick={shareLink}
             className="bg-primary text-on-primary px-4 py-2.5 rounded-full text-xs font-bold flex items-center justify-center gap-2 active:scale-95 transition-all"
           >
-            <span className="material-symbols-outlined text-sm">share</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">share</span>
             Share
           </button>
         </div>

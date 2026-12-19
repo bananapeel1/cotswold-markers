@@ -38,13 +38,13 @@ export default function StatsGrid({ scans, scanCount, badgeCount, streak, bestSt
   return (
     <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
       <div className="flex items-center gap-2 mb-4">
-        <span className="material-symbols-outlined text-primary text-base">bar_chart</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-primary text-base">bar_chart</span>
         <h2 className="font-headline font-bold text-primary text-lg">Stats</h2>
       </div>
       <div className="grid grid-cols-3 gap-3">
         {stats.map((s) => (
           <div key={s.label} className="bg-surface-container rounded-md p-3 text-center">
-            <span
+            <span aria-hidden="true"
               className="material-symbols-outlined text-primary text-lg mb-1 block"
               style={{ fontVariationSettings: "'FILL' 1" }}
             >

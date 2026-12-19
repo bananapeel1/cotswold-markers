@@ -84,11 +84,11 @@ export default function TopNav({ transparent = false }: { transparent?: boolean 
 
         {/* Right: map icon (desktop) + hamburger (mobile only) */}
         <div className="flex items-center gap-2">
-          <Link
+          <Link aria-label="Trail map"
             href="/trail"
             className="hidden md:flex active:scale-95 transition-transform p-2 hover:bg-surface-container/50 rounded-full"
           >
-            <span
+            <span aria-hidden="true"
               className={`material-symbols-outlined ${
                 transparent ? "text-white" : "text-primary"
               }`}

@@ -7,7 +7,7 @@ export default function SponsorCard({ business }: { business: Business }) {
     <section className="relative overflow-hidden bg-primary-container text-on-primary-container rounded-md p-6 shadow-ambient mx-4">
       {/* Background decoration */}
       <div className="absolute -right-10 -bottom-10 opacity-10">
-        <span
+        <span aria-hidden="true"
           className="material-symbols-outlined text-[160px]"
           style={{ fontVariationSettings: "'FILL' 1" }}
         >
@@ -28,7 +28,7 @@ export default function SponsorCard({ business }: { business: Business }) {
           <span className="text-xs font-bold font-label tracking-widest">
             SHOW THIS PAGE
           </span>
-          <span className="material-symbols-outlined text-sm">
+          <span aria-hidden="true" className="material-symbols-outlined text-sm">
             qr_code_2
           </span>
         </div>

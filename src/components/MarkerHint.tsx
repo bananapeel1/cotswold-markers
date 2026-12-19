@@ -118,7 +118,7 @@ export default function MarkerHint({ markerId, markerLat, markerLng, hintPhoto, 
         onClick={() => setExpanded(!expanded)}
         className="flex items-center gap-1.5 text-[11px] text-secondary hover:text-on-surface transition-colors"
       >
-        <span className="material-symbols-outlined text-xs">help</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-xs">help</span>
         <span>Can&apos;t find this marker?</span>
       </button>
 
@@ -127,7 +127,7 @@ export default function MarkerHint({ markerId, markerLat, markerLng, hintPhoto, 
           {/* GPS distance */}
           {distance !== null && (
             <div className="flex items-center gap-1.5 text-xs text-secondary">
-              <span className="material-symbols-outlined text-xs text-primary">near_me</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-xs text-primary">near_me</span>
               <span className="font-bold text-on-surface">{distance < 1000 ? `${distance}m` : `${(distance / 1000).toFixed(1)}km`}</span>
               away{bearing && <>, look <span className="font-bold text-on-surface">{bearing}</span></>}
             </div>
@@ -143,7 +143,7 @@ export default function MarkerHint({ markerId, markerLat, markerLng, hintPhoto, 
           {/* Admin hint text */}
           {hintText && (
             <p className="text-[11px] text-secondary">
-              <span className="material-symbols-outlined text-[10px] align-middle mr-0.5">lightbulb</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[10px] align-middle mr-0.5">lightbulb</span>
               {hintText}
             </p>
           )}
@@ -194,11 +194,11 @@ export default function MarkerHint({ markerId, markerLat, markerLng, hintPhoto, 
           className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
           onClick={() => setViewingPhoto(false)}
         >
-          <button
+          <button aria-label="Close"
             className="absolute top-4 right-4 text-white bg-black/50 w-10 h-10 rounded-full flex items-center justify-center"
             onClick={() => setViewingPhoto(false)}
           >
-            <span className="material-symbols-outlined">close</span>
+            <span aria-hidden="true" className="material-symbols-outlined">close</span>
           </button>
           <img src={hintPhoto} alt="Marker location" className="max-w-full max-h-full rounded-lg object-contain" />
         </div>

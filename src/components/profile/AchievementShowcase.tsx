@@ -43,7 +43,7 @@ export default function AchievementShowcase({ badges: earnedBadges, scans }: Ach
   return (
     <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
       <div className="flex items-center gap-2 mb-4">
-        <span className="material-symbols-outlined text-primary text-base">military_tech</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-primary text-base">military_tech</span>
         <h2 className="font-headline font-bold text-primary text-lg">Achievements</h2>
         <span className="text-xs text-secondary ml-auto">{earnedBadges.length}/{allBadges.length}</span>
       </div>
@@ -59,7 +59,7 @@ export default function AchievementShowcase({ badges: earnedBadges, scans }: Ach
                 className="flex flex-col items-center bg-primary-fixed rounded-lg p-4 flex-1 max-w-[120px]"
               >
                 <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-2">
-                  <span
+                  <span aria-hidden="true"
                     className="material-symbols-outlined text-primary text-3xl"
                     style={{ fontVariationSettings: "'FILL' 1" }}
                   >
@@ -103,18 +103,18 @@ export default function AchievementShowcase({ badges: earnedBadges, scans }: Ach
                   >
                     {isPinned && (
                       <div className="absolute top-1 right-1">
-                        <span className="material-symbols-outlined text-primary text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>push_pin</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-primary text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>push_pin</span>
                       </div>
                     )}
                     {earned && !isPinned && (
                       <div className="absolute top-1 right-1">
-                        <span className="material-symbols-outlined text-primary text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-primary text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
                       </div>
                     )}
                     <div className={`w-10 h-10 rounded-md flex items-center justify-center mb-1.5 ${
                       earned ? "bg-primary/10" : "bg-surface-variant/50"
                     }`}>
-                      <span
+                      <span aria-hidden="true"
                         className={`material-symbols-outlined text-xl ${earned ? "text-primary" : "text-secondary"}`}
                         style={earned ? { fontVariationSettings: "'FILL' 1" } : undefined}
                       >
@@ -157,7 +157,7 @@ export default function AchievementShowcase({ badges: earnedBadges, scans }: Ach
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-20 h-20 bg-primary-fixed rounded-full flex items-center justify-center mx-auto mb-4">
-                <span
+                <span aria-hidden="true"
                   className="material-symbols-outlined text-primary text-4xl"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
@@ -177,7 +177,7 @@ export default function AchievementShowcase({ badges: earnedBadges, scans }: Ach
                       isPinned ? "bg-surface-container text-on-surface" : "bg-primary text-on-primary"
                     }`}
                   >
-                    <span className="material-symbols-outlined text-base">push_pin</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-base">push_pin</span>
                     {isPinned ? "Unpin" : "Pin"}
                   </button>
                 )}

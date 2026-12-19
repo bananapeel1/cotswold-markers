@@ -23,7 +23,7 @@ export default function TrailProgress({
   return (
     <section className="bg-surface-container-low rounded-md p-6 mx-4">
       <h3 className="font-headline font-bold text-lg mb-6 flex items-center gap-2">
-        <span className="material-symbols-outlined text-primary">alt_route</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-primary">alt_route</span>
         What&apos;s Next
       </h3>
 
@@ -76,7 +76,7 @@ export default function TrailProgress({
         href="/trail"
         className="flex items-center justify-center gap-1.5 text-xs text-primary font-bold py-2 hover:underline"
       >
-        <span className="material-symbols-outlined text-sm">map</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-sm">map</span>
         View full trail map
       </Link>
     </section>

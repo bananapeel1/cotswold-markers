@@ -132,7 +132,7 @@ export default function MapFilters({ markers, pois = [] }: MapFiltersProps) {
               : "bg-surface-container-lowest/95 backdrop-blur-md text-on-surface"
           }`}
         >
-          <span className="material-symbols-outlined text-sm">layers</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-sm">layers</span>
           <span>Places</span>
           {activeCategories.size > 0 && (
             <span className="bg-on-primary/20 text-on-primary text-[10px] font-bold px-1.5 py-0.5 rounded-full">
@@ -151,7 +151,7 @@ export default function MapFilters({ markers, pois = [] }: MapFiltersProps) {
               : "bg-surface-container-lowest/95 backdrop-blur-md text-on-surface"
           } ${nearMeLoading ? "opacity-60" : ""}`}
         >
-          <span className="material-symbols-outlined text-sm">
+          <span aria-hidden="true" className="material-symbols-outlined text-sm">
             {nearMeLoading ? "progress_activity" : "near_me"}
           </span>
           <span>{nearMeActive ? `${nearMeCount} nearby` : "Near Me"}</span>
@@ -165,11 +165,11 @@ export default function MapFilters({ markers, pois = [] }: MapFiltersProps) {
             <span className="text-[9px] font-bold text-secondary/70 uppercase tracking-[0.15em]">
               Show on map
             </span>
-            <button
+            <button aria-label="Close"
               onClick={() => setLayersOpen(false)}
               className="p-0.5 hover:bg-surface-container rounded"
             >
-              <span className="material-symbols-outlined text-secondary text-sm">close</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-secondary text-sm">close</span>
             </button>
           </div>
 
@@ -189,7 +189,7 @@ export default function MapFilters({ markers, pois = [] }: MapFiltersProps) {
                     className="w-5 h-5 rounded flex items-center justify-center flex-shrink-0"
                     style={{ backgroundColor: isActive ? cat.color : "#e5e2db" }}
                   >
-                    <span
+                    <span aria-hidden="true"
                       className="material-symbols-outlined text-white"
                       style={{ fontSize: "12px" }}
                     >
@@ -201,7 +201,7 @@ export default function MapFilters({ markers, pois = [] }: MapFiltersProps) {
                   </span>
                   <span className="text-[10px] text-secondary/60 tabular-nums">{count}</span>
                   {isActive && (
-                    <span className="material-symbols-outlined text-primary" style={{ fontSize: "14px" }}>check</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "14px" }}>check</span>
                   )}
                 </button>
               );
@@ -238,7 +238,7 @@ export default function MapFilters({ markers, pois = [] }: MapFiltersProps) {
                 All Markers
                 <span className="text-secondary font-normal ml-2 text-xs">{markers.length}</span>
               </h3>
-              <span className="material-symbols-outlined text-secondary text-sm">
+              <span aria-hidden="true" className="material-symbols-outlined text-secondary text-sm">
                 {showMarkerList ? "expand_more" : "expand_less"}
               </span>
             </div>
@@ -260,7 +260,7 @@ export default function MapFilters({ markers, pois = [] }: MapFiltersProps) {
                       <p className="text-xs font-bold text-on-surface truncate">{m.name}</p>
                       <p className="text-[10px] text-secondary">Mile {m.trailMile}</p>
                     </div>
-                    <span className="material-symbols-outlined text-secondary text-sm">chevron_right</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-secondary text-sm">chevron_right</span>
                   </Link>
                 ))}
               </div>

@@ -24,7 +24,7 @@ export default function XPCard({ xp }: XPCardProps) {
       {/* Header row: rank icon + XP + rank title */}
       <div className="flex items-center gap-4 mb-4">
         <div className="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center flex-shrink-0">
-          <span className="material-symbols-outlined text-primary text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>
             {currentRank.icon}
           </span>
         </div>
@@ -69,7 +69,7 @@ export default function XPCard({ xp }: XPCardProps) {
                 }`}
                 title={`${rank.title} (${rank.minXP} XP)`}
               >
-                <span
+                <span aria-hidden="true"
                   className="material-symbols-outlined text-sm"
                   style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
                 >

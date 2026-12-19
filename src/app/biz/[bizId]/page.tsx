@@ -44,7 +44,7 @@ export default async function BusinessPage({
           href="/trail"
           className="inline-flex items-center gap-1 text-sm text-primary hover:underline"
         >
-          <span className="material-symbols-outlined text-base">
+          <span aria-hidden="true" className="material-symbols-outlined text-base">
             arrow_back
           </span>
           Back to trail
@@ -96,19 +96,19 @@ export default async function BusinessPage({
       <div className="px-4 pb-4">
         <div className="bg-surface-container-low rounded-xl p-4 space-y-3">
           <div className="flex items-start gap-3">
-            <span className="material-symbols-outlined text-on-surface-variant">
+            <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">
               location_on
             </span>
             <p className="text-sm text-on-surface">{business.address}</p>
           </div>
           <div className="flex items-start gap-3">
-            <span className="material-symbols-outlined text-on-surface-variant">
+            <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">
               schedule
             </span>
             <p className="text-sm text-on-surface">{business.openingHours}</p>
           </div>
           <div className="flex items-start gap-3">
-            <span className="material-symbols-outlined text-on-surface-variant">
+            <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">
               call
             </span>
             <a
@@ -120,7 +120,7 @@ export default async function BusinessPage({
           </div>
           {business.website && (
             <div className="flex items-start gap-3">
-              <span className="material-symbols-outlined text-on-surface-variant">
+              <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">
                 language
               </span>
               <a

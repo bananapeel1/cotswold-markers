@@ -77,7 +77,7 @@ export default async function SponsorsPage() {
               </div>
               <div className="absolute -bottom-6 -left-6 bg-surface-container-lowest p-6 rounded-md shadow-xl max-w-[240px] -rotate-3 border border-outline-variant/10">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="material-symbols-outlined text-tertiary">storefront</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-tertiary">storefront</span>
                   <span className="text-[10px] font-bold uppercase tracking-widest font-label">
                     Partner Opportunity
                   </span>
@@ -118,7 +118,7 @@ export default async function SponsorsPage() {
           ].map((card) => (
             <div key={card.title} className={`${card.bg} p-10 rounded-md flex flex-col gap-6`}>
               <div className={`w-14 h-14 rounded-full ${card.iconBg} flex items-center justify-center`}>
-                <span className="material-symbols-outlined text-white text-3xl">
+                <span aria-hidden="true" className="material-symbols-outlined text-white text-3xl">
                   {card.icon}
                 </span>
               </div>
@@ -161,7 +161,7 @@ export default async function SponsorsPage() {
                   <ul className="space-y-4 mb-10 relative z-10 flex-1">
                     {tier.features.map((item) => (
                       <li key={item} className="flex items-center gap-3 text-sm">
-                        <span className="material-symbols-outlined text-primary-fixed text-lg">verified</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-primary-fixed text-lg">verified</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -191,7 +191,7 @@ export default async function SponsorsPage() {
                   <ul className="space-y-4 mb-10 flex-1">
                     {tier.features.map((item) => (
                       <li key={item} className="flex items-center gap-3 text-sm">
-                        <span className="material-symbols-outlined text-primary-container text-lg">check_circle</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-primary-container text-lg">check_circle</span>
                         <span>{item}</span>
                       </li>
                     ))}

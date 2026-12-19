@@ -64,7 +64,7 @@ export default function SegmentChallenges() {
   return (
     <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
       <div className="flex items-center gap-2 mb-1">
-        <span className="material-symbols-outlined text-primary text-base" style={{ fontVariationSettings: "'FILL' 1" }}>
+        <span aria-hidden="true" className="material-symbols-outlined text-primary text-base" style={{ fontVariationSettings: "'FILL' 1" }}>
           timer
         </span>
         <h2 className="font-headline font-bold text-primary text-lg">Segment Challenges</h2>
@@ -88,7 +88,7 @@ export default function SegmentChallenges() {
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center flex-shrink-0">
-                      <span className="material-symbols-outlined text-primary text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
+                      <span aria-hidden="true" className="material-symbols-outlined text-primary text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
                         hiking
                       </span>
                     </div>
@@ -102,7 +102,7 @@ export default function SegmentChallenges() {
                     </div>
                     <div className="text-right shrink-0">
                       <div className="flex items-center gap-1">
-                        <span className="material-symbols-outlined text-yellow-500 text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>emoji_events</span>
+                        <span aria-hidden="true" className="material-symbols-outlined text-yellow-500 text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>emoji_events</span>
                         <span className="text-xs font-bold">{topEntry.name}</span>
                       </div>
                       <p className="text-[10px] text-primary font-bold mt-0.5">{topEntry.accuracy}%</p>
@@ -160,7 +160,7 @@ export default function SegmentChallenges() {
                 className="border border-outline-variant/15 rounded-lg p-4 flex items-center gap-3"
               >
                 <div className="w-10 h-10 rounded-full bg-primary-fixed/50 flex items-center justify-center flex-shrink-0">
-                  <span className="material-symbols-outlined text-primary/60 text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
+                  <span aria-hidden="true" className="material-symbols-outlined text-primary/60 text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
                     hiking
                   </span>
                 </div>
@@ -191,7 +191,7 @@ export default function SegmentChallenges() {
 
       {segments.length === 0 && (
         <div className="text-center py-6">
-          <span className="material-symbols-outlined text-secondary text-3xl mb-2 block">directions_walk</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-secondary text-3xl mb-2 block">directions_walk</span>
           <p className="text-sm text-secondary">
             Scan consecutive markers on the trail to start competing!
           </p>

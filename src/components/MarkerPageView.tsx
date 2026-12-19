@@ -15,6 +15,7 @@ import ContextualPrompts from "@/components/ContextualPrompts";
 import RewardCard from "@/components/RewardCard";
 import StoryTabs from "@/components/StoryTabs";
 import ScanTracker from "@/components/ScanTracker";
+import EmergencyBanner from "@/components/EmergencyBanner";
 import MarkerPageClient from "@/components/MarkerPageClient";
 import SeasonalNotes from "@/components/SeasonalNotes";
 import TrailConditions from "@/components/TrailConditions";
@@ -121,6 +122,9 @@ export default async function MarkerPageView({
           </div>
         </section>
 
+        {/* 2a. Emergency info — high on the page, in the server HTML */}
+        {marker.emergencyInfo?.gridReference && <EmergencyBanner info={marker.emergencyInfo} />}
+
         {/* 2b. Partner — right under the map */}
         {supporter && (
           <SupporterCard
@@ -215,15 +219,17 @@ export default async function MarkerPageView({
       <div className="fixed bottom-8 right-6 z-40 md:hidden flex gap-3 items-center">
         <Link
           href="/my-trail"
+          aria-label="My trail"
           className="bg-surface-container-lowest text-primary shadow-[0px_12px_32px_rgba(28,28,24,0.15)] h-12 w-12 rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
         >
-          <span className="material-symbols-outlined">person</span>
+          <span aria-hidden="true" className="material-symbols-outlined">person</span>
         </Link>
         <Link
           href="/trail"
+          aria-label="Trail map"
           className="bg-primary text-on-primary shadow-[0px_12px_32px_rgba(28,28,24,0.15)] h-12 w-12 rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
         >
-          <span className="material-symbols-outlined">map</span>
+          <span aria-hidden="true" className="material-symbols-outlined">map</span>
         </Link>
       </div>
     </>

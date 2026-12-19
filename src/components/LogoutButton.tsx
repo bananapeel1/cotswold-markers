@@ -14,7 +14,7 @@ export default function LogoutButton() {
       className="p-2 rounded-full hover:bg-surface-container transition-colors active:scale-95"
       title="Sign out"
     >
-      <span className="material-symbols-outlined text-secondary">logout</span>
+      <span aria-hidden="true" className="material-symbols-outlined text-secondary">logout</span>
     </button>
   );
 }

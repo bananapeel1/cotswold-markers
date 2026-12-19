@@ -111,7 +111,7 @@ export default function ImageUpload({
         disabled={uploading}
         className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-surface-container text-sm font-bold text-primary hover:bg-surface-container-high transition-all disabled:opacity-50 active:scale-95"
       >
-        <span className="material-symbols-outlined text-lg">upload</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-lg">upload</span>
         {uploading ? "Uploading..." : preview ? "Replace Image" : "Upload Image"}
       </button>
 

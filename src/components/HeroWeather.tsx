@@ -91,7 +91,7 @@ export default function HeroWeather() {
       <div className="grid grid-cols-3 gap-3 md:gap-6">
         {weather.map((w) => (
           <div key={w.location} className="text-center">
-            <span className="material-symbols-outlined text-3xl md:text-4xl text-primary mb-1 block">
+            <span aria-hidden="true" className="material-symbols-outlined text-3xl md:text-4xl text-primary mb-1 block">
               {weatherIcon(w.code)}
             </span>
             <p className="text-2xl md:text-3xl font-black font-headline text-on-surface">{w.temp}°</p>

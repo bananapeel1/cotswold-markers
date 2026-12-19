@@ -70,7 +70,7 @@ export default function InstallPrompt() {
       <div className="bg-surface-container border border-outline-variant/20 rounded-2xl shadow-xl p-4">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-            <span className="material-symbols-outlined text-primary text-xl">
+            <span aria-hidden="true" className="material-symbols-outlined text-primary text-xl">
               download
             </span>
           </div>
@@ -99,7 +99,7 @@ export default function InstallPrompt() {
             className="text-secondary/60 hover:text-secondary p-1 -mt-1 -mr-1"
             aria-label="Dismiss"
           >
-            <span className="material-symbols-outlined text-lg">close</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-lg">close</span>
           </button>
         </div>
         {!isIos && (

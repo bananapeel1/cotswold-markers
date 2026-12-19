@@ -160,7 +160,7 @@ export default function MyTrailPage() {
                   : "text-secondary hover:bg-surface-container"
               }`}
             >
-              <span className="material-symbols-outlined text-lg" style={activeTab === tab.id ? { fontVariationSettings: "'FILL' 1" } : undefined}>
+              <span aria-hidden="true" className="material-symbols-outlined text-lg" style={activeTab === tab.id ? { fontVariationSettings: "'FILL' 1" } : undefined}>
                 {tab.icon}
               </span>
               <span className="text-[10px] font-bold">{tab.label}</span>
@@ -195,7 +195,7 @@ export default function MyTrailPage() {
               return (
               <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="material-symbols-outlined text-primary text-base" style={{ fontVariationSettings: "'FILL' 1" }}>leaderboard</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-primary text-base" style={{ fontVariationSettings: "'FILL' 1" }}>leaderboard</span>
                   <h2 className="font-headline font-bold text-primary text-lg">Leaderboard</h2>
                 </div>
                 {userRank && (
@@ -235,7 +235,7 @@ export default function MyTrailPage() {
                               : entry.rank === 2 ? "bg-gray-400/15"
                               : "bg-amber-700/15"
                           }`}>
-                            <span
+                            <span aria-hidden="true"
                               className={`material-symbols-outlined text-lg ${
                                 entry.isCurrentUser
                                   ? "text-yellow-300"
@@ -264,24 +264,24 @@ export default function MyTrailPage() {
                               {entry.isCurrentUser && <span className="text-xs font-normal opacity-70 ml-1">(you)</span>}
                             </p>
                             {entry.isComplete && (
-                              <span className={`material-symbols-outlined text-xs ${entry.isCurrentUser ? "text-on-primary" : "text-primary"}`} style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+                              <span aria-hidden="true" className={`material-symbols-outlined text-xs ${entry.isCurrentUser ? "text-on-primary" : "text-primary"}`} style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
                             )}
                           </div>
                           <div className="flex items-center gap-2 mt-0.5">
                             <span className={`text-[10px] font-bold flex items-center gap-0.5 ${entry.isCurrentUser ? "text-on-primary" : "text-primary"}`}>
-                              <span className="material-symbols-outlined text-[10px]" style={{ fontVariationSettings: "'FILL' 1" }}>bolt</span>
+                              <span aria-hidden="true" className="material-symbols-outlined text-[10px]" style={{ fontVariationSettings: "'FILL' 1" }}>bolt</span>
                               {entry.xp.toLocaleString()} XP
                             </span>
                             <span className={`text-[10px] ${entry.isCurrentUser ? "text-on-primary/40" : "text-secondary/40"}`}>|</span>
                             <span className={`text-[10px] flex items-center gap-0.5 ${entry.isCurrentUser ? "text-on-primary/80" : "text-secondary"}`}>
-                              <span className="material-symbols-outlined text-[10px]">location_on</span>
+                              <span aria-hidden="true" className="material-symbols-outlined text-[10px]">location_on</span>
                               {entry.scanCount}/50 markers
                             </span>
                             {entry.rankTitle && (
                               <>
                                 <span className={`text-[10px] ${entry.isCurrentUser ? "text-on-primary/40" : "text-secondary/40"}`}>|</span>
                                 <span className={`text-[10px] flex items-center gap-0.5 ${entry.isCurrentUser ? "text-on-primary/80" : "text-secondary"}`}>
-                                  <span className="material-symbols-outlined text-[10px]" style={{ fontVariationSettings: "'FILL' 1" }}>{entry.rankIcon}</span>
+                                  <span aria-hidden="true" className="material-symbols-outlined text-[10px]" style={{ fontVariationSettings: "'FILL' 1" }}>{entry.rankIcon}</span>
                                   {entry.rankTitle}
                                 </span>
                               </>

@@ -112,7 +112,7 @@ export default function ContextualPrompts({
         <h3 className="font-headline font-bold text-lg">{title}</h3>
         {weather && (
           <span className="text-[10px] font-bold text-secondary flex items-center gap-1 bg-surface-container px-3 py-1 rounded-full">
-            <span className="material-symbols-outlined text-xs">{getWeatherIcon(weather)}</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs">{getWeatherIcon(weather)}</span>
             {Math.round(weather.temperature)}°C · {weather.description}
           </span>
         )}
@@ -140,7 +140,7 @@ export default function ContextualPrompts({
                   </span>
                 )}
                 <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style={{ backgroundColor: cat.iconBg }}>
-                  <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1", color: cat.iconColour }}>
+                  <span aria-hidden="true" className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1", color: cat.iconColour }}>
                     {cat.icon}
                   </span>
                 </div>
@@ -152,7 +152,7 @@ export default function ContextualPrompts({
                 </p>
                 {nearest && (
                   <span className="inline-flex items-center gap-1 mt-auto pt-2 text-[10px] font-bold text-primary">
-                    <span className="material-symbols-outlined text-xs">
+                    <span aria-hidden="true" className="material-symbols-outlined text-xs">
                       near_me
                     </span>
                     {formatDist(nearest.dist)}
@@ -178,7 +178,7 @@ export default function ContextualPrompts({
             }}
             className="w-full flex items-center gap-3 bg-surface-container rounded-md px-4 py-3 active:scale-[0.98] transition-all hover:bg-surface-container-high"
           >
-            <span className="material-symbols-outlined text-tertiary">wc</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-tertiary">wc</span>
             <div className="flex-1 text-left min-w-0">
               <p className="text-xs font-bold truncate">
                 {nearest.name}
@@ -191,7 +191,7 @@ export default function ContextualPrompts({
               )}
             </div>
             <span className="text-[10px] font-bold text-primary flex items-center gap-1 flex-shrink-0">
-              <span className="material-symbols-outlined text-xs">near_me</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-xs">near_me</span>
               {formatDist(nearest.dist)}
             </span>
           </button>
@@ -205,11 +205,11 @@ export default function ContextualPrompts({
             <h4 className="font-headline font-bold text-base">
               {CATEGORIES.find((c) => c.id === expanded)?.label}
             </h4>
-            <button
+            <button aria-label="Close"
               onClick={() => setExpanded(null)}
               className="p-1 hover:bg-surface-container rounded-full"
             >
-              <span className="material-symbols-outlined text-secondary text-lg">
+              <span aria-hidden="true" className="material-symbols-outlined text-secondary text-lg">
                 close
               </span>
             </button>
@@ -242,7 +242,7 @@ export default function ContextualPrompts({
               <div className="flex items-center justify-between">
                 {poi.openingHours ? (
                   <p className="text-[10px] text-on-surface-variant flex items-center gap-1">
-                    <span className="material-symbols-outlined text-xs">
+                    <span aria-hidden="true" className="material-symbols-outlined text-xs">
                       schedule
                     </span>
                     {poi.openingHours}
@@ -254,7 +254,7 @@ export default function ContextualPrompts({
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 bg-primary text-on-primary text-[10px] font-bold px-3 py-1.5 rounded-full active:scale-95 transition-transform"
                 >
-                  <span className="material-symbols-outlined text-xs">
+                  <span aria-hidden="true" className="material-symbols-outlined text-xs">
                     directions_walk
                   </span>
                   Directions

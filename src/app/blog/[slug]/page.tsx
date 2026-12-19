@@ -55,7 +55,7 @@ export default async function BlogPostPage({
             href="/blog"
             className="flex items-center gap-1.5 text-sm font-bold opacity-90 hover:opacity-100 transition-opacity active:scale-95"
           >
-            <span className="material-symbols-outlined text-lg">arrow_back</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-lg">arrow_back</span>
             Blog
           </Link>
           <div className="ml-auto flex items-center gap-2">
@@ -68,7 +68,7 @@ export default async function BlogPostPage({
       <header className="max-w-2xl mx-auto px-6 pt-8 pb-5">
         <div className="mb-4">
           <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full bg-primary text-on-primary">
-            <span className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>{categoryIcon}</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>{categoryIcon}</span>
             {getBlogCategoryLabel(post.category)}
           </span>
         </div>
@@ -83,15 +83,15 @@ export default async function BlogPostPage({
 
         <div className="flex items-center gap-4 mt-4 pt-4 border-t border-outline-variant/20">
           <div className="flex items-center gap-1.5 text-xs text-secondary">
-            <span className="material-symbols-outlined text-sm">person</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">person</span>
             {post.author}
           </div>
           <div className="flex items-center gap-1.5 text-xs text-secondary">
-            <span className="material-symbols-outlined text-sm">calendar_today</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">calendar_today</span>
             {new Date(post.publishedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
           </div>
           <div className="flex items-center gap-1.5 text-xs text-secondary">
-            <span className="material-symbols-outlined text-sm">schedule</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">schedule</span>
             {readingTime} min
           </div>
         </div>
@@ -160,14 +160,14 @@ export default async function BlogPostPage({
             href="/blog"
             className="flex items-center gap-1.5 text-sm font-bold text-primary active:scale-95 transition-transform"
           >
-            <span className="material-symbols-outlined text-lg">arrow_back</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-lg">arrow_back</span>
             All posts
           </Link>
           <Link
             href="/trail"
             className="flex items-center gap-1.5 text-sm text-secondary font-bold"
           >
-            <span className="material-symbols-outlined text-lg">map</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-lg">map</span>
             Trail Map
           </Link>
         </div>

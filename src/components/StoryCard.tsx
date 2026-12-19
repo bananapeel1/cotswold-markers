@@ -5,7 +5,7 @@ export default function StoryCard({ story }: { story: Story }) {
   return (
     <section className="space-y-3 px-4">
       <div className="flex items-center gap-2">
-        <span className="material-symbols-outlined text-primary">
+        <span aria-hidden="true" className="material-symbols-outlined text-primary">
           menu_book
         </span>
         <h3 className="font-headline font-bold text-lg">{story.title}</h3>
@@ -18,7 +18,7 @@ export default function StoryCard({ story }: { story: Story }) {
         className="inline-flex items-center gap-1 text-sm text-primary font-bold group"
       >
         Read full story
-        <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">
+        <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">
           arrow_forward
         </span>
       </Link>

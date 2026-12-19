@@ -28,7 +28,7 @@ export default function DirectionToggle({
       onClick={toggle}
       className="flex items-center gap-2 bg-surface-container px-4 py-2 rounded-full text-xs font-bold text-secondary active:scale-95 transition-all mx-4"
     >
-      <span
+      <span aria-hidden="true"
         className="material-symbols-outlined text-primary text-sm"
         style={{
           transform: direction === "northbound" ? "rotate(0deg)" : "rotate(180deg)",

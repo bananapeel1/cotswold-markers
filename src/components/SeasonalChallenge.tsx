@@ -46,7 +46,7 @@ export default function SeasonalChallenge({ currentMarkerId }: { currentMarkerId
     <section className="mx-4">
       <div className="bg-surface-container-lowest rounded-md p-4 space-y-3">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-base">
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-base">
             {getSeasonIcon(season)}
           </span>
           <h3 className="font-headline font-bold text-sm">

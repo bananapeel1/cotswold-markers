@@ -120,7 +120,7 @@ export default function PersonalTrailMap({ markers, scannedMarkerIds }: Personal
   return (
     <div className="bg-surface-container-lowest rounded-lg shadow-ambient overflow-hidden">
       <div className="flex items-center gap-2 p-5 pb-3">
-        <span className="material-symbols-outlined text-primary text-base">map</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-primary text-base">map</span>
         <h2 className="font-headline font-bold text-primary text-lg">My Trail Map</h2>
         <span className="text-xs text-secondary ml-auto">{scannedCount}/{totalCount} visited</span>
       </div>

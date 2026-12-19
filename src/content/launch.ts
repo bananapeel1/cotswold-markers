@@ -176,7 +176,7 @@ export const DEMO_PAGE = {
   discovery: [
     { ask: "Need a break?", what: "The Broadway Hotel", dist: "1.4 mi", icon: "stay", tint: "#10b981", bg: "#ecfdf5", ink: "#047857" },
     { ask: "Hungry?", what: "Broadway Tower Café", dist: "241 yards", icon: "food", tint: "#f59e0b", bg: "#fffbeb", ink: "#b45309" },
-    { ask: "Thirsty?", what: "Water Tap (Tower Car Park)", dist: "Right here", icon: "water", tint: "#0ea5e9", bg: "#f0f9ff", ink: "#0284c7" },
+    { ask: "Thirsty?", what: "Ask at Morris & Brown Café", dist: "376 yards", icon: "water", tint: "#0ea5e9", bg: "#f0f9ff", ink: "#0284c7" },
     { ask: "Need supplies?", what: "Broadway Deli", dist: "1.3 mi", icon: "shop", tint: "#8b5cf6", bg: "#f5f3ff", ink: "#7c3aed" },
   ],
   toilets: { name: "Toilets (Broadway Tower)", hours: "Tower Barn: 9.30am-4pm weekdays, 9am-5pm weekends", dist: "309 yards" },
@@ -200,17 +200,18 @@ export const DEMO_PLACES = {
     { name: "Tisanes Tea Rooms", type: "Café", dist: "1.4 mi", hours: "Daily: 10am-5pm", lat: 52.0357, lng: -1.8623 },
   ],
   water: [
-    { name: "Water Tap (Tower Car Park)", type: "Water", dist: "Right here", hours: "Seasonal: may be off in winter", lat: 52.025, lng: -1.8358 },
-    { name: "Water Fountain (Village Green)", type: "Water", dist: "1.4 mi", hours: "", lat: 52.0349, lng: -1.8629 },
+    // No public tap on this stretch has a source (pilot research, Dec 2026): cafés give tap water to customers who ask.
+    { name: "Ask at Morris & Brown Café", type: "Water", dist: "376 yards", hours: "Tap water for customers who ask", lat: 52.0219, lng: -1.8363 },
+    { name: "Ask at Broadway Tower Café", type: "Water", dist: "241 yards", hours: "Tap water for customers who ask", lat: 52.0232, lng: -1.8368 },
   ],
   stay: [
     { name: "The Broadway Hotel", type: "Stay", dist: "1.4 mi", hours: "Reception: 24 hours", lat: 52.0355, lng: -1.863 },
     { name: "Crown & Trumpet Inn", type: "Stay", dist: "1.4 mi", hours: "Reception: 8am-10pm", lat: 52.0351, lng: -1.8636 },
   ],
   shop: [
-    { name: "Broadway Deli", type: "Shop", dist: "1.3 mi", hours: "Tue-Sat: 8am-5pm (closed Sun & Mon)", lat: 52.0358, lng: -1.8611 },
+    { name: "Broadway Deli", type: "Shop", dist: "1.3 mi", hours: "Mon-Sat 8am-4.30pm, Sun 9am-4.30pm", lat: 52.0358, lng: -1.8611 },
     { name: "Broadway Pharmacy", type: "Pharmacy", dist: "1.4 mi", hours: "Mon-Fri: 9am-6pm; Sat: 9am-5.30pm", lat: 52.0361332, lng: -1.8618428 },
-    { name: "Co-op Food Broadway", type: "Shop", dist: "1.4 mi", hours: "Daily: 7am-9pm", lat: 52.0366, lng: -1.8625 },
+    { name: "Your Co-op Food, Russell Square", type: "Shop", dist: "1.4 mi", hours: "Daily: 7am-9pm", lat: 52.0366, lng: -1.8625 },
   ],
   wc: [
     { name: "Toilets (Broadway Tower)", type: "Toilets", dist: "309 yards", hours: "Tower Barn: 9.30am-4pm weekdays, 9am-5pm weekends", lat: 52.02242, lng: -1.83598 },

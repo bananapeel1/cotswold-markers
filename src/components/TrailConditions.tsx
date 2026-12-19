@@ -94,7 +94,7 @@ export default function TrailConditions({ markerId }: { markerId: string }) {
         }}
       >
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-secondary text-base">warning</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-secondary text-base">warning</span>
           <h3 className="font-headline font-bold text-sm">Trail Conditions</h3>
           {conditions.length === 0 && !showForm && (
             <span className="text-[11px] text-secondary">· All clear</span>
@@ -133,12 +133,12 @@ export default function TrailConditions({ markerId }: { markerId: string }) {
                   onClick={() => c.photoUrl && setViewingPhoto(c.photoUrl)}
                   className={`flex items-center gap-1 bg-surface-container rounded-full px-2.5 py-1 text-[11px] ${c.photoUrl ? "cursor-pointer active:scale-95 transition-transform" : "cursor-default"}`}
                 >
-                  <span className="material-symbols-outlined text-xs">
+                  <span aria-hidden="true" className="material-symbols-outlined text-xs">
                     {getConditionIcon(c.conditionType)}
                   </span>
                   <span className="font-medium">{getConditionLabel(c.conditionType)}</span>
                   {c.photoUrl && (
-                    <span className="material-symbols-outlined text-xs text-secondary">photo_camera</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-xs text-secondary">photo_camera</span>
                   )}
                   <span className="text-secondary">{timeAgo(c.timestamp)}</span>
                 </button>
@@ -149,7 +149,7 @@ export default function TrailConditions({ markerId }: { markerId: string }) {
           {/* Confirmation */}
           {submitted && (
             <div className="flex items-center gap-2 bg-primary-fixed/30 rounded-md p-2.5 text-xs text-primary font-medium mt-2">
-              <span className="material-symbols-outlined text-xs">check_circle</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-xs">check_circle</span>
               Report submitted. Thank you!
             </div>
           )}
@@ -171,7 +171,7 @@ export default function TrailConditions({ markerId }: { markerId: string }) {
                     : "bg-surface-container-lowest text-on-surface"
                 }`}
               >
-                <span className="material-symbols-outlined text-xs">
+                <span aria-hidden="true" className="material-symbols-outlined text-xs">
                   {getConditionIcon(type)}
                 </span>
                 {getConditionLabel(type)}
@@ -218,11 +218,11 @@ export default function TrailConditions({ markerId }: { markerId: string }) {
           className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
           onClick={() => setViewingPhoto(null)}
         >
-          <button
+          <button aria-label="Close"
             className="absolute top-4 right-4 text-white bg-black/50 w-10 h-10 rounded-full flex items-center justify-center"
             onClick={() => setViewingPhoto(null)}
           >
-            <span className="material-symbols-outlined">close</span>
+            <span aria-hidden="true" className="material-symbols-outlined">close</span>
           </button>
           <img src={viewingPhoto} alt="Condition photo" className="max-w-full max-h-full rounded-lg object-contain" />
         </div>

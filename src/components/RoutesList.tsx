@@ -69,7 +69,7 @@ function Chip({
           : "bg-surface-container text-secondary hover:bg-surface-container-high"
       }`}
     >
-      {icon && <span className="material-symbols-outlined text-[13px]">{icon}</span>}
+      {icon && <span aria-hidden="true" className="material-symbols-outlined text-[13px]">{icon}</span>}
       {children}
     </button>
   );
@@ -179,7 +179,7 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
       {/* Search + near me */}
       <div className="flex flex-col sm:flex-row gap-2 mb-3">
         <div className="relative flex-1">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg pointer-events-none">
+          <span aria-hidden="true" className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg pointer-events-none">
             search
           </span>
           <input
@@ -199,7 +199,7 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
               : "bg-surface-container text-on-surface hover:bg-surface-container-high"
           } ${locState === "loading" ? "opacity-60" : ""}`}
         >
-          <span className="material-symbols-outlined text-sm">
+          <span aria-hidden="true" className="material-symbols-outlined text-sm">
             {locState === "loading" ? "progress_activity" : "near_me"}
           </span>
           {userLoc ? "Near me: on" : "Near me"}
@@ -208,7 +208,7 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
 
       {locState === "denied" && (
         <p className="text-[11px] text-secondary mb-3 flex items-center gap-1">
-          <span className="material-symbols-outlined text-sm">info</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-sm">info</span>
           Couldn&apos;t get your location — search for a town instead.
         </p>
       )}
@@ -293,7 +293,7 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
                     {route.name}
                   </h3>
                   <p className="text-xs text-secondary mt-1 flex items-center gap-1">
-                    <span className="material-symbols-outlined text-xs">location_on</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-xs">location_on</span>
                     {route.startLocation}
                   </p>
                 </div>
@@ -312,30 +312,30 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-on-surface-variant mt-auto">
                 <span className="flex items-center gap-1 font-semibold">
-                  <span className="material-symbols-outlined text-sm">route</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-sm">route</span>
                   {route.distanceMiles} mi
                 </span>
                 {route.ascentM != null && (
                   <span className="flex items-center gap-1 font-semibold">
-                    <span className="material-symbols-outlined text-sm">terrain</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-sm">terrain</span>
                     {route.ascentM} m
                   </span>
                 )}
                 {route.estimatedTime && (
                   <span className="flex items-center gap-1 font-semibold">
-                    <span className="material-symbols-outlined text-sm">schedule</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-sm">schedule</span>
                     {route.estimatedTime}
                   </span>
                 )}
                 {route.poiIds.length > 0 && (
                   <span className="flex items-center gap-1 font-semibold">
-                    <span className="material-symbols-outlined text-sm">pin_drop</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-sm">pin_drop</span>
                     {route.poiIds.length} places
                   </span>
                 )}
                 {route.geometryFile && (
                   <span className="flex items-center gap-1 font-semibold text-primary">
-                    <span className="material-symbols-outlined text-sm">map</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-sm">map</span>
                     Route map
                   </span>
                 )}
@@ -344,7 +344,7 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
               <div className="flex flex-wrap items-center gap-2">
                 {away != null && (
                   <span className="flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700">
-                    <span className="material-symbols-outlined text-[13px]">near_me</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-[13px]">near_me</span>
                     {away < 10 ? away.toFixed(1) : Math.round(away)} mi away
                   </span>
                 )}
@@ -353,7 +353,7 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
                     className="flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-lg"
                     style={{ backgroundColor: gradeStyle.bg, color: gradeStyle.text }}
                   >
-                    <span className="material-symbols-outlined text-sm">{gradeStyle.icon}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-sm">{gradeStyle.icon}</span>
                     {getAccessibilityGradeLabel(grade)}
                   </span>
                 )}
@@ -365,7 +365,7 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
 
       {visible.length === 0 && (
         <div className="text-center py-12">
-          <span className="material-symbols-outlined text-secondary/50 text-4xl">search_off</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-secondary/50 text-4xl">search_off</span>
           <p className="text-sm text-secondary mt-2">No routes match those filters.</p>
           <button onClick={clearAll} className="text-xs font-bold text-primary mt-2 hover:underline">
             Clear all filters

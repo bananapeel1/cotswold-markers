@@ -54,7 +54,7 @@ export default function TrailJournal({ scans, journalEntries, segments }: TrailJ
       {journalEntries.length > 0 && (
         <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
           <div className="flex items-center gap-2 mb-4">
-            <span className="material-symbols-outlined text-primary text-base" style={{ fontVariationSettings: "'FILL' 1" }}>edit_note</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-primary text-base" style={{ fontVariationSettings: "'FILL' 1" }}>edit_note</span>
             <h2 className="font-headline font-bold text-primary text-lg">Journal Entries</h2>
             <span className="text-xs text-secondary ml-auto">{journalEntries.length} {journalEntries.length === 1 ? "entry" : "entries"}</span>
           </div>
@@ -93,7 +93,7 @@ export default function TrailJournal({ scans, journalEntries, segments }: TrailJ
       {/* Scan Timeline */}
       <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient">
         <div className="flex items-center gap-2 mb-4">
-          <span className="material-symbols-outlined text-primary text-base" style={{ fontVariationSettings: "'FILL' 1" }}>timeline</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-base" style={{ fontVariationSettings: "'FILL' 1" }}>timeline</span>
           <h2 className="font-headline font-bold text-primary text-lg">Scan Timeline</h2>
           <span className="text-xs text-secondary ml-auto">{scans.length} scans</span>
         </div>
@@ -114,14 +114,14 @@ export default function TrailJournal({ scans, journalEntries, segments }: TrailJ
             onClick={handleExport}
             className="flex items-center gap-1 text-xs font-bold text-primary bg-primary-fixed px-3 py-1.5 rounded-md active:scale-95 transition-transform"
           >
-            <span className="material-symbols-outlined text-sm">download</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">download</span>
             Export
           </button>
         </div>
 
         {sortedScans.length === 0 ? (
           <div className="text-center py-8">
-            <span className="material-symbols-outlined text-4xl text-secondary/30 mb-2 block">explore</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-4xl text-secondary/30 mb-2 block">explore</span>
             <p className="text-sm text-secondary">
               No scans yet. Visit a marker on the Cotswold Way to get started!
             </p>
@@ -147,7 +147,7 @@ export default function TrailJournal({ scans, journalEntries, segments }: TrailJ
                       </p>
                     </div>
                     {hasJournal && (
-                      <span className="material-symbols-outlined text-primary text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>edit_note</span>
+                      <span aria-hidden="true" className="material-symbols-outlined text-primary text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>edit_note</span>
                     )}
                   </div>
                 );
@@ -169,7 +169,7 @@ export default function TrailJournal({ scans, journalEntries, segments }: TrailJ
       {/* No journal entries yet message */}
       {journalEntries.length === 0 && sortedScans.length > 0 && (
         <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient text-center">
-          <span className="material-symbols-outlined text-3xl text-secondary/30 mb-2 block">edit_note</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-3xl text-secondary/30 mb-2 block">edit_note</span>
           <p className="text-sm text-secondary">No journal entries yet.</p>
           <p className="text-xs text-secondary/60 mt-1">Visit a scanned marker to write about your experience.</p>
         </div>
@@ -181,11 +181,11 @@ export default function TrailJournal({ scans, journalEntries, segments }: TrailJ
           className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
           onClick={() => setViewingPhoto(null)}
         >
-          <button
+          <button aria-label="Close"
             className="absolute top-4 right-4 text-white bg-black/50 w-10 h-10 rounded-full flex items-center justify-center"
             onClick={() => setViewingPhoto(null)}
           >
-            <span className="material-symbols-outlined">close</span>
+            <span aria-hidden="true" className="material-symbols-outlined">close</span>
           </button>
           <img src={viewingPhoto} alt="Full size" className="max-w-full max-h-full rounded-lg object-contain" />
         </div>

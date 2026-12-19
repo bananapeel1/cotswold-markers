@@ -66,7 +66,7 @@ export default function PersonalisedGreeting() {
         href="/trail"
         className="flex items-center justify-center gap-2 w-full bg-primary text-on-primary py-2.5 rounded-full text-sm font-bold active:scale-95 transition-transform"
       >
-        <span className="material-symbols-outlined text-base">hiking</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-base">hiking</span>
         Resume Trail
       </Link>
     </div>

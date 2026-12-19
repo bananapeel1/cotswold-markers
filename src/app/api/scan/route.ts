@@ -92,6 +92,17 @@ export async function POST(request: NextRequest) {
         console.warn("Global scan count update failed:", e);
       }
 
+      // Daily count per marker and source (nfc / qr), for measuring the plates.
+      // No personal data: one counter per day, marker and source.
+      try {
+        await db
+          .collection("scanDaily")
+          .doc(timestamp.slice(0, 10))
+          .set({ [markerId]: { [sanitizedSource]: FieldValue.increment(1) } }, { merge: true });
+      } catch (e) {
+        console.warn("Daily scan count update failed:", e);
+      }
+
       // User-specific tracking
       if (idToken) {
         try {

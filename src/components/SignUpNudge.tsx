@@ -34,7 +34,7 @@ export default function SignUpNudge() {
     <section className="mx-4">
       <div className="bg-surface-container-low rounded-md p-5 border border-outline-variant/20">
         <div className="flex items-start gap-3">
-          <span
+          <span aria-hidden="true"
             className="material-symbols-outlined text-primary text-xl mt-0.5"
             style={{ fontVariationSettings: "'FILL' 1" }}
           >

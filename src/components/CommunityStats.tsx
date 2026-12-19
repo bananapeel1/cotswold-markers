@@ -11,7 +11,7 @@ export default function CommunityStats() {
     <div className="flex items-center justify-center gap-6 flex-wrap text-sm text-secondary">
       {stats.totalWalkers > 0 && (
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-base">group</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-base">group</span>
           <span>
             <strong className="text-primary">{stats.totalWalkers.toLocaleString("en-GB")}</strong> walkers
           </span>

@@ -93,7 +93,7 @@ export default function CommunityPhotoUpload({
         onClick={() => fileRef.current?.click()}
         className="text-[11px] text-secondary flex items-center gap-1 hover:text-primary transition-colors"
       >
-        <span className="material-symbols-outlined text-sm">add_a_photo</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-sm">add_a_photo</span>
         Photo
       </button>
       <input ref={fileRef} type="file" accept="image/*" onChange={handleUpload} className="hidden" />

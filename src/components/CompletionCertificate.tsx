@@ -123,7 +123,7 @@ export default function CompletionCertificate({
   return (
     <div className="bg-surface-container-low rounded-xl p-5">
       <h2 className="font-headline font-bold text-primary text-lg mb-3 flex items-center gap-2">
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>emoji_events</span>
+        <span aria-hidden="true" className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>emoji_events</span>
         Completion Certificate
       </h2>
       <canvas ref={canvasRef} className="hidden" />
@@ -142,14 +142,14 @@ export default function CompletionCertificate({
           onClick={download}
           className="flex-1 bg-surface-container text-primary py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all"
         >
-          <span className="material-symbols-outlined text-base">download</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-base">download</span>
           Download
         </button>
         <button
           onClick={share}
           className="flex-1 bg-primary text-on-primary py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all"
         >
-          <span className="material-symbols-outlined text-base">share</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-base">share</span>
           Share
         </button>
       </div>

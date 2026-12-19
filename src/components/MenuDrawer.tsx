@@ -39,7 +39,7 @@ export function MenuButton({ transparent = false }: { transparent?: boolean }) {
       className="p-2 hover:bg-surface-container rounded-full active:scale-90 transition-all"
       aria-label="Open menu"
     >
-      <span className={`material-symbols-outlined ${transparent ? "text-white" : "text-primary"}`}>menu</span>
+      <span aria-hidden="true" className={`material-symbols-outlined ${transparent ? "text-white" : "text-primary"}`}>menu</span>
     </button>
   );
 }
@@ -98,7 +98,7 @@ export default function MenuDrawer() {
             style={{ padding: "0.5rem", borderRadius: "50%", border: "none", background: "transparent", cursor: "pointer" }}
             aria-label="Close menu"
           >
-            <span className="material-symbols-outlined" style={{ color: "#5e5e5e" }}>close</span>
+            <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "#5e5e5e" }}>close</span>
           </button>
         </div>
 
@@ -119,7 +119,7 @@ export default function MenuDrawer() {
               onClick={() => closeMenu()}
               style={{ display: "flex", alignItems: "center", gap: "1rem", padding: "0.875rem 1rem", borderRadius: "9999px", color: "#1c1c18", textDecoration: "none", fontFamily: "var(--font-manrope, Manrope, sans-serif)", fontWeight: 700 }}
             >
-              <span className="material-symbols-outlined" style={{ color: "#154212" }}>{item.icon}</span>
+              <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "#154212" }}>{item.icon}</span>
               {item.label}
             </Link>
           ))}
@@ -132,7 +132,7 @@ export default function MenuDrawer() {
             onClick={() => closeMenu()}
             style={{ display: "flex", alignItems: "center", gap: "1rem", padding: "0.875rem 1rem", borderRadius: "9999px", color: "#1c1c18", textDecoration: "none", fontFamily: "var(--font-manrope, Manrope, sans-serif)", fontWeight: 700 }}
           >
-            <span className="material-symbols-outlined" style={{ color: "#154212" }}>person</span>
+            <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "#154212" }}>person</span>
             My Trail
           </Link>
 
@@ -144,7 +144,7 @@ export default function MenuDrawer() {
             onClick={() => closeMenu()}
             style={{ display: "none", alignItems: "center", gap: "1rem", padding: "0.875rem 1rem", borderRadius: "9999px", color: "#5e5e5e", textDecoration: "none", fontFamily: "var(--font-manrope, Manrope, sans-serif)", fontWeight: 700 }}
           >
-            <span className="material-symbols-outlined" style={{ color: "#5e5e5e" }}>handshake</span>
+            <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "#5e5e5e" }}>handshake</span>
             Partner With Us
           </Link>
           <a
@@ -154,7 +154,7 @@ export default function MenuDrawer() {
             onClick={() => closeMenu()}
             style={{ display: "flex", alignItems: "center", gap: "1rem", padding: "0.875rem 1rem", borderRadius: "9999px", color: "#5e5e5e", textDecoration: "none", fontFamily: "var(--font-manrope, Manrope, sans-serif)", fontWeight: 700 }}
           >
-            <span className="material-symbols-outlined" style={{ color: "#e67e22" }}>volunteer_activism</span>
+            <span aria-hidden="true" className="material-symbols-outlined" style={{ color: "#e67e22" }}>volunteer_activism</span>
             Support the Trail
           </a>
         </nav>

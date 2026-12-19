@@ -108,7 +108,7 @@ export default function ScanTracker({
             if (!badge) return null;
             return (
               <div key={badgeId}>
-                <span
+                <span aria-hidden="true"
                   className="material-symbols-outlined text-4xl mb-2 block"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
@@ -141,7 +141,7 @@ export default function ScanTracker({
         <div className={`rounded-md p-4 flex items-center gap-3 ${
           sectionComplete ? "bg-primary-fixed text-on-primary-fixed" : "bg-surface-container"
         }`}>
-          <span
+          <span aria-hidden="true"
             className="material-symbols-outlined"
             style={sectionComplete ? { fontVariationSettings: "'FILL' 1" } : undefined}
           >
@@ -160,14 +160,14 @@ export default function ScanTracker({
       <div className="bg-surface-container-low rounded-md p-5">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>
+            <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>
               {isComplete ? "emoji_events" : "hiking"}
             </span>
             <span className="font-headline font-bold text-base">Trail Explorer</span>
           </div>
           {streak.current > 0 && (
             <div className="flex items-center gap-1 bg-primary-fixed text-on-primary-fixed px-2.5 py-1 rounded-full">
-              <span className="material-symbols-outlined text-xs">local_fire_department</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-xs">local_fire_department</span>
               <span className="text-[10px] font-bold">{streak.current} day streak</span>
             </div>
           )}
@@ -198,7 +198,7 @@ export default function ScanTracker({
                   }`}
                   title={badge.name}
                 >
-                  <span className="material-symbols-outlined text-sm" style={earned ? { fontVariationSettings: "'FILL' 1" } : undefined}>
+                  <span aria-hidden="true" className="material-symbols-outlined text-sm" style={earned ? { fontVariationSettings: "'FILL' 1" } : undefined}>
                     {badge.icon}
                   </span>
                 </div>
@@ -235,7 +235,7 @@ export default function ScanTracker({
               }}
               className="w-full bg-primary text-on-primary py-3 rounded-full font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform"
             >
-              <span className="material-symbols-outlined">share</span>
+              <span aria-hidden="true" className="material-symbols-outlined">share</span>
               Share Achievement
             </button>
           </div>
@@ -248,10 +248,10 @@ export default function ScanTracker({
         className="w-full flex items-center justify-between bg-surface-container-low rounded-md px-5 py-3 text-sm font-bold text-primary"
       >
         <span className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-base">workspace_premium</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-base">workspace_premium</span>
           Badges ({badges.length}/{badgeDefs.length})
         </span>
-        <span className="material-symbols-outlined text-base transition-transform" style={{ transform: showAllBadges ? "rotate(180deg)" : "none" }}>
+        <span aria-hidden="true" className="material-symbols-outlined text-base transition-transform" style={{ transform: showAllBadges ? "rotate(180deg)" : "none" }}>
           expand_more
         </span>
       </button>
@@ -275,7 +275,7 @@ export default function ScanTracker({
                           earned ? "bg-primary-fixed active:scale-95 cursor-pointer" : "bg-surface-container opacity-50 cursor-default"
                         }`}
                       >
-                        <span
+                        <span aria-hidden="true"
                           className={`material-symbols-outlined text-xl mb-1 ${earned ? "text-primary" : "text-secondary"}`}
                           style={earned ? { fontVariationSettings: "'FILL' 1" } : undefined}
                         >
@@ -339,7 +339,7 @@ export default function ScanTracker({
               onClick={(e) => e.stopPropagation()}
             >
               <div className="w-20 h-20 bg-primary-fixed rounded-full flex items-center justify-center mx-auto mb-4">
-                <span
+                <span aria-hidden="true"
                   className="material-symbols-outlined text-primary text-4xl"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
@@ -368,7 +368,7 @@ export default function ScanTracker({
                   }}
                   className="flex-1 bg-primary text-on-primary py-3 rounded-full font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform"
                 >
-                  <span className="material-symbols-outlined text-base">share</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-base">share</span>
                   Share
                 </button>
                 <button

@@ -71,7 +71,7 @@ export default function WeatherStrip() {
     <section className="py-4 px-6 max-w-7xl mx-auto">
       <div className="bg-surface-container rounded-md p-4">
         <div className="flex items-center gap-2 mb-3">
-          <span className="material-symbols-outlined text-primary text-sm">cloud</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-sm">cloud</span>
           <span className="text-xs font-bold text-secondary uppercase tracking-widest">
             Trail Weather Now
           </span>
@@ -79,7 +79,7 @@ export default function WeatherStrip() {
         <div className="grid grid-cols-3 gap-3">
           {weather.map((w) => (
             <div key={w.location} className="text-center">
-              <span className="material-symbols-outlined text-2xl text-primary mb-1 block">
+              <span aria-hidden="true" className="material-symbols-outlined text-2xl text-primary mb-1 block">
                 {weatherIcon(w.code)}
               </span>
               <p className="text-lg font-bold text-on-surface">{w.temp}°</p>

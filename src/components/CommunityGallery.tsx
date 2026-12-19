@@ -38,11 +38,11 @@ export default function CommunityGallery({ markerId }: { markerId: string }) {
     return (
       <section className="mx-4">
         <div className="flex items-center gap-2 mb-2">
-          <span className="material-symbols-outlined text-secondary text-base">photo_library</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-secondary text-base">photo_library</span>
           <h3 className="font-headline font-bold text-sm">Community Photos</h3>
         </div>
         <div className="bg-surface-container-lowest rounded-md p-4 text-center">
-          <span className="material-symbols-outlined text-3xl text-secondary/40 mb-1 block">add_a_photo</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-3xl text-secondary/40 mb-1 block">add_a_photo</span>
           <p className="text-xs text-secondary">
             {user
               ? "Be the first to share a photo of this spot."
@@ -80,7 +80,7 @@ export default function CommunityGallery({ markerId }: { markerId: string }) {
     <section className="mx-4">
       {/* Header */}
       <div className="flex items-center gap-2 mb-2">
-        <span className="material-symbols-outlined text-secondary text-base">photo_library</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-secondary text-base">photo_library</span>
         <h3 className="font-headline font-bold text-sm">Community Photos</h3>
         <span className="text-[11px] text-secondary">{photos.length}</span>
       </div>
@@ -136,11 +136,11 @@ export default function CommunityGallery({ markerId }: { markerId: string }) {
           className="fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-center p-4"
           onClick={() => setViewing(null)}
         >
-          <button
+          <button aria-label="Close"
             className="absolute top-4 right-4 text-white bg-black/50 w-10 h-10 rounded-full flex items-center justify-center z-10"
             onClick={() => setViewing(null)}
           >
-            <span className="material-symbols-outlined">close</span>
+            <span aria-hidden="true" className="material-symbols-outlined">close</span>
           </button>
 
           <img
@@ -161,7 +161,7 @@ export default function CommunityGallery({ markerId }: { markerId: string }) {
             {user && user.uid !== viewing.userId && (
               reported.has(viewing.id) ? (
                 <span className="text-[10px] text-white/50 flex items-center gap-1">
-                  <span className="material-symbols-outlined text-xs">check</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-xs">check</span>
                   Reported
                 </span>
               ) : (
@@ -170,7 +170,7 @@ export default function CommunityGallery({ markerId }: { markerId: string }) {
                   disabled={reporting}
                   className="text-[10px] text-white/60 flex items-center gap-1 hover:text-white/90 transition-colors"
                 >
-                  <span className="material-symbols-outlined text-xs">flag</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-xs">flag</span>
                   Report
                 </button>
               )

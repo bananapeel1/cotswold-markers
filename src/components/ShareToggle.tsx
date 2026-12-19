@@ -31,7 +31,7 @@ export default function ShareToggle({ shared, onToggle, disabled }: ShareToggleP
           : "bg-surface-container text-secondary"
       }`}
     >
-      <span className="material-symbols-outlined text-xs">
+      <span aria-hidden="true" className="material-symbols-outlined text-xs">
         {shared ? "public" : "public_off"}
       </span>
       {toggling ? "..." : shared ? "Shared" : "Share"}

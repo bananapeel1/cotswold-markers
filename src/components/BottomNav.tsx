@@ -26,7 +26,7 @@ export default function BottomNav({ active = "home" }: { active?: NavItem }) {
                 : "text-secondary opacity-70 hover:opacity-100"
             }`}
           >
-            <span
+            <span aria-hidden="true"
               className="material-symbols-outlined"
               style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}
             >

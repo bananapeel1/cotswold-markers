@@ -49,7 +49,7 @@ export default function RouteElevation({ points, ascentM }: Props) {
     <div className="bg-surface-container-low rounded-md p-4">
       <div className="flex items-center justify-between mb-1">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary text-lg">terrain</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-lg">terrain</span>
           <h2 className="font-headline font-bold text-base">Elevation</h2>
         </div>
         <div className="text-[11px] text-secondary tabular-nums">

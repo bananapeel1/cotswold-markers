@@ -16,7 +16,7 @@ export default function FeaturedPhoto({ photo }: { photo: FeaturedPhotoData | nu
     <section className="py-16 md:py-24 bg-surface">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center gap-2 mb-2">
-          <span className="material-symbols-outlined text-primary">emoji_events</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-primary">emoji_events</span>
           <h2 className="font-headline font-black text-2xl md:text-3xl">
             Photo of the Month
           </h2>
@@ -31,7 +31,7 @@ export default function FeaturedPhoto({ photo }: { photo: FeaturedPhotoData | nu
               className="w-full aspect-[4/3] object-cover"
             />
             <div className="absolute top-3 left-3 bg-primary text-on-primary rounded-full px-3 py-1 text-[11px] font-bold flex items-center gap-1">
-              <span className="material-symbols-outlined text-xs">star</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-xs">star</span>
               Featured
             </div>
           </div>
@@ -41,7 +41,7 @@ export default function FeaturedPhoto({ photo }: { photo: FeaturedPhotoData | nu
             </p>
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-primary-fixed rounded-full flex items-center justify-center">
-                <span className="material-symbols-outlined text-primary text-sm">person</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-primary text-sm">person</span>
               </div>
               <div>
                 <p className="font-bold text-sm">{photo.userName}</p>

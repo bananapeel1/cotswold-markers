@@ -148,7 +148,7 @@ export default function JournalEntry({ markerId }: { markerId: string }) {
         }}
       >
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-secondary text-base">edit_note</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-secondary text-base">edit_note</span>
           <h3 className="font-headline font-bold text-sm">My Journal</h3>
           {hasScanned && entries.length === 0 && !showForm && !loading && (
             <span className="text-[11px] text-secondary">· No entries yet</span>
@@ -178,7 +178,7 @@ export default function JournalEntry({ markerId }: { markerId: string }) {
       {/* Expanded: sign-in / scan prompt for non-scanned users */}
       {expanded && !hasScanned && (
         <div className="mt-2 flex items-center gap-2">
-          <span className="material-symbols-outlined text-secondary text-xs">lock</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-secondary text-xs">lock</span>
           <p className="text-[11px] text-secondary">
             {!user ? (
               <><Link href="/login" className="text-primary font-bold">Sign in</Link>{" "}to write journal entries</>
@@ -228,7 +228,7 @@ export default function JournalEntry({ markerId }: { markerId: string }) {
                 onClick={() => fileRef.current?.click()}
                 className="text-[11px] text-secondary flex items-center gap-1 hover:text-primary transition-colors"
               >
-                <span className="material-symbols-outlined text-sm">add_a_photo</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-sm">add_a_photo</span>
                 Photo
               </button>
             )}
@@ -301,17 +301,17 @@ export default function JournalEntry({ markerId }: { markerId: string }) {
                         )}
                       </div>
                       <div className="flex gap-0.5">
-                        <button
+                        <button aria-label="Edit entry"
                           onClick={() => { setEditingId(entry.id); setEditNote(entry.note); }}
                           className="p-1 hover:bg-surface-container rounded-full text-secondary"
                         >
-                          <span className="material-symbols-outlined text-xs">edit</span>
+                          <span aria-hidden="true" className="material-symbols-outlined text-xs">edit</span>
                         </button>
-                        <button
+                        <button aria-label="Delete entry"
                           onClick={() => handleDelete(entry.id)}
                           className="p-1 hover:bg-error-container rounded-full text-error"
                         >
-                          <span className="material-symbols-outlined text-xs">delete</span>
+                          <span aria-hidden="true" className="material-symbols-outlined text-xs">delete</span>
                         </button>
                       </div>
                     </div>
@@ -329,11 +329,11 @@ export default function JournalEntry({ markerId }: { markerId: string }) {
           className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
           onClick={() => setViewingPhoto(null)}
         >
-          <button
+          <button aria-label="Close"
             className="absolute top-4 right-4 text-white bg-black/50 w-10 h-10 rounded-full flex items-center justify-center"
             onClick={() => setViewingPhoto(null)}
           >
-            <span className="material-symbols-outlined">close</span>
+            <span aria-hidden="true" className="material-symbols-outlined">close</span>
           </button>
           <img src={viewingPhoto} alt="Full size" className="max-w-full max-h-full rounded-lg object-contain" />
         </div>

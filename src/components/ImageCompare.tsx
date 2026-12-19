@@ -46,7 +46,7 @@ export default function ImageCompare({
     <section className="px-4 space-y-3">
       {title && (
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary">
+          <span aria-hidden="true" className="material-symbols-outlined text-primary">
             compare
           </span>
           <h3 className="font-headline font-bold text-lg">{title}</h3>
@@ -68,7 +68,7 @@ export default function ImageCompare({
             <img src={beforeImage} alt={beforeLabel} className="w-full h-full object-cover" />
           ) : (
             <div className="text-center text-secondary/40">
-              <span className="material-symbols-outlined text-4xl block mb-2">wb_sunny</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-4xl block mb-2">wb_sunny</span>
               <p className="text-xs font-bold">{beforeLabel}</p>
               <p className="text-[10px]">Upload in admin</p>
             </div>
@@ -84,7 +84,7 @@ export default function ImageCompare({
             <img src={afterImage} alt={afterLabel} className="w-full h-full object-cover" />
           ) : (
             <div className="text-center text-secondary/40">
-              <span className="material-symbols-outlined text-4xl block mb-2">ac_unit</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-4xl block mb-2">ac_unit</span>
               <p className="text-xs font-bold">{afterLabel}</p>
               <p className="text-[10px]">Upload in admin</p>
             </div>
@@ -97,7 +97,7 @@ export default function ImageCompare({
           style={{ left: `${position}%`, transform: "translateX(-50%)" }}
         >
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-xl flex items-center justify-center">
-            <span className="material-symbols-outlined text-primary text-sm">
+            <span aria-hidden="true" className="material-symbols-outlined text-primary text-sm">
               swap_horiz
             </span>
           </div>

@@ -19,7 +19,7 @@ export default function MarkerHeader({ marker }: { marker: Marker }) {
   return (
     <section className="mt-4 px-4">
       <div className="flex items-center gap-2 mb-1">
-        <span
+        <span aria-hidden="true"
           className="material-symbols-outlined text-primary text-sm"
           style={{ fontVariationSettings: "'FILL' 1" }}
         >
@@ -32,9 +32,15 @@ export default function MarkerHeader({ marker }: { marker: Marker }) {
       <h2 className="text-4xl font-headline font-extrabold tracking-tight text-primary leading-none">
         {marker.name}
       </h2>
+      {marker.subtitle && (
+        <p className="mt-2 font-headline text-lg font-bold text-secondary">{marker.subtitle}</p>
+      )}
+      {marker.description && (
+        <p className="mt-3 text-base leading-relaxed text-on-surface">{marker.description}</p>
+      )}
       {scanCount !== null && scanCount > 0 && (
         <div className="flex items-center gap-1.5 mt-2 text-secondary">
-          <span className="material-symbols-outlined text-sm">group</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-sm">group</span>
           <span className="text-xs">
             {scanCount} walker{scanCount !== 1 ? "s" : ""} scanned
           </span>

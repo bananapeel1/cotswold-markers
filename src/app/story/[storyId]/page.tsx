@@ -71,7 +71,7 @@ export default async function StoryPage({
             href={linkedMarkers[0] ? `/m/${linkedMarkers[0].shortCode}` : "/"}
             className="flex items-center gap-1.5 text-sm font-bold opacity-90 hover:opacity-100 transition-opacity active:scale-95"
           >
-            <span className="material-symbols-outlined text-lg">arrow_back</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-lg">arrow_back</span>
             {linkedMarkers[0] ? linkedMarkers[0].name : "Home"}
           </Link>
           <div className="ml-auto flex items-center gap-2">
@@ -85,7 +85,7 @@ export default async function StoryPage({
         {/* Category pill */}
         <div className="mb-4">
           <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full bg-primary text-on-primary">
-            <span className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>{categoryIcon}</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>{categoryIcon}</span>
             {story.category}
           </span>
         </div>
@@ -103,12 +103,12 @@ export default async function StoryPage({
         {/* Meta row */}
         <div className="flex items-center gap-4 mt-4 pt-4 border-t border-outline-variant/20">
           <div className="flex items-center gap-1.5 text-xs text-secondary">
-            <span className="material-symbols-outlined text-sm">schedule</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">schedule</span>
             {readingTime} min read
           </div>
           {story.attribution && (
             <div className="flex items-center gap-1.5 text-xs text-secondary">
-              <span className="material-symbols-outlined text-sm">source</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-sm">source</span>
               {story.attribution}
             </div>
           )}
@@ -166,7 +166,7 @@ export default async function StoryPage({
         {story.trailSecret && (
           <div className="my-8 bg-amber-50 border border-amber-200 rounded-md p-4">
             <div className="flex items-center gap-2 mb-2">
-              <span className="material-symbols-outlined text-amber-700 text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
+              <span aria-hidden="true" className="material-symbols-outlined text-amber-700 text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
                 tips_and_updates
               </span>
               <span className="text-xs font-bold uppercase tracking-widest text-amber-800">Trail Secret</span>
@@ -181,7 +181,7 @@ export default async function StoryPage({
         <section className="max-w-2xl mx-auto px-6 pb-12">
           <div className="border-t border-outline-variant/20 pt-6">
             <div className="flex items-center gap-2 mb-3">
-              <span className="material-symbols-outlined text-primary text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
+              <span aria-hidden="true" className="material-symbols-outlined text-primary text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>
                 explore
               </span>
               <h2 className="font-headline font-bold text-base">Discover at these markers</h2>
@@ -202,7 +202,7 @@ export default async function StoryPage({
                       Mile {m.trailMile} · {m.subtitle}
                     </p>
                   </div>
-                  <span className="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-0.5 transition-all text-lg">
+                  <span aria-hidden="true" className="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-0.5 transition-all text-lg">
                     chevron_right
                   </span>
                 </Link>
@@ -219,14 +219,14 @@ export default async function StoryPage({
             href={linkedMarkers[0] ? `/m/${linkedMarkers[0].shortCode}` : "/trail"}
             className="flex-1 bg-primary text-on-primary py-3 rounded-md font-bold text-sm text-center active:scale-[0.98] transition-transform flex items-center justify-center gap-2"
           >
-            <span className="material-symbols-outlined text-base">arrow_back</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_back</span>
             {linkedMarkers[0] ? `Back to ${linkedMarkers[0].shortCode}` : "Explore Trail"}
           </Link>
           <Link
             href="/trail"
             className="bg-surface-container text-on-surface py-3 px-4 rounded-md font-bold text-sm active:scale-[0.98] transition-transform flex items-center gap-1.5"
           >
-            <span className="material-symbols-outlined text-base">map</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-base">map</span>
             Map
           </Link>
         </div>

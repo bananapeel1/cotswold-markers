@@ -84,7 +84,7 @@ const WY = 654;
 const TAGS = [
   { a: [1098, 404], k: "You are here", v: `${DEMO_PAGE.name} · 312 m`, wide: true, left: true },
   { a: [636, 640], an: [720, 702], k: "Ahead", v: `${DEMO_PAGE.next[1].name} · ${DEMO_PAGE.next[1].mi.replace(" ", "\u00a0")}` },
-  { a: [900, 905], k: DEMO_PAGE.discovery[2].ask, v: `Water tap · ${DEMO_PAGE.discovery[2].dist.toLowerCase()}` },
+  { a: [900, 905], k: DEMO_PAGE.discovery[2].ask, v: `Tap water at the café · ${DEMO_PAGE.discovery[2].dist.toLowerCase()}` },
   { a: [772, 531], k: "On the skyline", v: "Bredon Hill" },
 ] as const;
 

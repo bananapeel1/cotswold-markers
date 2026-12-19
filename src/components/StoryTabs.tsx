@@ -31,7 +31,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
   return (
     <section className="space-y-4 px-4">
       <div className="flex items-center gap-2">
-        <span className="material-symbols-outlined text-primary">menu_book</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-primary">menu_book</span>
         <h3 className="font-headline font-bold text-lg">Stories</h3>
       </div>
 
@@ -51,7 +51,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
                     : "bg-surface-container text-secondary hover:bg-surface-container-high"
                 }`}
               >
-                <span className="material-symbols-outlined text-sm">{cfg.icon}</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-sm">{cfg.icon}</span>
                 {cfg.label}
               </button>
             );
@@ -62,7 +62,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
       {/* Active story */}
       <div className="bg-surface-container-lowest rounded-md p-5 shadow-ambient">
         <div className="flex items-center gap-2 mb-3">
-          <span className="material-symbols-outlined text-primary text-lg">
+          <span aria-hidden="true" className="material-symbols-outlined text-primary text-lg">
             {config.icon}
           </span>
           <span className="text-[9px] font-bold uppercase tracking-widest text-secondary bg-surface-container px-2 py-0.5 rounded-full">
@@ -80,7 +80,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
               {activeStory.summary} {activeStory.body.slice(0, 200)}...
             </p>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span
+              <span aria-hidden="true"
                 className="material-symbols-outlined text-3xl text-secondary mb-2"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
@@ -100,7 +100,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
             {/* Trail Secret callout */}
             {activeStory.trailSecret && (
               <div className="bg-amber-50 border border-amber-200 rounded-md p-4 mb-4 flex items-start gap-3">
-                <span
+                <span aria-hidden="true"
                   className="material-symbols-outlined text-amber-600 text-xl flex-shrink-0 mt-0.5"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
@@ -123,7 +123,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
                 className="inline-flex items-center gap-1 text-sm text-primary font-bold group"
               >
                 Read full story
-                <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">
+                <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">
                   arrow_forward
                 </span>
               </Link>

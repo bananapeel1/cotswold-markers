@@ -117,7 +117,7 @@ export default function AudioPlayer({
     return (
       <div className="flex items-center gap-4 bg-surface-container rounded-full px-5 py-3 opacity-50">
         <div className="flex-shrink-0 w-10 h-10 rounded-full bg-surface-variant text-secondary flex items-center justify-center">
-          <span className="material-symbols-outlined text-lg">headphones</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-lg">headphones</span>
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-xs font-bold truncate">{storyTitle}</p>
@@ -134,12 +134,13 @@ export default function AudioPlayer({
       <button
         onClick={togglePlay}
         disabled={loading}
+        aria-label={loading ? "Loading story audio" : playing ? "Pause story" : "Play story"}
         className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform disabled:opacity-60"
       >
         {loading ? (
-          <span className="material-symbols-outlined text-lg animate-spin">progress_activity</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-lg animate-spin">progress_activity</span>
         ) : (
-          <span className="material-symbols-outlined text-lg">
+          <span aria-hidden="true" className="material-symbols-outlined text-lg">
             {playing ? "pause" : "play_arrow"}
           </span>
         )}

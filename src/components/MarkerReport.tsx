@@ -82,10 +82,10 @@ export default function MarkerReport({ markerId }: { markerId: string }) {
       {!showForm && (
         <div className="flex items-center justify-between">
           <button
-            onClick={() => user ? setShowForm(true) : undefined}
+            onClick={() => (user ? setShowForm(true) : (window.location.href = "/login"))}
             className="flex items-center gap-1.5 text-[11px] text-secondary hover:text-on-surface transition-colors"
           >
-            <span className="material-symbols-outlined text-xs">report</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs">report</span>
             {openReports.length > 0
               ? <span>Report a problem <span className="text-error font-medium">· {openReports.length} open</span></span>
               : <span>Report a problem</span>
@@ -107,17 +107,17 @@ export default function MarkerReport({ markerId }: { markerId: string }) {
               key={r.id}
               className="flex items-center gap-1 bg-error-container/20 rounded-full px-2 py-0.5 text-[10px]"
             >
-              <span className="material-symbols-outlined text-[10px] text-error">
+              <span aria-hidden="true" className="material-symbols-outlined text-[10px] text-error">
                 {getIssueIcon(r.issueType)}
               </span>
               <span>{getIssueLabel(r.issueType)}</span>
               <span className="text-secondary">{timeAgo(r.timestamp)}</span>
               {user && r.userId === user.uid && (
-                <button
+                <button aria-label="Close"
                   onClick={() => handleDelete(r.id)}
                   className="ml-0.5 text-secondary hover:text-error"
                 >
-                  <span className="material-symbols-outlined text-[10px]">close</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[10px]">close</span>
                 </button>
               )}
             </div>
@@ -135,11 +135,11 @@ export default function MarkerReport({ markerId }: { markerId: string }) {
         <div className="bg-surface-container rounded-md p-3 space-y-2.5">
           <div className="flex items-center justify-between">
             <p className="text-xs font-bold">What&apos;s the issue?</p>
-            <button
+            <button aria-label="Close"
               onClick={() => { setShowForm(false); setSelectedType(null); setNote(""); setPhotoUrl(null); setPhotoStoragePath(null); setError(null); }}
               className="text-secondary"
             >
-              <span className="material-symbols-outlined text-sm">close</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-sm">close</span>
             </button>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -153,7 +153,7 @@ export default function MarkerReport({ markerId }: { markerId: string }) {
                     : "bg-surface-container-lowest text-on-surface"
                 }`}
               >
-                <span className="material-symbols-outlined text-xs">
+                <span aria-hidden="true" className="material-symbols-outlined text-xs">
                   {getIssueIcon(type)}
                 </span>
                 {getIssueLabel(type)}

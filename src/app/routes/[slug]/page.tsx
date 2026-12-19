@@ -54,7 +54,7 @@ export default async function RouteDetailPage({
             href="/routes"
             className="inline-flex items-center gap-1 text-xs font-bold text-secondary hover:text-primary mb-4"
           >
-            <span className="material-symbols-outlined text-sm">arrow_back</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">arrow_back</span>
             All circular routes
           </Link>
 
@@ -62,30 +62,30 @@ export default async function RouteDetailPage({
             {route.name}
           </h1>
           <p className="text-sm text-secondary flex items-center gap-1 mb-4">
-            <span className="material-symbols-outlined text-sm">location_on</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-sm">location_on</span>
             Starts: {route.startLocation}
           </p>
 
           {/* Stats row */}
           <div className="flex flex-wrap items-center gap-3 mb-5">
             <span className="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full text-xs font-bold text-on-surface">
-              <span className="material-symbols-outlined text-sm text-primary">route</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">route</span>
               {route.distanceMiles} miles
             </span>
             {route.estimatedTime && (
               <span className="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full text-xs font-bold text-on-surface">
-                <span className="material-symbols-outlined text-sm text-primary">schedule</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">schedule</span>
                 {route.estimatedTime}
               </span>
             )}
             {route.ascentM != null && (
               <span className="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full text-xs font-bold text-on-surface">
-                <span className="material-symbols-outlined text-sm text-primary">elevation</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">elevation</span>
                 {route.ascentM}m ascent
               </span>
             )}
             <span className="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full text-xs font-bold text-on-surface">
-              <span className="material-symbols-outlined text-sm text-primary">signal_cellular_alt</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary">signal_cellular_alt</span>
               {getDifficultyLabel(route.difficulty)}
             </span>
           </div>
@@ -118,7 +118,7 @@ export default async function RouteDetailPage({
           {route.accessibility && (
             <section className="bg-surface-container-low rounded-md p-5 mb-6">
               <div className="flex items-center gap-2 mb-2">
-                <span className="material-symbols-outlined text-primary">accessible</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-primary">accessible</span>
                 <h2 className="font-headline font-bold text-base">
                   {getAccessibilityGradeLabel(route.accessibility.grade)}
                 </h2>
@@ -181,7 +181,7 @@ export default async function RouteDetailPage({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-primary text-on-primary text-xs font-bold px-5 py-3 rounded-full active:scale-95 transition-transform"
             >
-              <span className="material-symbols-outlined text-sm">open_in_new</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-sm">open_in_new</span>
               Full route guide at {route.source}
             </a>
             {route.pdfUrl && (
@@ -191,7 +191,7 @@ export default async function RouteDetailPage({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-surface-container text-on-surface text-xs font-bold px-5 py-3 rounded-full active:scale-95 transition-transform"
               >
-                <span className="material-symbols-outlined text-sm">picture_as_pdf</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-sm">picture_as_pdf</span>
                 Route guide PDF
               </a>
             )}
@@ -202,7 +202,7 @@ export default async function RouteDetailPage({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-surface-container text-on-surface text-xs font-bold px-5 py-3 rounded-full active:scale-95 transition-transform"
               >
-                <span className="material-symbols-outlined text-sm">download</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-sm">download</span>
                 GPX (official download)
               </a>
             )}

@@ -212,7 +212,7 @@ export default async function DevelopmentHome() {
                 <div
                   className={`${style.iconBg} w-12 h-12 rounded-full flex items-center justify-center mb-10 group-hover:scale-110 transition-transform`}
                 >
-                  <span className="material-symbols-outlined">{step.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined">{step.icon}</span>
                 </div>
                 <h3 className="font-headline text-2xl font-bold mb-4">
                   {step.title}
@@ -241,7 +241,7 @@ export default async function DevelopmentHome() {
               </div>
               {/* Floating info card */}
               <div className="absolute -bottom-6 -right-4 md:right-auto md:-left-6 z-20 bg-surface-container-lowest rounded-md p-4 shadow-xl flex items-center gap-3 border border-outline-variant/10">
-                <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>
+                <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>
                   location_on
                 </span>
                 <div>
@@ -269,7 +269,7 @@ export default async function DevelopmentHome() {
               <div className="space-y-5 mb-8">
                 {content.wanderers.features.map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <span className="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-full text-lg">
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-full text-lg">
                       {item.icon}
                     </span>
                     <div>
@@ -284,7 +284,7 @@ export default async function DevelopmentHome() {
                 className="bg-primary text-on-primary px-8 py-3.5 rounded-full font-headline font-bold shadow-lg hover:translate-y-[-2px] transition-all inline-flex items-center gap-2"
               >
                 Explore the Trail
-                <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-sm">arrow_forward</span>
               </Link>
             </div>
           </div>
@@ -326,7 +326,7 @@ export default async function DevelopmentHome() {
                     <span className="text-[9px] font-bold uppercase tracking-widest bg-surface-container px-3 py-1 rounded-full text-secondary">
                       {style.tag}
                     </span>
-                    <span className="material-symbols-outlined text-primary text-xl group-hover:scale-110 transition-transform">
+                    <span aria-hidden="true" className="material-symbols-outlined text-primary text-xl group-hover:scale-110 transition-transform">
                       {style.icon}
                     </span>
                   </div>
@@ -342,7 +342,7 @@ export default async function DevelopmentHome() {
                 className="inline-flex items-center gap-2 text-primary font-bold group"
               >
                 Every marker page
-                <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">
+                <span aria-hidden="true" className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">
                   arrow_forward
                 </span>
               </Link>

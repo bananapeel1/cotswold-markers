@@ -29,7 +29,7 @@ export default function ShareMarkerCard({
       onClick={share}
       className="w-full flex items-center justify-center gap-2 bg-surface-container text-primary py-2.5 rounded-full text-xs font-bold active:scale-95 transition-all"
     >
-      <span className="material-symbols-outlined text-sm">share</span>
+      <span aria-hidden="true" className="material-symbols-outlined text-sm">share</span>
       Share this scan
     </button>
   );

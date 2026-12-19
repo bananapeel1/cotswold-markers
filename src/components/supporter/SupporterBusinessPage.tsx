@@ -25,7 +25,7 @@ export default function SupporterBusinessPage({ slug }: { slug: string }) {
             href={`/${sponsor.slug}`}
             className="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline"
           >
-            <span className="material-symbols-outlined text-base">arrow_back</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-base">arrow_back</span>
             Back to the trail
           </Link>
         </div>
@@ -33,7 +33,7 @@ export default function SupporterBusinessPage({ slug }: { slug: string }) {
         {/* Header */}
         <section className="px-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-[10px] font-bold uppercase tracking-widest font-label">
-            <span className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>
               star
             </span>
             Partner
@@ -54,7 +54,7 @@ export default function SupporterBusinessPage({ slug }: { slug: string }) {
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-on-primary rounded-full py-3 font-bold text-sm active:scale-95 transition-transform"
             >
-              <span className="material-symbols-outlined text-lg">near_me</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">near_me</span>
               Directions
             </a>
             <a
@@ -84,7 +84,7 @@ export default function SupporterBusinessPage({ slug }: { slug: string }) {
             {sponsor.highlights.map((h) => (
               <div key={h.title} className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center flex-shrink-0">
-                  <span className="material-symbols-outlined text-lg text-primary">{h.icon}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-lg text-primary">{h.icon}</span>
                 </div>
                 <div>
                   <p className="font-bold text-sm">{h.title}</p>
@@ -98,11 +98,11 @@ export default function SupporterBusinessPage({ slug }: { slug: string }) {
         {/* Find them */}
         <section className="mx-4 bg-surface-container-lowest rounded-md shadow-ambient p-4 space-y-3">
           <div className="flex items-start gap-3">
-            <span className="material-symbols-outlined text-on-surface-variant">location_on</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">location_on</span>
             <p className="text-sm text-on-surface">{sponsor.address}</p>
           </div>
           <div className="flex items-start gap-3">
-            <span className="material-symbols-outlined text-on-surface-variant">language</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">language</span>
             <a
               href={sponsor.website}
               target="_blank"

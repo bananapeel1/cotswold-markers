@@ -47,7 +47,7 @@ export default function BlogFilter({ posts }: { posts: BlogPost[] }) {
                 : "bg-surface-container text-secondary"
             }`}
           >
-            <span className="material-symbols-outlined text-xs">{getCategoryIcon(c)}</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs">{getCategoryIcon(c)}</span>
             {getCategoryLabel(c)}
           </button>
         ))}
@@ -56,7 +56,7 @@ export default function BlogFilter({ posts }: { posts: BlogPost[] }) {
       {/* Posts grid */}
       {filtered.length === 0 ? (
         <div className="text-center py-16">
-          <span className="material-symbols-outlined text-4xl text-secondary/30 mb-2 block">article</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-4xl text-secondary/30 mb-2 block">article</span>
           <p className="text-sm text-secondary">No posts yet. Check back soon.</p>
         </div>
       ) : (
@@ -77,7 +77,7 @@ export default function BlogFilter({ posts }: { posts: BlogPost[] }) {
               <div className="p-4 space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary">
-                    <span className="material-symbols-outlined text-[10px]">{getCategoryIcon(post.category)}</span>
+                    <span aria-hidden="true" className="material-symbols-outlined text-[10px]">{getCategoryIcon(post.category)}</span>
                     {getCategoryLabel(post.category)}
                   </span>
                   <span className="text-[10px] text-secondary">

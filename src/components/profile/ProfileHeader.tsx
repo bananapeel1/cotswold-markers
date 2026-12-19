@@ -29,7 +29,7 @@ export default function ProfileHeader({ user, scanCount, badgeCount, streak, joi
   return (
     <div className="bg-primary text-on-primary px-6 pt-6 pb-14 relative overflow-hidden">
       <div className="absolute -right-12 -bottom-12 opacity-5">
-        <span className="material-symbols-outlined text-[200px]">hiking</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-[200px]">hiking</span>
       </div>
       <div className="max-w-2xl mx-auto relative z-10">
         <button
@@ -60,7 +60,7 @@ export default function ProfileHeader({ user, scanCount, badgeCount, streak, joi
               {user.displayName || "Trail Walker"}
             </h1>
             <div className="flex items-center gap-1.5 mt-1.5">
-              <span
+              <span aria-hidden="true"
                 className="material-symbols-outlined text-sm"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
@@ -100,11 +100,11 @@ export default function ProfileHeader({ user, scanCount, badgeCount, streak, joi
         {/* Inline stats row */}
         <div className="flex items-center gap-4 text-[11px] opacity-80">
           <span className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>military_tech</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>military_tech</span>
             {badgeCount} badges
           </span>
           <span className="flex items-center gap-1">
-            <span className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>local_fire_department</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>local_fire_department</span>
             {streak} day streak
           </span>
           {joinDate && (

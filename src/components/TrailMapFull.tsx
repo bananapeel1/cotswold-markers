@@ -251,7 +251,7 @@ export default function TrailMapFull({ markers, pois = [] }: { markers: Marker[]
             <div>
               <div style="padding:14px 14px 10px; display:flex; align-items:flex-start; gap:10px;">
                 <div style="width:32px; height:32px; border-radius:8px; background:${color}12; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                  <span class="material-symbols-outlined" style="font-size:18px; color:${color};">${icon}</span>
+                  <span aria-hidden="true" class="material-symbols-outlined" style="font-size:18px; color:${color};">${icon}</span>
                 </div>
                 <div style="min-width:0;">
                   <p style="font-size:13px; font-weight:700; color:#173124; margin:0; line-height:1.3;">${safeName}</p>
@@ -259,12 +259,12 @@ export default function TrailMapFull({ markers, pois = [] }: { markers: Marker[]
                 </div>
               </div>
               <div style="padding:0 14px 14px;">
-                ${isAccessibleToilet ? `<div style="display:flex; align-items:center; gap:5px; margin-bottom:8px; padding:6px 8px; background:#e8f0e8; border-radius:6px;"><span class="material-symbols-outlined" style="font-size:14px; color:#173124;">accessible</span><span style="font-size:10px; font-weight:700; color:#173124; line-height:1.3;">Accessible toilet</span></div>` : ""}
-                ${safeHours ? `<div style="display:flex; align-items:center; gap:5px; margin-bottom:8px; padding:6px 8px; background:#f5f3ee; border-radius:6px;"><span class="material-symbols-outlined" style="font-size:14px; color:#72796e;">schedule</span><span style="font-size:10px; color:#5e5e5e; line-height:1.3;">${safeHours}</span></div>` : ""}
-                ${safeAccess ? `<div style="display:flex; align-items:center; gap:5px; margin-bottom:8px; padding:6px 8px; background:#f5f3ee; border-radius:6px;"><span class="material-symbols-outlined" style="font-size:14px; color:#72796e;">info</span><span style="font-size:10px; color:#5e5e5e; line-height:1.3;">${safeAccess}</span></div>` : ""}
+                ${isAccessibleToilet ? `<div style="display:flex; align-items:center; gap:5px; margin-bottom:8px; padding:6px 8px; background:#e8f0e8; border-radius:6px;"><span aria-hidden="true" class="material-symbols-outlined" style="font-size:14px; color:#173124;">accessible</span><span style="font-size:10px; font-weight:700; color:#173124; line-height:1.3;">Accessible toilet</span></div>` : ""}
+                ${safeHours ? `<div style="display:flex; align-items:center; gap:5px; margin-bottom:8px; padding:6px 8px; background:#f5f3ee; border-radius:6px;"><span aria-hidden="true" class="material-symbols-outlined" style="font-size:14px; color:#72796e;">schedule</span><span style="font-size:10px; color:#5e5e5e; line-height:1.3;">${safeHours}</span></div>` : ""}
+                ${safeAccess ? `<div style="display:flex; align-items:center; gap:5px; margin-bottom:8px; padding:6px 8px; background:#f5f3ee; border-radius:6px;"><span aria-hidden="true" class="material-symbols-outlined" style="font-size:14px; color:#72796e;">info</span><span style="font-size:10px; color:#5e5e5e; line-height:1.3;">${safeAccess}</span></div>` : ""}
                 ${safeDesc ? `<p style="font-size:11px; color:#72796e; margin:0 0 10px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${safeDesc}</p>` : ""}
                 <a href="${directionsUrl}" target="_blank" rel="noopener" style="display:flex; align-items:center; justify-content:center; gap:5px; background:#173124; color:white; text-decoration:none; font-size:11px; font-weight:700; padding:9px 12px; border-radius:8px;">
-                  <span class="material-symbols-outlined" style="font-size:14px;">navigation</span> Get Directions
+                  <span aria-hidden="true" class="material-symbols-outlined" style="font-size:14px;">navigation</span> Get Directions
                 </a>
                 ${nhle ? `<a href="https://historicengland.org.uk/listing/the-list/list-entry/${nhle}" target="_blank" rel="noopener" style="display:block; text-align:center; margin-top:8px; font-size:10px; font-weight:700; color:#173124; text-decoration:underline;">Historic England listing ↗</a>` : ""}
                 ${safeVerifiedDate ? `<p style="font-size:9px; color:#a0a69c; margin:8px 0 0; text-align:center;">Verified ${safeVerifiedDate}${safeVerifiedSource ? ` · ${safeVerifiedSource}` : ""}</p>` : ""}
@@ -460,17 +460,17 @@ export default function TrailMapFull({ markers, pois = [] }: { markers: Marker[]
       {/* Map controls */}
       <div className="absolute right-4 top-24 flex flex-col gap-2 z-10">
         <button onClick={() => map.current?.zoomIn()} className="w-10 h-10 bg-white rounded-md shadow-md flex items-center justify-center text-on-surface active:scale-90 transition-all border border-outline-variant/20" aria-label="Zoom in">
-          <span className="material-symbols-outlined text-lg">add</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-lg">add</span>
         </button>
         <button onClick={() => map.current?.zoomOut()} className="w-10 h-10 bg-white rounded-md shadow-md flex items-center justify-center text-on-surface active:scale-90 transition-all border border-outline-variant/20" aria-label="Zoom out">
-          <span className="material-symbols-outlined text-lg">remove</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-lg">remove</span>
         </button>
         <div className="h-1" />
         <button onClick={locateUser} className="w-10 h-10 bg-white rounded-md shadow-md flex items-center justify-center text-primary active:scale-90 transition-all border border-outline-variant/20" aria-label="My location">
-          <span className="material-symbols-outlined text-lg">my_location</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-lg">my_location</span>
         </button>
         <button onClick={toggleSatellite} className="w-10 h-10 bg-white rounded-md shadow-md flex items-center justify-center text-primary active:scale-90 transition-all border border-outline-variant/20" aria-label="Toggle satellite view">
-          <span className="material-symbols-outlined text-lg">satellite_alt</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-lg">satellite_alt</span>
         </button>
       </div>
     </div>

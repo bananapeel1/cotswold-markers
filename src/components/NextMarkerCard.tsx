@@ -14,7 +14,7 @@ export default function NextMarkerCard({
       <Link href={`/m/${nextMarker.shortCode}`}>
         <div className="bg-surface-container-low rounded-xl p-4 flex items-center gap-3 hover:bg-surface-container transition-colors">
           <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-            <span className="material-symbols-outlined text-on-primary text-lg">
+            <span aria-hidden="true" className="material-symbols-outlined text-on-primary text-lg">
               arrow_forward
             </span>
           </div>
@@ -29,7 +29,7 @@ export default function NextMarkerCard({
               {distanceToNext} miles · ~{estimateWalkingTime(distanceToNext)}
             </p>
           </div>
-          <span className="material-symbols-outlined text-on-surface-variant">
+          <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">
             chevron_right
           </span>
         </div>

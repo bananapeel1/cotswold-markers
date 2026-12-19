@@ -24,7 +24,7 @@ export default async function RoutesPage() {
           {/* Header */}
           <div className="mb-6">
             <div className="flex items-center gap-2 mb-1">
-              <span className="material-symbols-outlined text-primary">laps</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-primary">laps</span>
               <h1 className="font-headline text-2xl md:text-3xl font-black">
                 Circular Routes
               </h1>
@@ -40,7 +40,7 @@ export default async function RoutesPage() {
           {accessibleSections.length > 0 && (
             <section className="mb-8">
               <div className="flex items-center gap-2 mb-3">
-                <span className="material-symbols-outlined text-primary text-lg">
+                <span aria-hidden="true" className="material-symbols-outlined text-primary text-lg">
                   accessible_forward
                 </span>
                 <h2 className="font-headline font-bold text-lg">
@@ -85,7 +85,7 @@ export default async function RoutesPage() {
 
           {/* Provenance note */}
           <div className="mt-10 bg-surface-container-low rounded-md p-4 flex gap-3">
-            <span className="material-symbols-outlined text-primary">verified</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-primary">verified</span>
             <p className="text-xs text-secondary leading-relaxed">
               <span className="font-bold text-on-surface">How this list is built:</span>{" "}
               routes are ingested only from official publishers — we never draw

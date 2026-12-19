@@ -39,7 +39,7 @@ export default function SeasonalNotes({ notes }: SeasonalNotesProps) {
   return (
     <section className="px-4 space-y-3">
       <div className="flex items-center gap-2">
-        <span className="material-symbols-outlined text-primary">eco</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-primary">eco</span>
         <h3 className="font-headline font-bold text-lg">Look Out For</h3>
       </div>
 
@@ -50,7 +50,7 @@ export default function SeasonalNotes({ notes }: SeasonalNotesProps) {
               key={i}
               className="flex items-start gap-3 bg-primary-fixed/30 rounded-md p-4"
             >
-              <span className="material-symbols-outlined text-primary text-lg mt-0.5">
+              <span aria-hidden="true" className="material-symbols-outlined text-primary text-lg mt-0.5">
                 {note.icon}
               </span>
               <div className="flex-1">
@@ -71,7 +71,7 @@ export default function SeasonalNotes({ notes }: SeasonalNotesProps) {
               key={i}
               className="flex items-start gap-3 bg-surface-container rounded-md p-4"
             >
-              <span className="material-symbols-outlined text-secondary text-lg mt-0.5">
+              <span aria-hidden="true" className="material-symbols-outlined text-secondary text-lg mt-0.5">
                 {note.icon}
               </span>
               <div className="flex-1">
