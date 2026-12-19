@@ -68,6 +68,19 @@ sf env list --space trailtap
 sf env set NAME --space trailtap --value-from-stdin   # secrets
 ```
 
+**Build locally with the browser keys.** The site is built on your machine,
+and `NEXT_PUBLIC_*` values are written into the browser code at build time.
+Space variables only reach the server, and Spacefast keeps the Mapbox and
+reCAPTCHA keys write-only, so `sf env pull` skips them. Put them in a
+gitignored `.env.local` before `npm run deploy:preview`:
+
+```bash
+NEXT_PUBLIC_BASE_URL=https://trailtap.uk
+NEXT_PUBLIC_MAPBOX_TOKEN=pk....   # from the Mapbox account; restricted to trailtap.uk
+```
+
+Without the Mapbox token every map on the site is blank.
+
 ### Domain
 
 `trailtap.uk` is registered at Namecheap; its DNS (Namecheap BasicDNS) points
