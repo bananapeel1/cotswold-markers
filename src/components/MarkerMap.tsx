@@ -144,7 +144,9 @@ export default function MarkerMap({
           className="absolute inset-0 animate-pulse bg-surface-container-high"
         />
       )}
-      <div ref={mapContainer} className="absolute inset-0" />
+      {/* Mapbox's CSS makes this position: relative, so size it with
+          w-full h-full rather than absolute inset-0. */}
+      <div ref={mapContainer} className="w-full h-full" />
     </div>
   );
 }
