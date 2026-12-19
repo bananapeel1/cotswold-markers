@@ -10,8 +10,8 @@ export default function StoryCard({ story }: { story: Story }) {
         </span>
         <h3 className="font-headline font-bold text-lg">{story.title}</h3>
       </div>
-      <p className="text-secondary leading-relaxed text-sm editorial-dropcap">
-        {story.summary} {story.body.slice(0, 180)}...
+      <p className="text-secondary leading-relaxed text-base editorial-dropcap">
+        {story.summary || `${story.body.slice(0, 180)}…`}
       </p>
       <Link
         href={`/story/${story.id}`}

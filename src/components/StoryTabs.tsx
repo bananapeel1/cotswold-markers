@@ -76,8 +76,8 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
 
         {isLocked ? (
           <div className="relative">
-            <p className="text-secondary leading-relaxed text-sm mb-4 editorial-dropcap blur-sm select-none">
-              {activeStory.summary} {activeStory.body.slice(0, 200)}...
+            <p className="text-secondary leading-relaxed text-base mb-4 editorial-dropcap blur-sm select-none">
+              {activeStory.summary || `${activeStory.body.slice(0, 200)}…`}
             </p>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span aria-hidden="true"
@@ -93,8 +93,8 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
           </div>
         ) : (
           <>
-            <p className="text-secondary leading-relaxed text-sm mb-4 editorial-dropcap">
-              {activeStory.summary} {activeStory.body.slice(0, 200)}...
+            <p className="text-secondary leading-relaxed text-base mb-4 editorial-dropcap">
+              {activeStory.summary || `${activeStory.body.slice(0, 200)}…`}
             </p>
 
             {/* Trail Secret callout */}
