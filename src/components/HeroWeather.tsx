@@ -96,7 +96,7 @@ export default function HeroWeather() {
             </span>
             <p className="text-2xl md:text-3xl font-black font-headline text-on-surface">{w.temp}°</p>
             <p className="text-[11px] md:text-xs text-secondary font-medium">{w.description}</p>
-            <p className="text-[9px] md:text-[10px] text-secondary/60 mt-0.5">{w.location}</p>
+            <p className="text-[9px] md:text-[10px] text-secondary mt-0.5">{w.location}</p>
           </div>
         ))}
       </div>

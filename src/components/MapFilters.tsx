@@ -199,7 +199,7 @@ export default function MapFilters({ markers, pois = [] }: MapFiltersProps) {
                   <span className={`text-[11px] font-semibold flex-1 ${isActive ? "text-on-surface" : "text-secondary"}`}>
                     {cat.label}
                   </span>
-                  <span className="text-[10px] text-secondary/60 tabular-nums">{count}</span>
+                  <span className="text-[10px] text-secondary tabular-nums">{count}</span>
                   {isActive && (
                     <span aria-hidden="true" className="material-symbols-outlined text-primary" style={{ fontSize: "14px" }}>check</span>
                   )}

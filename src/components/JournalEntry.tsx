@@ -201,7 +201,7 @@ export default function JournalEntry({ markerId }: { markerId: string }) {
             onChange={(e) => setNote(e.target.value.slice(0, 500))}
             placeholder="Write about your experience..."
             rows={3}
-            className="w-full px-3 py-2.5 rounded-md bg-surface-container-lowest text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+            className="w-full px-3 py-2.5 rounded-md bg-surface-container-lowest text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
           />
           <div className="flex items-center justify-between">
             <span className="text-[10px] text-secondary">{note.length}/500</span>
@@ -269,7 +269,7 @@ export default function JournalEntry({ markerId }: { markerId: string }) {
                     value={editNote}
                     onChange={(e) => setEditNote(e.target.value.slice(0, 500))}
                     rows={3}
-                    className="w-full px-3 py-2 rounded-md bg-surface-container text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                    className="w-full px-3 py-2 rounded-md bg-surface-container text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                   />
                   <div className="flex gap-2">
                     <button onClick={() => handleUpdate(entry.id)} className="bg-primary text-on-primary px-4 py-1.5 rounded-full text-xs font-bold active:scale-95 transition-all">Save</button>

@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import mapboxgl from "mapbox-gl";
+import { useEffect, useRef, useState } from "react";
+import type { Map as MapboxMap } from "mapbox-gl";
+
+type Mapbox = typeof import("mapbox-gl").default;
 import "mapbox-gl/dist/mapbox-gl.css";
 import { TRAIL } from "@/lib/constants";
 import { escapeHtml } from "@/lib/sanitize";
@@ -22,18 +24,46 @@ export default function MarkerMap({
   prevMarker,
 }: MarkerMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
-  const map = useRef<mapboxgl.Map | null>(null);
+  const map = useRef<MapboxMap | null>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!mapContainer.current) return;
+    const el = mapContainer.current;
+    if (!el) return;
 
     const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
     if (!token) return;
 
-    mapboxgl.accessToken = token;
+    let cancelled = false;
+    let observer: IntersectionObserver | null = null;
+
+    // Mapbox is about 450 KB of JavaScript. Fetch it only when the map is
+    // close to the screen, so the rest of the page is usable first on a
+    // weak signal.
+    const start = async () => {
+      observer?.disconnect();
+      const mapboxgl = (await import("mapbox-gl")).default;
+      if (cancelled || !mapContainer.current) return;
+      mapboxgl.accessToken = token;
+      build(mapboxgl, mapContainer.current);
+    };
+
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) void start();
+        },
+        { rootMargin: "200px" }
+      );
+      observer.observe(el);
+    } else {
+      void start();
+    }
+
+    function build(mapboxgl: Mapbox, container: HTMLDivElement) {
 
     map.current = new mapboxgl.Map({
-      container: mapContainer.current,
+      container,
       style: TRAIL.mapStyle,
       center: [longitude, latitude],
       zoom: 13,
@@ -94,17 +124,27 @@ export default function MarkerMap({
           )
           .addTo(m);
       });
+      setReady(true);
     });
+    }
 
     return () => {
+      cancelled = true;
+      observer?.disconnect();
       map.current?.remove();
+      map.current = null;
     };
   }, [latitude, longitude, name, nextMarker, prevMarker]);
 
   return (
-    <div
-      ref={mapContainer}
-      className="w-full h-full rounded-md overflow-hidden"
-    />
+    <div className="relative w-full h-full rounded-md overflow-hidden bg-surface-container">
+      {!ready && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 animate-pulse bg-surface-container-high"
+        />
+      )}
+      <div ref={mapContainer} className="absolute inset-0" />
+    </div>
   );
 }

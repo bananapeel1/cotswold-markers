@@ -229,7 +229,7 @@ export default function AdminRewardsPage() {
                       }
                       disabled={!state.offerActive}
                       placeholder="e.g. 10% off your first drink"
-                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed"
+                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed"
                     />
                   </div>
                   <div>
@@ -243,7 +243,7 @@ export default function AdminRewardsPage() {
                         updateReward(biz.id, { offerExpiry: e.target.value })
                       }
                       disabled={!state.offerActive}
-                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed"
+                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary disabled:cursor-not-allowed"
                     />
                   </div>
                   <div>
@@ -257,7 +257,7 @@ export default function AdminRewardsPage() {
                       }
                       disabled={!state.offerActive}
                       placeholder="e.g. TRAIL10"
-                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 font-mono disabled:cursor-not-allowed"
+                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary font-mono disabled:cursor-not-allowed"
                     />
                   </div>
                 </div>

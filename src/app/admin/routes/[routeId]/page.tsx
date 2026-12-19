@@ -298,7 +298,7 @@ export default function AdminRouteEditPage() {
                 value={route.description}
                 onChange={(e) => update({ description: e.target.value })}
                 rows={4}
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
               />
             </div>
             <Field
@@ -355,7 +355,7 @@ export default function AdminRouteEditPage() {
                       e.target.value === "" ? null : parseFloat(e.target.value) || 0,
                   })
                 }
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
             <div>
@@ -367,7 +367,7 @@ export default function AdminRouteEditPage() {
                 onChange={(e) =>
                   update({ difficulty: e.target.value as CircularRoute["difficulty"] })
                 }
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize"
               >
                 {DIFFICULTIES.map((d) => (
                   <option key={d} value={d}>
@@ -383,7 +383,7 @@ export default function AdminRouteEditPage() {
               <select
                 value={route.section}
                 onChange={(e) => update({ section: e.target.value as TrailSection })}
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               >
                 {SECTIONS.map((s) => (
                   <option key={s} value={s}>
@@ -472,7 +472,7 @@ export default function AdminRouteEditPage() {
                       },
                     })
                   }
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   {GRADES.map((g) => (
                     <option key={g} value={g}>
@@ -496,7 +496,7 @@ export default function AdminRouteEditPage() {
                       },
                     })
                   }
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -514,7 +514,7 @@ export default function AdminRouteEditPage() {
                     })
                   }
                   rows={3}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                 />
               </div>
               <Field
@@ -557,7 +557,7 @@ export default function AdminRouteEditPage() {
                   })
                 }
                 placeholder="cw-01-chipping-campden, cw-02-broadway-tower"
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
             <div>
@@ -575,7 +575,7 @@ export default function AdminRouteEditPage() {
                   })
                 }
                 placeholder="poi-eight-bells, poi-campden-toilets"
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
             <div className="flex items-center gap-3 flex-wrap">
@@ -770,7 +770,7 @@ function Field({
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 ${
+        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary ${
           mono ? "font-mono" : ""
         }`}
       />
@@ -801,7 +801,7 @@ function NumberField({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
-        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 ${
+        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary ${
           mono ? "font-mono" : ""
         }`}
       />

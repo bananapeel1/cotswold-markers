@@ -288,13 +288,13 @@ export default function POIsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name..."
-              className="w-full pl-10 pr-4 py-3 rounded-full bg-surface border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full pl-10 pr-4 py-3 rounded-full bg-surface border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-4 py-3 rounded-full bg-surface border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize"
+            className="px-4 py-3 rounded-full bg-surface border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize"
           >
             <option value="all">All types</option>
             {POI_TYPES.map((t) => (
@@ -306,7 +306,7 @@ export default function POIsPage() {
           <select
             value={verifFilter}
             onChange={(e) => setVerifFilter(e.target.value)}
-            className="px-4 py-3 rounded-full bg-surface border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize"
+            className="px-4 py-3 rounded-full bg-surface border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize"
           >
             <option value="all">Any verification</option>
             {VERIFICATION_STATUSES.map((s) => (
@@ -339,12 +339,12 @@ export default function POIsPage() {
                   value={editing.name}
                   onChange={(e) => setEditing({ ...editing, name: e.target.value })}
                   placeholder="Name"
-                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <select
                   value={editing.type}
                   onChange={(e) => setEditing({ ...editing, type: e.target.value })}
-                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize"
+                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize"
                 >
                   {POI_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -357,7 +357,7 @@ export default function POIsPage() {
                 value={editing.description}
                 onChange={(e) => setEditing({ ...editing, description: e.target.value })}
                 placeholder="Description"
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input
@@ -368,7 +368,7 @@ export default function POIsPage() {
                     setEditing({ ...editing, latitude: parseFloat(e.target.value) || 0 })
                   }
                   placeholder="Latitude"
-                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <input
                   type="number"
@@ -378,7 +378,7 @@ export default function POIsPage() {
                     setEditing({ ...editing, longitude: parseFloat(e.target.value) || 0 })
                   }
                   placeholder="Longitude"
-                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <input
                   value={editing.openingHours || ""}
@@ -386,7 +386,7 @@ export default function POIsPage() {
                     setEditing({ ...editing, openingHours: e.target.value || null })
                   }
                   placeholder="Opening hours"
-                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
               {editing.type === "toilets" && (
@@ -403,7 +403,7 @@ export default function POIsPage() {
                           accessibility: e.target.value || undefined,
                         })
                       }
-                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm capitalize focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm capitalize focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option value="">— not set —</option>
                       {TOILET_ACCESSIBILITY.map((a) => (
@@ -434,7 +434,7 @@ export default function POIsPage() {
                             siteType: e.target.value || undefined,
                           })
                         }
-                        className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm capitalize focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm capitalize focus:outline-none focus:ring-2 focus:ring-primary"
                       >
                         <option value="">— choose —</option>
                         {SITE_TYPES.map((s) => (
@@ -457,7 +457,7 @@ export default function POIsPage() {
                           })
                         }
                         placeholder="e.g. 1003324"
-                        className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -474,7 +474,7 @@ export default function POIsPage() {
                         })
                       }
                       placeholder='e.g. "Open access", "Visible from trail; no public access", "Paid attraction"'
-                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                   </div>
                 </div>
@@ -503,7 +503,7 @@ export default function POIsPage() {
                     })
                   }
                   placeholder="cw-01-chipping-campden, cw-02-broadway-tower"
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
               <div className="space-y-3 rounded-lg bg-surface-container-low p-4">
@@ -527,7 +527,7 @@ export default function POIsPage() {
                         },
                       })
                     }
-                    className="px-4 py-3 rounded-md bg-surface-container border-none text-sm capitalize focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    className="px-4 py-3 rounded-md bg-surface-container border-none text-sm capitalize focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     {VERIFICATION_STATUSES.map((s) => (
                       <option key={s} value={s}>
@@ -552,7 +552,7 @@ export default function POIsPage() {
                       })
                     }
                     placeholder="Source, e.g. CWA ground-truth, NHS.uk"
-                    className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   <input
                     type="date"
@@ -569,7 +569,7 @@ export default function POIsPage() {
                         },
                       })
                     }
-                    className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
                 <input
@@ -589,7 +589,7 @@ export default function POIsPage() {
                     })
                   }
                   placeholder="Source URL (optional)"
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
 

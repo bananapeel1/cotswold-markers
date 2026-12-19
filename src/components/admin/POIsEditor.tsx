@@ -124,30 +124,30 @@ export default function POIsEditor({ markerId }: { markerId: string }) {
       {editing && (
         <div className="space-y-3 border-t border-outline-variant/10 pt-4 mt-2">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="Name" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <select value={editing.type} onChange={(e) => setEditing({ ...editing, type: e.target.value })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize">
+            <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="Name" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <select value={editing.type} onChange={(e) => setEditing({ ...editing, type: e.target.value })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize">
               {POI_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
-          <input value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} placeholder="Description" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+          <input value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} placeholder="Description" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           {editing.type === "toilets" && (
-            <select value={editing.accessibility || "unknown"} onChange={(e) => setEditing({ ...editing, accessibility: e.target.value })} className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize">
+            <select value={editing.accessibility || "unknown"} onChange={(e) => setEditing({ ...editing, accessibility: e.target.value })} className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize">
               {ACCESSIBILITY_OPTIONS.map((a) => <option key={a} value={a}>Accessibility: {a}</option>)}
             </select>
           )}
           {editing.type === "historic" && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <select value={editing.siteType || "other"} onChange={(e) => setEditing({ ...editing, siteType: e.target.value })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize">
+              <select value={editing.siteType || "other"} onChange={(e) => setEditing({ ...editing, siteType: e.target.value })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize">
                 {SITE_TYPES.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
-              <input value={editing.access || ""} onChange={(e) => setEditing({ ...editing, access: e.target.value || undefined })} placeholder="Access note" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-              <input value={editing.nhle || ""} onChange={(e) => setEditing({ ...editing, nhle: e.target.value || undefined })} placeholder="NHLE list entry no." className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <input value={editing.access || ""} onChange={(e) => setEditing({ ...editing, access: e.target.value || undefined })} placeholder="Access note" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+              <input value={editing.nhle || ""} onChange={(e) => setEditing({ ...editing, nhle: e.target.value || undefined })} placeholder="NHLE list entry no." className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary" />
             </div>
           )}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input type="number" step="0.000001" value={editing.latitude} onChange={(e) => setEditing({ ...editing, latitude: parseFloat(e.target.value) || 0 })} placeholder="Latitude" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <input type="number" step="0.000001" value={editing.longitude} onChange={(e) => setEditing({ ...editing, longitude: parseFloat(e.target.value) || 0 })} placeholder="Longitude" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <input value={editing.openingHours || ""} onChange={(e) => setEditing({ ...editing, openingHours: e.target.value || null })} placeholder="Opening hours" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            <input type="number" step="0.000001" value={editing.latitude} onChange={(e) => setEditing({ ...editing, latitude: parseFloat(e.target.value) || 0 })} placeholder="Latitude" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input type="number" step="0.000001" value={editing.longitude} onChange={(e) => setEditing({ ...editing, longitude: parseFloat(e.target.value) || 0 })} placeholder="Longitude" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input value={editing.openingHours || ""} onChange={(e) => setEditing({ ...editing, openingHours: e.target.value || null })} placeholder="Opening hours" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           </div>
           <div className="flex gap-3">
             <button onClick={save} disabled={saving || !editing.name} className="bg-primary text-on-primary px-5 py-2 rounded-full text-xs font-bold disabled:opacity-50 active:scale-95 transition-all">

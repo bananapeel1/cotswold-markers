@@ -96,7 +96,7 @@ export default function InstallPrompt() {
           </div>
           <button
             onClick={handleDismiss}
-            className="text-secondary/60 hover:text-secondary p-1 -mt-1 -mr-1"
+            className="text-secondary hover:text-secondary p-1 -mt-1 -mr-1"
             aria-label="Dismiss"
           >
             <span aria-hidden="true" className="material-symbols-outlined text-lg">close</span>

@@ -52,7 +52,7 @@ export default function RewardCard({
           <h4 className="font-headline font-bold text-xl text-on-primary-container mb-2">
             {rewardsLive ? "Trail Rewards" : "Coming Soon"}
           </h4>
-          <p className="text-sm text-on-primary-container/70 max-w-xs mx-auto mb-4">
+          <p className="text-sm text-on-primary-container max-w-xs mx-auto mb-4">
             {rewardsLive
               ? "Scan markers to unlock exclusive discounts and rewards from local businesses along the Cotswold Way."
               : "Exclusive discounts and rewards from local businesses along the Cotswold Way. Scan markers to unlock deals."}

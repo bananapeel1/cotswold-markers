@@ -262,7 +262,7 @@ export default function AdminMarkerEditPage() {
                 value={marker.description}
                 onChange={(e) => update({ description: e.target.value })}
                 rows={4}
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
               />
             </div>
             <div className="sm:col-span-2">
@@ -278,7 +278,7 @@ export default function AdminMarkerEditPage() {
                 value={marker.imageUrl}
                 onChange={(e) => update({ imageUrl: e.target.value })}
                 placeholder="Or paste an image URL"
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 mt-2 font-mono text-xs"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary mt-2 font-mono text-xs"
               />
             </div>
           </div>
@@ -375,7 +375,7 @@ export default function AdminMarkerEditPage() {
                     update({ seasonalNotes: notes });
                   }}
                   placeholder="icon"
-                  className="w-28 px-3 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-28 px-3 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <input
                   value={note.text}
@@ -385,7 +385,7 @@ export default function AdminMarkerEditPage() {
                     update({ seasonalNotes: notes });
                   }}
                   placeholder="What to look out for"
-                  className="flex-1 px-3 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 min-w-0"
+                  className="flex-1 px-3 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary min-w-0"
                 />
                 <input
                   value={note.months}
@@ -395,7 +395,7 @@ export default function AdminMarkerEditPage() {
                     update({ seasonalNotes: notes });
                   }}
                   placeholder="May-Jul"
-                  className="w-28 px-3 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-28 px-3 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                 />
                 <button
                   onClick={() =>
@@ -505,7 +505,7 @@ function Field({
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 ${
+        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary ${
           mono ? "font-mono" : ""
         }`}
       />
@@ -536,7 +536,7 @@ function NumberField({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
-        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 ${
+        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary ${
           mono ? "font-mono" : ""
         }`}
       />

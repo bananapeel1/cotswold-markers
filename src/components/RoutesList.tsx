@@ -187,7 +187,7 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search a town, walk or feature — try “Winchcombe” or “hillfort”"
-            className="w-full pl-10 pr-3 py-3 rounded-full bg-surface-container border-none text-sm text-on-surface placeholder:text-secondary/70 focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="w-full pl-10 pr-3 py-3 rounded-full bg-surface-container border-none text-sm text-on-surface placeholder:text-secondary/70 focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
         <button
@@ -266,7 +266,7 @@ export default function RoutesList({ routes }: { routes: CircularRoute[] }) {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="bg-surface-container rounded-full px-3 py-1.5 text-[11px] font-bold text-on-surface border-none focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="bg-surface-container rounded-full px-3 py-1.5 text-[11px] font-bold text-on-surface border-none focus:outline-none focus:ring-2 focus:ring-primary"
           >
             <option value="north-south">North → south</option>
             {userLoc && <option value="nearest">Nearest to me</option>}

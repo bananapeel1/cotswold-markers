@@ -145,7 +145,7 @@ export default function AdminSettingsPage() {
                 value={settings.heroDescription}
                 onChange={(e) => update({ heroDescription: e.target.value })}
                 rows={3}
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
               />
             </div>
             <Field
@@ -194,7 +194,7 @@ export default function AdminSettingsPage() {
                 onChange={(e) =>
                   update({ completionThreshold: parseInt(e.target.value) || 50 })
                 }
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <p className="text-[11px] text-secondary mt-1">
                 How many different markers a walker must scan to count as
@@ -300,7 +300,7 @@ function Field({
       <input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 ${
+        className={`w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary ${
           mono ? "font-mono" : ""
         }`}
       />

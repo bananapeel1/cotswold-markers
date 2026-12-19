@@ -165,7 +165,7 @@ export default function MarkerReport({ markerId }: { markerId: string }) {
             onChange={(e) => setNote(e.target.value.slice(0, 200))}
             placeholder="Describe the issue (optional)"
             rows={2}
-            className="w-full bg-surface-container-lowest rounded-md p-2.5 text-xs resize-none outline-none focus:ring-2 focus:ring-primary/30"
+            className="w-full bg-surface-container-lowest rounded-md p-2.5 text-xs resize-none outline-none focus:ring-2 focus:ring-primary"
           />
           <div className="flex items-center justify-between">
             <span className="text-[10px] text-secondary">{note.length}/200</span>

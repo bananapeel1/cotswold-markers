@@ -36,5 +36,7 @@ export const ICON_NAMES = [
 const FAMILY = "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1";
 
 /** Google needs the names sorted alphabetically. */
-export const ICON_FONT_SUBSET = `${FAMILY}&icon_names=${[...ICON_NAMES].sort().join(",")}&display=swap`;
-export const ICON_FONT_FULL = `${FAMILY}&display=swap`;
+// display=block: an icon stays blank while the font loads, instead of
+// showing its name ("location_on") as a word on a slow connection.
+export const ICON_FONT_SUBSET = `${FAMILY}&icon_names=${[...ICON_NAMES].sort().join(",")}&display=block`;
+export const ICON_FONT_FULL = `${FAMILY}&display=block`;

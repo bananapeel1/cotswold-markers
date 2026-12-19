@@ -168,7 +168,7 @@ export default function MarkerHint({ markerId, markerLat, markerLng, hintPhoto, 
                 value={newHint}
                 onChange={(e) => setNewHint(e.target.value.slice(0, 150))}
                 placeholder="Leave a tip..."
-                className="flex-1 bg-surface-container rounded-md px-2.5 py-1.5 text-[11px] outline-none focus:ring-1 focus:ring-primary/30"
+                className="flex-1 bg-surface-container rounded-md px-2.5 py-1.5 text-[11px] outline-none focus:ring-1 focus:ring-primary"
               />
               <button
                 onClick={handleSubmitHint}

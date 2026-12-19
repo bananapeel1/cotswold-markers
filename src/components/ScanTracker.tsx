@@ -351,7 +351,7 @@ export default function ScanTracker({
               </h3>
               <p className="text-sm text-secondary mb-3">{badge.description}</p>
               {earnedDate && (
-                <p className="text-xs text-secondary/60 mb-5">
+                <p className="text-xs text-secondary mb-5">
                   Earned {earnedDate}
                 </p>
               )}

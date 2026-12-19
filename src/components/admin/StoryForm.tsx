@@ -174,7 +174,7 @@ export default function StoryForm({
               value={draft.title}
               onChange={(e) => updateDraft("title", e.target.value)}
               placeholder="Story title"
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
 
@@ -186,7 +186,7 @@ export default function StoryForm({
             <select
               value={draft.category}
               onChange={(e) => updateDraft("category", e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize"
             >
               {STORY_CATEGORIES.map((c) => (
                 <option key={c} value={c} className="capitalize">
@@ -206,7 +206,7 @@ export default function StoryForm({
               onChange={(e) => updateDraft("summary", e.target.value)}
               placeholder="Short description shown on marker pages"
               rows={2}
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-y"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-y"
             />
           </div>
 
@@ -220,7 +220,7 @@ export default function StoryForm({
               onChange={(e) => updateDraft("body", e.target.value)}
               placeholder="Full story content (multi-paragraph)"
               rows={8}
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-y leading-relaxed"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-y leading-relaxed"
             />
           </div>
 
@@ -244,7 +244,7 @@ export default function StoryForm({
               value={draft.imageUrl || ""}
               onChange={(e) => updateDraft("imageUrl", e.target.value)}
               placeholder="Or paste an image URL (https://...)"
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 mt-2 font-mono text-xs"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary mt-2 font-mono text-xs"
             />
             {mode === "create" && draft.imageUrl && draft.imageUrl.trim() && (
               <div className="mt-2 rounded-xl overflow-hidden border border-outline-variant/20">
@@ -270,7 +270,7 @@ export default function StoryForm({
               value={draft.attribution || ""}
               onChange={(e) => updateDraft("attribution", e.target.value)}
               placeholder="Source credit (optional)"
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
 
@@ -283,7 +283,7 @@ export default function StoryForm({
               value={markerIdsText}
               onChange={(e) => setMarkerIdsText(e.target.value)}
               placeholder="Comma-separated, e.g. CW01, CW02, CW03"
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 font-mono"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary font-mono"
             />
             <p className="text-[10px] text-on-surface-variant mt-1">
               {markerIdsText
@@ -303,7 +303,7 @@ export default function StoryForm({
               value={draft.trailSecret || ""}
               onChange={(e) => updateDraft("trailSecret", e.target.value)}
               placeholder="Short bonus fact (optional)"
-              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
             <p className="text-[10px] text-on-surface-variant mt-1">
               Trail secret — short bonus fact shown as a callout

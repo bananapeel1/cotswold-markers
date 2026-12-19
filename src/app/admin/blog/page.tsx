@@ -161,7 +161,7 @@ export default function AdminBlogPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search posts..."
-          className="w-full bg-surface-container rounded-md px-3 py-2 text-sm mb-4 outline-none focus:ring-2 focus:ring-primary/30"
+          className="w-full bg-surface-container rounded-md px-3 py-2 text-sm mb-4 outline-none focus:ring-2 focus:ring-primary"
         />
 
         {/* Posts list */}
@@ -240,7 +240,7 @@ export default function AdminBlogPage() {
                     type="text"
                     value={editing.title}
                     onChange={(e) => setEditing({ ...editing, title: e.target.value, slug: isNew ? slugify(e.target.value) : editing.slug })}
-                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 
@@ -250,7 +250,7 @@ export default function AdminBlogPage() {
                     type="text"
                     value={editing.slug}
                     onChange={(e) => setEditing({ ...editing, slug: e.target.value })}
-                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/30 font-mono"
+                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary font-mono"
                   />
                 </div>
 
@@ -260,7 +260,7 @@ export default function AdminBlogPage() {
                     value={editing.excerpt}
                     onChange={(e) => setEditing({ ...editing, excerpt: e.target.value })}
                     rows={2}
-                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary resize-none"
                   />
                 </div>
 
@@ -270,7 +270,7 @@ export default function AdminBlogPage() {
                     value={editing.body}
                     onChange={(e) => setEditing({ ...editing, body: e.target.value })}
                     rows={12}
-                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/30 resize-y font-mono"
+                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary resize-y font-mono"
                   />
                 </div>
 
@@ -280,7 +280,7 @@ export default function AdminBlogPage() {
                     <select
                       value={editing.category}
                       onChange={(e) => setEditing({ ...editing, category: e.target.value as BlogCategory })}
-                      className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+                      className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
                     >
                       {CATEGORIES.map((c) => (
                         <option key={c} value={c}>{getBlogCategoryLabel(c)}</option>
@@ -293,7 +293,7 @@ export default function AdminBlogPage() {
                       type="text"
                       value={editing.author}
                       onChange={(e) => setEditing({ ...editing, author: e.target.value })}
-                      className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+                      className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
                     />
                   </div>
                 </div>
@@ -305,7 +305,7 @@ export default function AdminBlogPage() {
                     value={editing.coverImage || ""}
                     onChange={(e) => setEditing({ ...editing, coverImage: e.target.value || null })}
                     placeholder="https://..."
-                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary/30"
+                    className="w-full bg-surface-container rounded-md px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
                   />
                 </div>
 

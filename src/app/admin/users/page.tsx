@@ -182,13 +182,13 @@ export default function AdminUsersPage() {
                   setFormError("");
                 }}
                 placeholder="Email address"
-                className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <input
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="Name (optional)"
-                className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
             {formError && (

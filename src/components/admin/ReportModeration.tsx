@@ -157,7 +157,7 @@ export default function ReportModeration() {
                   value={adminNote}
                   onChange={(e) => setAdminNote(e.target.value)}
                   placeholder="Admin note (optional)..."
-                  className="w-full bg-surface-container-lowest rounded-md p-2 text-xs outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full bg-surface-container-lowest rounded-md p-2 text-xs outline-none focus:ring-2 focus:ring-primary"
                 />
               )}
 

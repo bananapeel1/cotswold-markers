@@ -87,6 +87,23 @@ body {
   vertical-align: middle;
 }
 
+/* One em square, so an icon name never spills out as text or shifts the
+   layout if the font is slow or fails to load. In the base layer so that
+   utilities such as block, hidden or absolute on an icon still win. */
+@layer base {
+  .material-symbols-outlined {
+    display: inline-block;
+    height: 1em;
+    line-height: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .material-symbols-outlined:not(.block) {
+    width: 1em;
+  }
+}
+
 .material-symbols-outlined.filled {
   font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }

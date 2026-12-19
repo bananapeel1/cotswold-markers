@@ -166,7 +166,7 @@ export const DEMO_PHOTO = {
  */
 export const DEMO_PAGE = {
   name: "Broadway Tower",
-  credit: "Photo: The author is Newton2 (cropped by Yummifruitbat) · CC BY 2.5",
+  credit: "Photo: Newton2, cropped by Yummifruitbat · CC BY 2.5",
   next: [
     { name: "Broadway Tower", here: true, detail: "You are here · Mile 4.5 · 312m" },
     { name: "Broadway Village Green", mi: "1.4 mi", time: "~34min", drop: "↓207m" },

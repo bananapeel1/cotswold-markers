@@ -125,16 +125,16 @@ export default function StoriesEditor({ markerId }: { markerId: string }) {
       {editing && (
         <div className="space-y-3 border-t border-outline-variant/10 pt-4 mt-2">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Title" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <select value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize">
+            <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Title" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <select value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize">
               {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
-          <input value={editing.summary} onChange={(e) => setEditing({ ...editing, summary: e.target.value })} placeholder="Summary (short)" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-          <textarea value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} placeholder="Full story body..." rows={5} className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
+          <input value={editing.summary} onChange={(e) => setEditing({ ...editing, summary: e.target.value })} placeholder="Summary (short)" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+          <textarea value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} placeholder="Full story body..." rows={5} className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input value={editing.imageUrl || ""} onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value || null })} placeholder="Image URL (optional)" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <input value={editing.attribution || ""} onChange={(e) => setEditing({ ...editing, attribution: e.target.value || null })} placeholder="Attribution (optional)" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            <input value={editing.imageUrl || ""} onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value || null })} placeholder="Image URL (optional)" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input value={editing.attribution || ""} onChange={(e) => setEditing({ ...editing, attribution: e.target.value || null })} placeholder="Attribution (optional)" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           </div>
           <div className="flex items-center gap-4">
             <label className="flex items-center gap-2 cursor-pointer">
@@ -147,7 +147,7 @@ export default function StoriesEditor({ markerId }: { markerId: string }) {
               <span className="text-sm font-medium">Hidden (scan-gated)</span>
             </label>
           </div>
-          <input value={editing.trailSecret || ""} onChange={(e) => setEditing({ ...editing, trailSecret: e.target.value })} placeholder="Trail secret (shown after scanning)" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+          <input value={editing.trailSecret || ""} onChange={(e) => setEditing({ ...editing, trailSecret: e.target.value })} placeholder="Trail secret (shown after scanning)" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           <div className="flex gap-3">
             <button onClick={save} disabled={saving || !editing.title} className="bg-primary text-on-primary px-5 py-2 rounded-full text-xs font-bold disabled:opacity-50 active:scale-95 transition-all">
               {saving ? "Saving..." : isNew ? "Create" : "Update"}

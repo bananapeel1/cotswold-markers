@@ -93,14 +93,14 @@ export default function SignUpPage() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email"
             autoFocus
-            className="w-full px-5 py-4 rounded-md bg-surface-container border-none text-on-surface font-medium placeholder:text-secondary/50 focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="w-full px-5 py-4 rounded-md bg-surface-container border-none text-on-surface font-medium placeholder:text-secondary/50 focus:outline-none focus:ring-2 focus:ring-primary"
           />
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Password (min 6 characters)"
-            className="w-full px-5 py-4 rounded-md bg-surface-container border-none text-on-surface font-medium placeholder:text-secondary/50 focus:outline-none focus:ring-2 focus:ring-primary/30"
+            className="w-full px-5 py-4 rounded-md bg-surface-container border-none text-on-surface font-medium placeholder:text-secondary/50 focus:outline-none focus:ring-2 focus:ring-primary"
           />
 
           {error && (

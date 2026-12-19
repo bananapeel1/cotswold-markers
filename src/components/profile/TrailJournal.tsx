@@ -171,7 +171,7 @@ export default function TrailJournal({ scans, journalEntries, segments }: TrailJ
         <div className="bg-surface-container-lowest rounded-lg p-5 shadow-ambient text-center">
           <span aria-hidden="true" className="material-symbols-outlined text-3xl text-secondary/30 mb-2 block">edit_note</span>
           <p className="text-sm text-secondary">No journal entries yet.</p>
-          <p className="text-xs text-secondary/60 mt-1">Visit a scanned marker to write about your experience.</p>
+          <p className="text-xs text-secondary mt-1">Visit a scanned marker to write about your experience.</p>
         </div>
       )}
 

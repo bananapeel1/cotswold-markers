@@ -220,7 +220,7 @@ export default function BadgesPage() {
                       <input
                         value={badge.name}
                         onChange={(e) => updateBadge(badge.id, { name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                     <div>
@@ -230,7 +230,7 @@ export default function BadgesPage() {
                       <input
                         value={badge.icon}
                         onChange={(e) => updateBadge(badge.id, { icon: e.target.value })}
-                        className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -243,7 +243,7 @@ export default function BadgesPage() {
                       onChange={(e) =>
                         updateBadge(badge.id, { description: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                   </div>
                   {MILESTONE_IDS.includes(badge.id) && (
@@ -263,7 +263,7 @@ export default function BadgesPage() {
                             [badge.id]: parseInt(e.target.value, 10) || 0,
                           })
                         }
-                        className="w-32 px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        className="w-32 px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   )}
@@ -280,7 +280,7 @@ export default function BadgesPage() {
                         onChange={(e) =>
                           setCompletionistDays(parseInt(e.target.value, 10) || 0)
                         }
-                        className="w-32 px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        className="w-32 px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                       />
                     </div>
                   )}
@@ -317,7 +317,7 @@ export default function BadgesPage() {
                       [key]: parseInt(e.target.value, 10) || 0,
                     })
                   }
-                  className="w-24 px-3 py-2 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30 flex-shrink-0"
+                  className="w-24 px-3 py-2 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary flex-shrink-0"
                 />
                 <span className="text-xs text-on-surface">
                   {XP_LABELS[key] || key}
@@ -348,7 +348,7 @@ export default function BadgesPage() {
                   value={rank.title}
                   onChange={(e) => updateRank(i, { title: e.target.value })}
                   placeholder="Rank title"
-                  className="flex-1 px-4 py-2 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 min-w-0"
+                  className="flex-1 px-4 py-2 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary min-w-0"
                 />
                 <label className="text-[10px] text-on-surface-variant flex-shrink-0">
                   from
@@ -361,7 +361,7 @@ export default function BadgesPage() {
                   onChange={(e) =>
                     updateRank(i, { minXP: parseInt(e.target.value, 10) || 0 })
                   }
-                  className="w-24 px-3 py-2 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30 flex-shrink-0"
+                  className="w-24 px-3 py-2 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary flex-shrink-0"
                 />
                 <span className="text-[10px] text-on-surface-variant flex-shrink-0">XP</span>
               </div>

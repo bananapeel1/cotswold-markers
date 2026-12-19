@@ -245,7 +245,7 @@ export default async function SponsorsPage() {
             </ul>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-6 pt-20 mt-20 border-t border-outline-variant/10 text-xs text-secondary/60">
+        <div className="max-w-7xl mx-auto px-6 pt-20 mt-20 border-t border-outline-variant/10 text-xs text-secondary">
           <p>Every marker tells a story. Every step finds a stop.</p>
         </div>
       </footer>

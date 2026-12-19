@@ -44,6 +44,7 @@ export default function IconFont() {
   if (launch) return null;
   return (
     <>
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link rel="stylesheet" href={ICON_FONT_SUBSET} precedence="default" />
       {full && <link rel="stylesheet" href={ICON_FONT_FULL} precedence="default" />}
     </>

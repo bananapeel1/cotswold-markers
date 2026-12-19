@@ -140,7 +140,7 @@ export default function AdminEditPage() {
                 <input
                   value={newMarker.name}
                   onChange={(e) => setNewMarker({ ...newMarker, name: e.target.value })}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="e.g. Broadway Tower"
                 />
               </div>
@@ -151,7 +151,7 @@ export default function AdminEditPage() {
                 <input
                   value={newMarker.shortCode}
                   onChange={(e) => setNewMarker({ ...newMarker, shortCode: e.target.value })}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="CW01"
                 />
               </div>
@@ -162,7 +162,7 @@ export default function AdminEditPage() {
                 <input
                   value={newMarker.subtitle}
                   onChange={(e) => setNewMarker({ ...newMarker, subtitle: e.target.value })}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="The Highest Castle"
                 />
               </div>
@@ -173,7 +173,7 @@ export default function AdminEditPage() {
                 <input
                   value={newMarker.segment}
                   onChange={(e) => setNewMarker({ ...newMarker, segment: e.target.value })}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   placeholder="Chipping Campden to Broadway"
                 />
               </div>
@@ -186,7 +186,7 @@ export default function AdminEditPage() {
                   step="0.000001"
                   value={newMarker.latitude}
                   onChange={(e) => setNewMarker({ ...newMarker, latitude: parseFloat(e.target.value) || 0 })}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
               <div>
@@ -198,7 +198,7 @@ export default function AdminEditPage() {
                   step="0.000001"
                   value={newMarker.longitude}
                   onChange={(e) => setNewMarker({ ...newMarker, longitude: parseFloat(e.target.value) || 0 })}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
               <div>
@@ -210,7 +210,7 @@ export default function AdminEditPage() {
                   step="0.5"
                   value={newMarker.trailMile}
                   onChange={(e) => setNewMarker({ ...newMarker, trailMile: parseFloat(e.target.value) || 0 })}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
               <div>
@@ -221,7 +221,7 @@ export default function AdminEditPage() {
                   type="number"
                   value={newMarker.elevation_m}
                   onChange={(e) => setNewMarker({ ...newMarker, elevation_m: parseInt(e.target.value) || 0 })}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
               <div>
@@ -232,7 +232,7 @@ export default function AdminEditPage() {
                   type="number"
                   value={newMarker.dayOnTrail}
                   onChange={(e) => setNewMarker({ ...newMarker, dayOnTrail: parseInt(e.target.value) || 1 })}
-                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
             </div>
@@ -245,7 +245,7 @@ export default function AdminEditPage() {
                 value={newMarker.description}
                 onChange={(e) => setNewMarker({ ...newMarker, description: e.target.value })}
                 rows={3}
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                 placeholder="Describe this marker location..."
               />
             </div>

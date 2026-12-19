@@ -35,7 +35,7 @@ const PAGE_TABS: { key: PageKey; label: string }[] = [
 ];
 
 const inputCls =
-  "w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30";
+  "w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary";
 const labelCls = "text-xs font-bold text-on-surface-variant block mb-1";
 const iconBtnCls =
   "p-1.5 hover:bg-surface-container rounded-full text-primary disabled:opacity-30 disabled:hover:bg-transparent";

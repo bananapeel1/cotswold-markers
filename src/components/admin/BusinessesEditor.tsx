@@ -150,32 +150,32 @@ export default function BusinessesEditor({ markerId }: { markerId?: string }) {
       {editing && (
         <div className="space-y-3 border-t border-outline-variant/10 pt-4 mt-2">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="Business name" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <select value={editing.type} onChange={(e) => setEditing({ ...editing, type: e.target.value })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 capitalize">
+            <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="Business name" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <select value={editing.type} onChange={(e) => setEditing({ ...editing, type: e.target.value })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary capitalize">
               {BIZ_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
-          <textarea value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} placeholder="Description" rows={2} className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
+          <textarea value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} placeholder="Description" rows={2} className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input value={editing.offer || ""} onChange={(e) => setEditing({ ...editing, offer: e.target.value || null })} placeholder="Offer (e.g. 10% off for walkers)" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <input type="date" value={editing.offerExpiry || ""} onChange={(e) => setEditing({ ...editing, offerExpiry: e.target.value || null })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            <input value={editing.offer || ""} onChange={(e) => setEditing({ ...editing, offer: e.target.value || null })} placeholder="Offer (e.g. 10% off for walkers)" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input type="date" value={editing.offerExpiry || ""} onChange={(e) => setEditing({ ...editing, offerExpiry: e.target.value || null })} className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           </div>
-          <input value={editing.address} onChange={(e) => setEditing({ ...editing, address: e.target.value })} placeholder="Address" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+          <input value={editing.address} onChange={(e) => setEditing({ ...editing, address: e.target.value })} placeholder="Address" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input type="number" step="0.000001" value={editing.latitude} onChange={(e) => setEditing({ ...editing, latitude: parseFloat(e.target.value) || 0 })} placeholder="Latitude" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <input type="number" step="0.000001" value={editing.longitude} onChange={(e) => setEditing({ ...editing, longitude: parseFloat(e.target.value) || 0 })} placeholder="Longitude" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <input type="number" step="0.1" value={editing.distanceFromTrail_miles} onChange={(e) => setEditing({ ...editing, distanceFromTrail_miles: parseFloat(e.target.value) || 0 })} placeholder="Distance (miles)" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            <input type="number" step="0.000001" value={editing.latitude} onChange={(e) => setEditing({ ...editing, latitude: parseFloat(e.target.value) || 0 })} placeholder="Latitude" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input type="number" step="0.000001" value={editing.longitude} onChange={(e) => setEditing({ ...editing, longitude: parseFloat(e.target.value) || 0 })} placeholder="Longitude" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input type="number" step="0.1" value={editing.distanceFromTrail_miles} onChange={(e) => setEditing({ ...editing, distanceFromTrail_miles: parseFloat(e.target.value) || 0 })} placeholder="Distance (miles)" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input value={editing.phone} onChange={(e) => setEditing({ ...editing, phone: e.target.value })} placeholder="Phone" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <input value={editing.website || ""} onChange={(e) => setEditing({ ...editing, website: e.target.value || null })} placeholder="Website URL" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
-            <input value={editing.openingHours} onChange={(e) => setEditing({ ...editing, openingHours: e.target.value })} placeholder="Opening hours" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            <input value={editing.phone} onChange={(e) => setEditing({ ...editing, phone: e.target.value })} placeholder="Phone" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input value={editing.website || ""} onChange={(e) => setEditing({ ...editing, website: e.target.value || null })} placeholder="Website URL" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
+            <input value={editing.openingHours} onChange={(e) => setEditing({ ...editing, openingHours: e.target.value })} placeholder="Opening hours" className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
           </div>
           <div>
             <label className="text-xs font-bold text-on-surface-variant block mb-1">
               Photo URL
             </label>
-            <input value={editing.imageUrl} onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })} placeholder="https://... (or leave blank for no photo)" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            <input value={editing.imageUrl} onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })} placeholder="https://... (or leave blank for no photo)" className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary" />
             {editing.imageUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={editing.imageUrl} alt="Preview" className="mt-2 h-24 rounded-lg object-cover" />
@@ -198,7 +198,7 @@ export default function BusinessesEditor({ markerId }: { markerId?: string }) {
                   })
                 }
                 placeholder="cw-03-broadway-village, cw-05-winchcombe"
-                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
           )}

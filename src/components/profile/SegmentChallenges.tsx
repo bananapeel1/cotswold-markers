@@ -136,7 +136,7 @@ export default function SegmentChallenges() {
                         </div>
                       ))}
                     </div>
-                    <p className="text-[10px] text-secondary/60 mt-2 text-center">
+                    <p className="text-[10px] text-secondary mt-2 text-center">
                       Ranked by pace accuracy — closest to {formatTime(seg.estimatedMinutes)} estimated wins
                     </p>
                   </div>
@@ -195,7 +195,7 @@ export default function SegmentChallenges() {
           <p className="text-sm text-secondary">
             Scan consecutive markers on the trail to start competing!
           </p>
-          <p className="text-xs text-secondary/60 mt-1">
+          <p className="text-xs text-secondary mt-1">
             Walk from one marker to the next and scan both to record your segment time.
           </p>
         </div>

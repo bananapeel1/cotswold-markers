@@ -84,7 +84,7 @@ export default function WeatherStrip() {
               </span>
               <p className="text-lg font-bold text-on-surface">{w.temp}°</p>
               <p className="text-[10px] text-secondary">{w.description}</p>
-              <p className="text-[9px] text-secondary/60 mt-0.5">{w.location}</p>
+              <p className="text-[9px] text-secondary mt-0.5">{w.location}</p>
             </div>
           ))}
         </div>

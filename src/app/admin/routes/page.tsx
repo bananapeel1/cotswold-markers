@@ -274,20 +274,20 @@ export default function AdminRoutesPage() {
                     value={editingSection.name}
                     onChange={(e) => updateSection({ name: e.target.value })}
                     placeholder="Name"
-                    className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   <textarea
                     value={editingSection.description}
                     onChange={(e) => updateSection({ description: e.target.value })}
                     placeholder="Description (the publisher's claim about this stretch)"
                     rows={3}
-                    className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
+                    className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                   />
                   <input
                     value={editingSection.startLocation}
                     onChange={(e) => updateSection({ startLocation: e.target.value })}
                     placeholder="Start location"
-                    className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    className="w-full px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <input
@@ -298,7 +298,7 @@ export default function AdminRoutesPage() {
                         updateSection({ latitude: parseFloat(e.target.value) || 0 })
                       }
                       placeholder="Latitude"
-                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     <input
                       type="number"
@@ -308,7 +308,7 @@ export default function AdminRoutesPage() {
                         updateSection({ longitude: parseFloat(e.target.value) || 0 })
                       }
                       placeholder="Longitude"
-                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     <input
                       type="number"
@@ -321,7 +321,7 @@ export default function AdminRoutesPage() {
                         })
                       }
                       placeholder="Distance (miles)"
-                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -329,19 +329,19 @@ export default function AdminRoutesPage() {
                       value={editingSection.source}
                       onChange={(e) => updateSection({ source: e.target.value })}
                       placeholder="Source (publishing body)"
-                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     <input
                       value={editingSection.sourceUrl}
                       onChange={(e) => updateSection({ sourceUrl: e.target.value })}
                       placeholder="Source URL"
-                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm font-mono focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     <input
                       type="date"
                       value={editingSection.lastVerified}
                       onChange={(e) => updateSection({ lastVerified: e.target.value })}
-                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="px-4 py-3 rounded-md bg-surface-container border-none text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                   </div>
                   <div className="flex gap-3">
