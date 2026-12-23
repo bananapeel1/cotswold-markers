@@ -66,6 +66,17 @@ const day = (iso: string) =>
  * Every post on the Cotswold Way as a painting, in ink until its plate is
  * tapped. Each keeps the season it was tapped in.
  */
+/** The host refuses pictures asked for in a burst: ask again a little later. */
+function tryAgain({ currentTarget: img }: { currentTarget: HTMLImageElement }) {
+  const n = Number(img.dataset.tries ?? 0);
+  if (n > 3) return;
+  img.dataset.tries = String(n + 1);
+  const { src } = img;
+  setTimeout(() => {
+    if (img.src === src) img.src = src;
+  }, 1000 * (n + 1));
+}
+
 export default function CollectionView({ markers, canPretend = false }: { markers: CollectionMarker[]; canPretend?: boolean }) {
   const now = useSyncExternalStore(never, thisHour, () => 0);
   const [pretend, setPretend] = useState<Pretend>("");
@@ -135,7 +146,7 @@ export default function CollectionView({ markers, canPretend = false }: { marker
                 <li key={m.id}>
                   <Link href={`/m/${m.code}`} className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={smallPainting(m.code, paint)} alt="" width={480} height={320} loading="lazy" className="aspect-[3/2] w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />
+                    <img src={smallPainting(m.code, paint)} alt="" width={480} height={320} loading="lazy" onError={tryAgain} className="aspect-[3/2] w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />
                     <span className="mt-1 block text-sm font-bold leading-snug text-on-surface">{m.name}</span>
                     <span className="block text-sm leading-snug text-secondary">{tap ? (tap.at ? day(tap.at) : "In colour") : "In ink"}</span>
                   </Link>

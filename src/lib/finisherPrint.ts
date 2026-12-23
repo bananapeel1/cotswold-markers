@@ -1,10 +1,18 @@
-import { smallPainting, type Season } from "@/lib/markerPainting";
+import type { Season } from "@/lib/markerPainting";
 
 /** The finisher's print: A4 at 300 dots an inch, drawn on the walker's own device. */
 export const SHEET = { w: 2480, h: 3508 };
 const EDGE = 90;
 const INNER = { w: SHEET.w - 2 * EDGE, h: SHEET.h - 2 * EDGE };
 export const printMap = (season: Season) => `/images/way/print-v1/map-${season}.webp`;
+
+/** Every post's painting on one sheet a season: the host refuses 57 small downloads at once. */
+export const printSheet = (season: Season) => `/images/paint/sheets-v1/${season}.webp`;
+const PIC = { w: 300, h: 200, across: 8 };
+export const sheetCell = (code: string) => {
+  const i = parseInt(code.slice(2), 10) - 1;
+  return { x: (i % PIC.across) * PIC.w, y: Math.floor(i / PIC.across) * PIC.h };
+};
 
 export interface Cell { x: number; y: number; w: number; h: number }
 
@@ -39,7 +47,17 @@ export function printDates(dates: (string | undefined)[]): string {
   return `between ${day(first, !sameYear)} and ${day(last, true)}`;
 }
 
-function load(src: string): Promise<HTMLImageElement> {
+async function load(src: string, tries = 3): Promise<HTMLImageElement> {
+  try {
+    return await loadOnce(src);
+  } catch (e) {
+    if (tries < 2) throw e;
+    await new Promise((r) => setTimeout(r, 1500));
+    return load(src, tries - 1);
+  }
+}
+
+function loadOnce(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
@@ -54,10 +72,11 @@ export async function drawPrint({ posts, name, dates, season }: { posts: PrintPo
   const style = getComputedStyle(document.documentElement);
   const head = style.getPropertyValue("--font-manrope") || "sans-serif";
   const body = style.getPropertyValue("--font-inter") || "sans-serif";
-  const [map, logo, ...pictures] = await Promise.all([
+  const seasons = [...new Set(posts.map((p) => p.season))];
+  const [map, logo, ...sheets] = await Promise.all([
     load(printMap(season)),
     load("/images/strip/v1/there-summer.webp"),
-    ...posts.map((p) => load(smallPainting(p.code, p.season))),
+    ...seasons.map((s) => load(printSheet(s))),
     document.fonts.load(`800 100px ${head}`), document.fonts.load(`500 40px ${body}`),
   ] as Promise<HTMLImageElement>[]);
 
@@ -74,10 +93,10 @@ export async function drawPrint({ posts, name, dates, season }: { posts: PrintPo
   cells.forEach(({ x, y, w, h }, i) => {
     if (i < posts.length) {
       // Trim the picture's torn edge, so the frame reads as one band
-      const img = pictures[i];
-      const sw = img.naturalWidth * 0.94;
-      const sh = Math.min(img.naturalHeight * 0.92, (sw * (h - 2 * gap)) / (w - 2 * gap));
-      c.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, x + gap, y + gap, w - 2 * gap, h - 2 * gap);
+      const from = sheetCell(posts[i].code);
+      const sw = PIC.w * 0.94;
+      const sh = Math.min(PIC.h * 0.92, (sw * (h - 2 * gap)) / (w - 2 * gap));
+      c.drawImage(sheets[seasons.indexOf(posts[i].season)], from.x + (PIC.w - sw) / 2, from.y + (PIC.h - sh) / 2, sw, sh, x + gap, y + gap, w - 2 * gap, h - 2 * gap);
     } else {
       const k = h / logo.naturalHeight;
       c.drawImage(logo, x + (w - logo.naturalWidth * k) / 2, y, logo.naturalWidth * k, h);

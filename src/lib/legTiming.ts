@@ -51,14 +51,6 @@ export function paceAlong(shape: number[], km: number): (f: number) => number {
   };
 }
 
-/** A few words for one network by name, or for all of them when none is picked. */
-export function signalText(weakKm: number[], networks: string[], picked?: string): string {
-  const k = picked ? networks.indexOf(picked) : -1;
-  if (k >= 0) return weakKm[k] < 0.2 ? "good all the way" : `weak for ${miles(weakKm[k])}`;
-  const patchy = weakKm.filter((km) => km >= 0.2).length;
-  return !patchy ? "good all the way" : patchy === networks.length ? "weak in places" : "mixed";
-}
-
 export type LightTone = "fine" | "low" | "dark";
 
 /** What the light will be like on the way. States facts only: never that a walk is safe. */
@@ -107,8 +99,6 @@ export interface WalkMemory {
   /** Their time over the average time: 1.2 is a fifth slower. */
   pace?: number;
   heading?: Heading;
-  /** The phone network they picked. */
-  network?: string;
 }
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));

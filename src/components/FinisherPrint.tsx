@@ -24,6 +24,7 @@ export default function FinisherPrint({ markers, canPretend = false }: { markers
   const [chosen, setChosen] = useState<Season | null>(null);
   const [sheet, setSheet] = useState<{ url: string; file: File } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   const count = markers.filter((m) => taps.has(m.id)).length;
   const done = count === markers.length && count > 0;
@@ -62,7 +63,7 @@ export default function FinisherPrint({ markers, canPretend = false }: { markers
       clearTimeout(t);
       if (url) setTimeout(() => URL.revokeObjectURL(url), 5000);
     };
-  }, [plan, name, season]);
+  }, [plan, name, season, attempt]);
 
   const canShare = inBrowser && !!sheet && !!navigator.canShare?.({ files: [sheet.file] });
 
@@ -111,7 +112,12 @@ export default function FinisherPrint({ markers, canPretend = false }: { markers
             )}
           </div>
         )}
-        {failed && <p role="alert" className="mt-4 text-sm text-error">The print didn&apos;t load. Check your signal, then open this page again.</p>}
+        {failed && (
+          <div role="alert" className="mt-4 flex flex-wrap items-center gap-3 text-base text-error">
+            <p>Your map didn&apos;t load.</p>
+            <button type="button" onClick={() => { setFailed(false); setAttempt(attempt + 1); }} className={`${button} border border-outline-variant text-primary hover:bg-surface-container`}>Try again</button>
+          </div>
+        )}
       </div>
       {done && (
         <div className="finisher-sheet mt-6 bg-surface-container-low shadow-ambient print:mt-0 print:shadow-none" style={{ aspectRatio: `${SHEET.w} / ${SHEET.h}` }}>
@@ -119,7 +125,7 @@ export default function FinisherPrint({ markers, canPretend = false }: { markers
             // eslint-disable-next-line @next/next/no-img-element
             <img src={sheet.url} alt={`Print of the whole Cotswold Way in watercolour${name && `, made out to ${name}`}, framed by ${markers.length} small paintings`} className="h-full w-full" />
           ) : (
-            <p className="grid h-full place-items-center text-base text-secondary print:hidden">Painting your map…</p>
+            <p className="grid h-full place-items-center text-base text-secondary print:hidden">{failed ? "" : "Painting your map…"}</p>
           )}
         </div>
       )}

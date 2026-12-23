@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
 import type { Leg } from "@/lib/nextLeg";
 import type { Walk } from "@/lib/legWalk";
 import { arrival, clock, duration } from "@/lib/legTiming";
@@ -83,16 +82,19 @@ export default function LegStrip({ from, walk, leg, minutes, now, season }: {
       </ol>
 
       {files && (
-        <Link href={`/m/${leg.shortCode}`} className="group mt-2 block focus-visible:outline-2 focus-visible:outline-primary">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={known && season ? files.colour : files.ink} alt={`Painting of the view at ${leg.name}`} width={1200} height={800} loading="lazy" className="aspect-[3/2] w-full" />
-          <span className="flex min-h-11 items-center justify-between gap-3 px-4 text-sm leading-snug text-on-surface-variant">
-            <span>{known ? "You've already coloured this one in." : "Still in ink. Tap the plate there and it fills with colour."}</span>
-            <span className="flex shrink-0 items-center gap-1 font-bold text-primary group-hover:underline">
-              Look ahead <span aria-hidden="true" className="material-symbols-outlined text-lg">arrow_forward</span>
-            </span>
+        <figure className="mt-2">
+          <span className="relative block aspect-[3/2]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={known && season ? files.colour : files.ink} alt={`Painting of the view at ${leg.name}`} width={1200} height={800} loading="lazy" className="absolute inset-0 h-full w-full" />
+            {!known && season && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={files.colour} alt="" loading="lazy" className="colour-hint paint-in absolute inset-0 h-full w-full" />
+            )}
           </span>
-        </Link>
+          <figcaption className="px-4 pt-2 text-base leading-snug text-on-surface">
+            {known ? "You've already brought this one to colour." : <><strong className="text-primary">Tap the post when you get there</strong> and the whole picture fills with colour.</>}
+          </figcaption>
+        </figure>
       )}
     </div>
   );

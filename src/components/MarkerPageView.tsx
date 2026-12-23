@@ -13,7 +13,7 @@ import MarkerMap from "@/components/MarkerMap";
 import NextStopLink from "@/components/NextStopLink";
 import ContextualPrompts from "@/components/ContextualPrompts";
 import NextLegCard from "@/components/NextLegCard";
-import { nextLegs, NETWORKS } from "@/lib/nextLeg";
+import { nextLegs } from "@/lib/nextLeg";
 import { legWalks } from "@/lib/legWalk";
 import RewardCard from "@/components/RewardCard";
 import StoryTabs from "@/components/StoryTabs";
@@ -195,7 +195,6 @@ export default async function MarkerPageView({
           lng={marker.longitude}
           legs={legs}
           walks={walks}
-          networks={NETWORKS}
           preview={preview}
         />
 

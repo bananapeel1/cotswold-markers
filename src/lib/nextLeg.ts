@@ -2,13 +2,12 @@ import type { Marker } from "@/data/types";
 import profile from "@/data/trail-profile.json";
 
 /**
- * Works out the walk from a marker to its neighbours: distance, climb, walking
- * time and weak phone signal, from the 100 m profile of the Cotswold Way.
+ * Works out the walk from a marker to its neighbours: distance, climb and
+ * walking time, from the 100 m profile of the Cotswold Way.
  * Server only (the profile is 40 KB); the card gets the small result.
  */
 
 export type Heading = "bath" | "campden";
-export const NETWORKS = profile.networks;
 
 export interface Leg {
   id: string;
@@ -19,8 +18,6 @@ export interface Leg {
   downM: number;
   /** Walking time at an average pace, without stops. */
   minutes: number;
-  /** Km without good predicted signal, in the order of NETWORKS. */
-  weakKm: number[];
 }
 
 export interface HeadingLegs {
@@ -32,7 +29,7 @@ export interface HeadingLegs {
 
 export type NextLegs = Partial<Record<Heading, HeadingLegs>>;
 
-const { pts, stepKm, weak } = profile;
+const { pts, stepKm } = profile;
 /** Further than this from the line, a marker's position can't be trusted. */
 const MAX_OFF_LINE_KM = 0.5;
 
@@ -61,15 +58,10 @@ function measure(from: number, to: number) {
   const dir = to > from ? 1 : -1;
   let upM = 0;
   let downM = 0;
-  const weakKm = NETWORKS.map(() => 0);
   for (let i = from; i !== to; i += dir) {
     const rise = heights[i + dir] - heights[i];
     if (rise > 0) upM += rise;
     else downM -= rise;
-    const bits = parseInt(weak[i], 16);
-    weakKm.forEach((_, k) => {
-      if (bits & (1 << k)) weakKm[k] += stepKm;
-    });
   }
   const km = Math.abs(to - from) * stepKm;
   return {
@@ -77,7 +69,6 @@ function measure(from: number, to: number) {
     upM: Math.round(upM),
     downM: Math.round(downM),
     minutes: Math.round(walkMinutes(km, upM)),
-    weakKm: weakKm.map((n) => Math.round(n * 10) / 10),
   };
 }
 

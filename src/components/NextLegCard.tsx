@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
-import { pickHeading, type Heading, type Leg, type NextLegs } from "@/lib/nextLeg";
+import { pickHeading, type Heading, type NextLegs } from "@/lib/nextLeg";
 import {
-  afterTap, arrival, climbText, clock, daylight, duration, groundText, miles, signalText, type Ground,
+  afterTap, arrival, climbText, clock, daylight, duration, groundText, miles, type Ground,
 } from "@/lib/legTiming";
+import FurtherOn from "@/components/FurtherOn";
 import LegStrip from "@/components/LegStrip";
 import type { Walk } from "@/lib/legWalk";
 import { seasonFor } from "@/lib/markerPainting";
@@ -27,65 +27,14 @@ const everyHalfMinute = (cb: () => void) => {
   };
 };
 
-const quiet =
-  "flex min-h-11 items-center justify-center gap-2 rounded-full border border-outline-variant px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-70";
-
-function SaveButton({ markers }: { markers: Leg[] }) {
-  const codes = markers.map((m) => m.shortCode);
-  const [state, setState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
-  const key = codes.join();
-
-  useEffect(() => {
-    let live = true;
-    areSaved(key.split(","))
-      .then((yes) => live && setState(yes ? "saved" : "idle"))
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, [key]);
-
-  const save = async () => {
-    if (!canSave()) return setState("failed");
-    setState("saving");
-    try {
-      await saveMarkers(markers);
-      setState("saved");
-    } catch {
-      setState("failed");
-    }
-  };
-
-  const names = markers.map((m) => m.name).join(", ");
-  return (
-    <div>
-      {state !== "saved" && (
-        <button type="button" onClick={save} disabled={state === "saving"} className={quiet}>
-          <span aria-hidden="true" className="material-symbols-outlined text-xl">download</span>
-          {state === "saving" ? "Saving…" : "Save for offline"}
-        </button>
-      )}
-      <div role="status">
-        {state === "saved" && (
-          <p className="flex items-start gap-2 text-sm leading-snug text-primary">
-            <span aria-hidden="true" className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
-            <span><strong>Saved to this phone.</strong> {names} will open without signal.</span>
-          </p>
-        )}
-        {state === "failed" && <p className="mt-2 text-sm text-error">That didn&apos;t save. Try again where the signal is better.</p>}
-      </div>
-    </div>
-  );
-}
-
 /**
  * "Your next leg": when they'd reach the next marker if they left now, and what
- * the way there is like, on a painted strip map. Distance, climb
- * and signal are in the page itself; the clock, daylight and pace are worked
- * out here, so they also work offline.
+ * the way there is like, on a painted strip map. Distance and climb are in the
+ * page itself; the clock, daylight and pace are worked out here, so they also
+ * work offline. A tap on a plate also saves the next few posts for later.
  */
 export default function NextLegCard({
-  markerId, name, lat, lng, legs, walks, networks, preview = false,
+  markerId, name, lat, lng, legs, walks, preview = false,
 }: {
   markerId: string;
   name: string;
@@ -93,7 +42,6 @@ export default function NextLegCard({
   lng: number;
   legs: NextLegs;
   walks: Partial<Record<Heading, Walk>>;
-  networks: string[];
   preview?: boolean;
 }) {
   const now = useSyncExternalStore(everyHalfMinute, tick, () => 0);
@@ -111,6 +59,30 @@ export default function NextLegCard({
     if (after !== before) writeWalk(after);
   }, [markerId, legs, preview]);
 
+  const heading = pickHeading(legs, memory.heading) ?? "bath";
+  const ahead = legs[heading]?.ahead;
+  const next = ahead?.map((l) => `${l.id} ${l.shortCode}`).join();
+  const [saved, setSaved] = useState(false);
+
+  // They are out walking once they tap a plate: keep the next few posts, in case the signal goes.
+  useEffect(() => {
+    if (!next || !canSave()) return;
+    const posts = next.split(",").map((s) => ({ id: s.split(" ")[0], shortCode: s.split(" ")[1] }));
+    const source = new URLSearchParams(window.location.search).get("source");
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const keep = !preview && (source === "nfc" || source === "qr") && !connection?.saveData;
+    let live = true;
+    const check = () => areSaved(posts.map((p) => p.shortCode)).then((yes) => (live && setSaved(yes), yes));
+    // After the page itself has loaded
+    const t = setTimeout(() => {
+      check().then((yes) => (yes || !keep ? undefined : saveMarkers(posts).then(check))).catch(() => {});
+    }, 4000);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [next, preview]);
+
   useEffect(() => {
     let live = true;
     fetch(groundUrl(markerId))
@@ -122,8 +94,6 @@ export default function NextLegCard({
     };
   }, [markerId]);
 
-  const heading = pickHeading(legs, memory.heading) ?? "bath";
-  const ahead = legs[heading]?.ahead;
   const walk = walks[heading];
   if (!ahead || !walk) return null;
 
@@ -133,16 +103,26 @@ export default function NextLegCard({
   const arrive = now ? arrival(now, minutes) : null;
   const light = arrive && daylight(now, arrive, lat, lng);
   const wet = ground && now ? groundText(ground, now) : null;
-  const network = memory.network && networks.includes(memory.network) ? memory.network : "";
-  const after = ahead[1];
+  const season = now ? seasonFor(new Date(now), weather?.weatherCode) : null;
 
   return (
     <section aria-labelledby="next-leg" className="pt-4">
       <div className="px-4 pb-4">
-        <p className="mb-1 flex items-center gap-2">
+        <div className="mb-1 flex min-h-11 items-center gap-2">
           <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>flag</span>
-          <span className="font-label text-xs font-bold uppercase tracking-widest text-secondary">Next stop, towards {NAMES[heading]}</span>
-        </p>
+          <span className="font-label text-xs font-bold uppercase tracking-widest text-secondary text-balance">Next stop, towards {NAMES[heading]}</span>
+          {legs[other] && (
+            <button
+              type="button"
+              onClick={() => writeWalk({ ...memory, heading: other })}
+              aria-label={`Turn round and walk towards ${NAMES[other]}`}
+              className="ml-auto flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-outline-variant px-3 text-sm font-bold text-primary transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-lg">swap_horiz</span>
+              Turn round
+            </button>
+          )}
+        </div>
         <h2 id="next-leg" className="scroll-mt-32 font-headline text-4xl font-extrabold leading-none tracking-tight text-primary text-balance">{leg.name}</h2>
         <p className="mt-2 font-headline text-lg font-bold leading-snug text-secondary">
           {miles(leg.km)}, about {duration(minutes)}, {climbText(leg)}
@@ -162,44 +142,16 @@ export default function NextLegCard({
         )}
       </div>
 
-      <LegStrip from={name} walk={walk} leg={leg} minutes={minutes} now={now} season={now ? seasonFor(new Date(now), weather?.weatherCode) : null} />
+      <LegStrip from={name} walk={walk} leg={leg} minutes={minutes} now={now} season={season} />
 
-      <div className="space-y-4 px-4 pt-4">
-        <label className="flex min-h-11 items-center gap-2 text-sm text-on-surface-variant">
-          <span aria-hidden="true" className="material-symbols-outlined text-xl text-primary">signal_cellular_alt</span>
-          Signal
-          <select
-            value={network}
-            onChange={(e) => writeWalk({ ...memory, network: e.target.value || undefined })}
-            className="min-h-11 rounded-full bg-surface-container px-3 font-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            <option value="">All networks</option>
-            {networks.map((n) => <option key={n} value={n}>{n}</option>)}
-          </select>
-          <strong className="text-on-surface">{signalText(leg.weakKm, networks, network)}</strong>
-        </label>
-        <div className="flex flex-wrap items-center gap-2">
-          <SaveButton markers={ahead} />
-          {legs[other] && (
-            <button type="button" onClick={() => writeWalk({ ...memory, heading: other })} className={quiet}>
-              <span aria-hidden="true" className="material-symbols-outlined text-xl">swap_horiz</span>
-              Go towards {NAMES[other]}
-            </button>
-          )}
-        </div>
-        <p className="text-sm leading-relaxed text-on-surface-variant">
-          {after && <>After that: <Link href={`/m/${after.shortCode}`} className="font-bold text-primary underline decoration-outline-variant underline-offset-4">{after.name}</Link>, {miles(after.km)} from here. </>}
-          <Link href="/trail" className="whitespace-nowrap font-bold text-primary underline decoration-outline-variant underline-offset-4">See the whole trail</Link>
-        </p>
-      </div>
+      <FurtherOn legs={ahead.slice(1)} season={season} saved={saved} />
 
-      <details className="px-4 pt-2 text-sm leading-relaxed text-secondary">
-        <summary className="w-fit cursor-pointer py-3 underline decoration-outline-variant underline-offset-4">How we work this out</summary>
+      <details className="px-4 pt-4 text-sm leading-relaxed text-secondary">
+        <summary className="w-fit cursor-pointer py-3 underline decoration-outline-variant underline-offset-4">About these times and pictures</summary>
         <p>
           All estimates, so use your own judgement. Times allow 20 minutes a mile, more for climbs, and no stops. Places close and
           taps get turned off, so check before you rely on one. The pictures show the kind of place, not the place itself. Heights:
-          Mapzen Terrain Tiles. Woods, roads and villages: © OpenStreetMap contributors. Signal: Ofcom&apos;s outdoor prediction,
-          October 2026.{wet && ` ${wet.detail}.`} Ground: our reading of recent rain. This uses Environment Agency rainfall data from
+          Mapzen Terrain Tiles. Woods, roads and villages: © OpenStreetMap contributors.{wet && ` ${wet.detail}.`} Ground: our reading of recent rain. This uses Environment Agency rainfall data from
           the real-time data API (Beta).
         </p>
       </details>

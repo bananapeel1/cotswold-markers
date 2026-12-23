@@ -25,8 +25,26 @@ export function picturesIn(html: string): string[] {
   return [...new Set([...html.matchAll(/<img[^>]+src="(\/[^/"][^"]*)"/g)].map((m) => m[1].replaceAll("&amp;", "&")))];
 }
 
+// The host refuses bursts, so only a few downloads run at once
+const MOST = 4;
+let running = 0;
+const waiting: (() => void)[] = [];
+
 async function get(url: string): Promise<Response> {
-  const res = await fetch(url);
+  if (running >= MOST) await new Promise<void>((go) => waiting.push(go));
+  else running++;
+  let res: Response;
+  try {
+    res = await fetch(url);
+    if (res.status === 429) {
+      await new Promise((r) => setTimeout(r, 2000));
+      res = await fetch(url);
+    }
+  } finally {
+    const go = waiting.shift();
+    if (go) go();
+    else running--;
+  }
   if (!res.ok) throw new Error(`${url} answered ${res.status}`);
   return res;
 }

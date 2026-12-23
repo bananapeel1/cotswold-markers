@@ -222,6 +222,11 @@ body {
   from { opacity: 0; }
 }
 
+/* A picture still to win: colour is only starting to spread, from the post */
+.colour-hint {
+  mask-image: radial-gradient(ellipse 34% 46% at 33% 74%, #000 35%, transparent 100%);
+}
+
 /* The finisher's print fills its sheet, with nothing else on the page */
 @page finisher { size: A4 portrait; margin: 0; }
 @media print {

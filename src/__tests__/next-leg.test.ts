@@ -1,12 +1,12 @@
 import { describe, it, expect } from "vitest";
 import type { Marker, POI } from "@/data/types";
 import profile from "@/data/trail-profile.json";
-import { NETWORKS, nextLegs, profileIndex } from "@/lib/nextLeg";
+import { nextLegs, profileIndex } from "@/lib/nextLeg";
 import {
-  afterTap, arrival, climbText, clock, daylight, duration, groundText, paceAlong, signalText, type WalkMemory,
+  afterTap, arrival, climbText, clock, daylight, duration, groundText, paceAlong, type WalkMemory,
 } from "@/lib/legTiming";
 import { legWalks, walkBetween } from "@/lib/legWalk";
-import { SHEET, frameCells, printDates, printMap } from "@/lib/finisherPrint";
+import { SHEET, frameCells, printDates, printMap, printSheet, sheetCell } from "@/lib/finisherPrint";
 import { onMap, stripTile, wayMap } from "@/lib/way";
 import { SEASONS, smallPainting } from "@/lib/markerPainting";
 import VIEWS from "@/data/painting-views.json";
@@ -32,9 +32,8 @@ const markers = [
 const [win, sud, bel, pos] = markers;
 
 describe("trail profile", () => {
-  it("has a height and a signal value for every point", () => {
+  it("has a height for every point", () => {
     expect(profile.heights).toHaveLength(profile.pts.length);
-    expect(profile.weak).toHaveLength(profile.pts.length);
     expect(Math.max(...profile.heights)).toBeLessThan(335); // Cleeve Hill, the top of the Cotswolds, is 330 m
   });
 });
@@ -75,11 +74,6 @@ describe("nextLegs", () => {
     expect(nextLegs(wrong, [win, wrong]).bath).toBeUndefined();
     expect(profileIndex(51.5, -0.1)).toBeNull();
   });
-
-  it("never finds more weak signal than there is path", () => {
-    for (const leg of nextLegs(win, markers).bath!.ahead)
-      for (const km of leg.weakKm) expect(km).toBeLessThanOrEqual(leg.km);
-  });
 });
 
 describe("times and wording", () => {
@@ -99,15 +93,6 @@ describe("times and wording", () => {
     expect(climbText({ upM: 0, downM: 190 })).toBe("190 m down");
     expect(climbText({ upM: 80, downM: 60 })).toBe("80 m up and 60 m down");
     expect(climbText({ upM: 8, downM: 3 })).toBe("nearly level");
-  });
-
-  it("answers for the network they picked", () => {
-    const weak = [0, 1.6, 0.1, 0];
-    expect(signalText(weak, NETWORKS)).toBe("mixed");
-    expect(signalText(weak, NETWORKS, "O2")).toBe("weak for 1.0 mi");
-    expect(signalText(weak, NETWORKS, "Three")).toBe("good all the way");
-    expect(signalText([1, 1, 1, 1], NETWORKS)).toBe("weak in places");
-    expect(signalText([0, 0, 0, 0], NETWORKS)).toBe("good all the way");
   });
 });
 
@@ -290,7 +275,12 @@ describe("the finisher's print", () => {
     expect(printDates(["2026-04-04T09:00:00Z"])).toBe("on 4 April 2026");
     expect(printDates(["2026-04-04T09:00:00Z", undefined])).toBe("");
   });
+  it("finds each post on the sheet of paintings", () => {
+    expect(sheetCell("CW01")).toEqual({ x: 0, y: 0 });
+    expect(sheetCell("CW57")).toEqual({ x: 0, y: 1400 });
+    expect(sheetCell("CW16")).toEqual({ x: 2100, y: 200 });
+  });
   it("has a large map for each season", () => {
-    for (const s of SEASONS) expect(existsSync(`public${printMap(s)}`), s).toBe(true);
+    for (const s of SEASONS) expect(existsSync(`public${printMap(s)}`) && existsSync(`public${printSheet(s)}`), s).toBe(true);
   });
 });
