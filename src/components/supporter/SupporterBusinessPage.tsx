@@ -6,13 +6,13 @@ import { getDemoSponsor, directionsUrl } from "@/data/demoSponsors";
 export function supporterBusinessMetadata(slug: string): Metadata {
   const sponsor = getDemoSponsor(slug);
   return {
-    title: `${sponsor.name} | TrailTap partner`,
+    title: `${sponsor.name} | TrailTap preview`,
     description: sponsor.message,
     robots: { index: false, follow: false },
   };
 }
 
-/** The business's own page, opened from its card on the marker page. */
+/** Preview of a business's own page, opened from its card on the preview marker page. None has signed up yet. */
 export default function SupporterBusinessPage({ slug }: { slug: string }) {
   const sponsor = getDemoSponsor(slug);
 
@@ -20,6 +20,9 @@ export default function SupporterBusinessPage({ slug }: { slug: string }) {
     <>
       <TopNav />
       <main className="pt-20 pb-24 max-w-2xl mx-auto space-y-6 overflow-hidden w-full">
+        <p className="mx-4 mt-4 text-center text-xs font-bold text-secondary">
+          Preview · how {sponsor.name} would appear
+        </p>
         <div className="px-4 mt-4">
           <Link
             href={`/${sponsor.slug}`}
@@ -36,7 +39,7 @@ export default function SupporterBusinessPage({ slug }: { slug: string }) {
             <span aria-hidden="true" className="material-symbols-outlined text-xs" style={{ fontVariationSettings: "'FILL' 1" }}>
               star
             </span>
-            Partner
+            Example
           </span>
           <h1 className="mt-3 text-4xl font-headline font-extrabold tracking-tight text-primary leading-none">
             {sponsor.name}
@@ -115,7 +118,7 @@ export default function SupporterBusinessPage({ slug }: { slug: string }) {
         </section>
 
         <p className="mx-4 text-center text-xs text-secondary leading-relaxed">
-          {sponsor.name} is a TrailTap partner, helping keep it free for walkers on the Cotswold Way.
+          This is an example made by TrailTap. {sponsor.name} is not a partner yet.
         </p>
       </main>
     </>

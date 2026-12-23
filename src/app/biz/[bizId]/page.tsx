@@ -17,8 +17,10 @@ export async function generateMetadata({
   const biz = await getBusinessById(bizId);
   if (!biz) return { title: "Business Not Found" };
   return {
-    title: `${biz.name} | Cotswold Way Trail Partner`,
+    // A place near the trail, not a partner: partners are named only once they agree in writing
+    title: `${biz.name} | Near the Cotswold Way`,
     description: biz.description,
+    robots: { index: false, follow: true },
   };
 }
 
@@ -140,7 +142,7 @@ export default async function BusinessPage({
       {associatedMarkers.length > 0 && (
         <div className="px-4 pb-4">
           <p className="text-xs text-on-surface-variant font-semibold uppercase tracking-wide mb-2">
-            Featured at these markers
+            Near these markers
           </p>
           <div className="space-y-2">
             {associatedMarkers.map((m) => (

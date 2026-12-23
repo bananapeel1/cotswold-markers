@@ -2,16 +2,14 @@ import { MetadataRoute } from "next";
 import { getMarkers } from "@/data/markers";
 import { getRoutes } from "@/data/routes";
 import { getStories } from "@/data/stories";
-import { getBusinesses } from "@/data/businesses";
 import { getBlogPosts } from "@/data/blog";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://trailtap.uk";
-  const [markers, routes, stories, businesses, blogPosts] = await Promise.all([
+  const [markers, routes, stories, blogPosts] = await Promise.all([
     getMarkers(),
     getRoutes().catch(() => []),
     getStories().catch(() => []),
-    getBusinesses().catch(() => []),
     getBlogPosts().catch(() => []),
   ]);
 
@@ -37,13 +35,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     }));
-
-  const bizPages = businesses.map((b) => ({
-    url: `${baseUrl}/biz/${b.id}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.5,
-  }));
 
   const blogPages = blogPosts
     .filter((p) => p.isPublished)
@@ -106,7 +97,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...markerPages,
     ...routePages,
     ...storyPages,
-    ...bizPages,
     ...blogPages,
   ];
 }

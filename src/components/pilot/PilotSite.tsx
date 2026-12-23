@@ -172,7 +172,7 @@ export default function PilotSite({ stops, live }: { stops: PilotStop[]; live: b
                 Every plate is checked once a month, and walkers can report a problem from the page itself.
               </li>
               <li>
-                <span>June 2027</span>
+                <span>Later in 2027</span>
                 The rest of the Way, to Bath.
               </li>
             </ol>

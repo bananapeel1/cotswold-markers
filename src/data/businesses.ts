@@ -28,12 +28,15 @@ export async function getBusinesses(): Promise<Business[]> {
   );
 }
 
+/** Entries an audit marked "(UNVERIFIED)" stay in the admin but are never shown to walkers. */
+const isChecked = (b: Business) => !/unverified/i.test(b.name);
+
 export async function getBusinessById(id: string): Promise<Business | undefined> {
   const businesses = await getBusinesses();
-  return businesses.find((b) => b.id === id);
+  return businesses.find((b) => b.id === id && isChecked(b));
 }
 
 export async function getBusinessesForMarker(markerId: string): Promise<Business[]> {
   const businesses = await getBusinesses();
-  return businesses.filter((b) => b.markerIds.includes(markerId));
+  return businesses.filter((b) => isChecked(b) && b.markerIds.includes(markerId));
 }
