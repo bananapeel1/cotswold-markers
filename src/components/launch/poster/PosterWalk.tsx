@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { WALK, WALK_WIDTH } from "@/content/poster";
 import { keepImage } from "@/lib/paintEngine";
-import { follow, glideTo, glideToId, lean } from "./glide";
+import { afterOpening, follow, glideTo, glideToId, lean } from "./glide";
 
 const url = (name: string) => `/launch/poster/${name}.webp`;
 const TILES = [0, 1, 2, 3];
@@ -35,9 +35,10 @@ export default function PosterWalk() {
     const el = tall.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      (seen) => {
+      async (seen) => {
         if (!seen.some((e) => e.isIntersecting)) return;
         io.disconnect();
+        await afterOpening();
         const tiles = [...el.querySelectorAll<HTMLElement>("[data-art]")];
         const next = async (): Promise<void> => {
           const tile = tiles.shift();
@@ -117,10 +118,15 @@ export default function PosterWalk() {
     a.play().catch(hush);
   }
 
+  /** A press anywhere on the painting walks her on: on a phone the first post is still out of sight. */
+  const onward = (e: MouseEvent) => {
+    if (stop < LAST && !(e.target as Element).closest(".po-stop,.po-pass,.po-bar")) goTo(stop + 1);
+  };
+
   const here = stop ? WALK[stop - 1] : null;
   return (
     <section className={`po-walk${stop ? " po-going" : ""}`} id="walk" ref={tall} aria-labelledby="h-walk">
-      <div className="po-stage" ref={stage}>
+      <div className="po-stage" ref={stage} onClick={onward}>
         <div className="po-land" ref={land} aria-hidden="true">
           {TILES.map((i) => (
             <div className="po-t" key={i} style={{ left: `${i * 25}%` }}>

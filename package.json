@@ -11,7 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "postinstall": "node scripts/generate-public-data.mjs",
-    "deploy:preview": "sf publish --target preview"
+    "deploy:preview": "SPACEFAST_NATIVE_UPLOADS_ASSETS=1 sf publish --target preview"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

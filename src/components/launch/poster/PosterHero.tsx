@@ -1,28 +1,31 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { FLYING, TOUR } from "@/content/poster";
+import { TOUR } from "@/content/poster";
 import { keepImage } from "@/lib/paintEngine";
-import { calm, follow, glideTo, glideToId, lean } from "./glide";
+import { byHand, calm, glideToId, openingLoaded, spend } from "./glide";
 import { createWash, type Wash } from "./wash";
 
 type Shape = "t" | "w";
 const WIDE = "(min-aspect-ratio: 1/1)";
 const url = (name: string) => `/launch/poster/${name}.webp`;
 const shapeNow = (): Shape => (matchMedia(WIDE).matches ? "w" : "t");
-const bitsOf = (shape: Shape) => FLYING[shape === "w" ? "wide" : "tall"];
-/** Where the plate is, in per cent of the scene: the colour and the pictures start there. */
+/** Where the plate is, in per cent of the scene: the colour starts there. */
 const PLATE: Record<Shape, [number, number]> = { t: [69, 63], w: [77.8, 72] };
 const LAST = TOUR.parts.length;
 /** If nobody presses anything, she taps the plate herself. */
 const BY_HERSELF_MS = 7000;
 /** The phone starts to grow while the colour is still spreading, so it is all one movement. */
 const PHONE_MS = 240;
-const TOPS = [0, ...TOUR.parts.map((p) => p.top / TOUR.h)];
+/** How long the opened page rests at its top, then at each part, before it moves on by itself. */
+const FIRST_MS = 3200;
+const REST_MS = 4200;
+/** The page answers before its code has arrived: a tap that comes too soon is kept, shown, and carried out. */
+const EARLY = `addEventListener("click",function f(e){if(window.poReady)return removeEventListener("click",f);var h=e.target.closest&&e.target.closest("#hero");if(h){window.poEarly=1;h.classList.add("po-early")}})`;
 
 /** Everything the tap needs, two files at a time: the host refuses bursts. */
 async function fetchTap(shape: Shape) {
-  const names = [`${shape}-ink`, `${shape}-rain`, "marker-page", ...new Set(bitsOf(shape).map((b) => b[0]))];
+  const names = [`${shape}-ink`, `${shape}-rain`, "marker-page"];
   const next = async (): Promise<void> => {
     const name = names.shift();
     if (!name) return;
@@ -33,56 +36,24 @@ async function fetchTap(shape: Shape) {
 }
 
 /**
- * The opening. One tap: colour soaks out of the plate, and the phone in her hand
- * grows until you can read the page it opened. Scrolling, or the one green button,
- * then goes through that page part by part. The button never moves.
+ * The opening. One tap anywhere: colour soaks out of the plate, and the phone in her hand
+ * grows until you can read the page it opened. The page then shows its three best parts by
+ * itself. Pressing one of their names goes to it; nobody has to.
  *
- * `step` is -1 before the tap, 0 when the page has opened, then 1 to 6 for its parts.
+ * `step` is -1 before the tap, 0 when the page has opened, then 1 to 3 for its parts.
  */
 export default function PosterHero({ foot }: { foot: string }) {
   const [step, setStep] = useState(-1);
   const tall = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   const painted = useRef<HTMLDivElement>(null);
-  const sky = useRef<HTMLDivElement>(null);
   const plate = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
-  const shot = useRef<HTMLImageElement>(null);
+  /** False once the visitor picks a part: then it stays where they put it. */
+  const [playing, setPlaying] = useState(true);
   const wash = useRef<Wash | null>(null);
-  const scene = useRef<ReturnType<typeof follow> | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const tapped = useRef(false);
-
-  const fly = useCallback((shape: Shape, moving: boolean) => {
-    const box = sky.current;
-    if (!box) return;
-    box.replaceChildren();
-    const { width, height } = box.getBoundingClientRect();
-    bitsOf(shape).forEach(([name, x, y, w], n) => {
-      const img = new Image();
-      img.alt = "";
-      img.className = "po-bit";
-      img.src = url(name);
-      img.style.cssText = `left:${x}%;top:${y}%;width:${w}%;opacity:1`;
-      box.append(img);
-      if (!moving) return;
-      const dx = ((PLATE[shape][0] - x - w / 2) / 100) * width;
-      const dy = ((PLATE[shape][1] - y) / 100) * height;
-      const tilt = n % 2 ? 1 : -1;
-      // a little past the mark, then back to it
-      img.animate([{ transform: `translate(${dx}px,${dy}px) scale(.05) rotate(${40 * tilt}deg)` }, { transform: "none" }], {
-        duration: 1000,
-        delay: 40 + n * 60,
-        easing: "cubic-bezier(.2,1.18,.4,1)",
-        fill: "backwards",
-      }).onfinish = () =>
-        img.animate([{ transform: "none" }, { transform: `translate(${7 * tilt}px,-10px) rotate(${2.5 * tilt}deg)` }, { transform: "none" }], {
-          duration: 4200 + n * 500,
-          iterations: Infinity,
-          easing: "ease-in-out",
-        });
-    });
-  }, []);
+  const openedAt = useRef(0);
 
   /** Only ever happens once. `quick` is for somebody who is already scrolling. */
   const tap = useCallback(
@@ -90,6 +61,7 @@ export default function PosterHero({ foot }: { foot: string }) {
       const el = canvas.current;
       if (tapped.current || !el || !phone.current || !plate.current) return;
       tapped.current = true;
+      openedAt.current = performance.now();
       const still = calm() || unseen;
       const shape = shapeNow();
       setStep(0);
@@ -115,7 +87,6 @@ export default function PosterHero({ foot }: { foot: string }) {
           b.alt = "";
           painted.current?.replaceChildren(b);
         };
-        fly(shape, !still);
         const brush = still ? null : (wash.current ?? createWash(el));
         if (!brush) return show();
         el.classList.add("on");
@@ -130,27 +101,31 @@ export default function PosterHero({ foot }: { foot: string }) {
         // a picture never came: the phone still shows the page
       }
     },
-    [fly],
+    [],
   );
 
   useEffect(() => {
-    const T = tall.current!, G = stage.current!, P = shot.current!;
-    let shown = 0;
-    scene.current = follow(T, G, LAST, (t) => {
-      if (scrollY > 40 && t > 0.05) tap(true, T.getBoundingClientRect().bottom < 0);
-      if (!tapped.current) return;
-      const i = Math.min(LAST - 1, Math.floor(t));
-      const at = TOPS[i] + (TOPS[i + 1] - TOPS[i]) * lean(t - i);
-      const long = P.offsetHeight;
-      P.style.transform = `translate3d(0,${-Math.min(at * long, long - P.parentElement!.clientHeight)}px,0)`;
-      const now = Math.round(t);
-      if (now !== shown) setStep((shown = now));
-    });
+    const T = tall.current!;
+    // A scroll does the same as a tap, and that's all it does: the page it opens is still there when it ends
+    const onScroll = () => {
+      if (tapped.current || scrollY <= 24) return;
+      const past = T.getBoundingClientRect().bottom < 0;
+      const own = byHand();
+      tap(true, past);
+      if (!past && own) spend(0, () => {});
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    const w = window as Window & { poReady?: boolean; poEarly?: number };
+    w.poReady = true;
+    T.classList.remove("po-early");
+    if (w.poEarly) tap();
 
     // Get everything ready before it's asked for, down to the colour itself
     const early = setTimeout(async () => {
       const shape = shapeNow();
       await fetchTap(shape);
+      openingLoaded();
       if (tapped.current || calm() || !canvas.current) return;
       const pair = await Promise.all([keepImage(url(`${shape}-ink`)), keepImage(url(`${shape}-rain`))]).catch(() => null);
       if (!pair || tapped.current || wash.current || !canvas.current) return;
@@ -167,43 +142,47 @@ export default function PosterHero({ foot }: { foot: string }) {
     const onTurn = () => {
       if (!tapped.current) return;
       canvas.current?.classList.remove("on");
-      fly(shapeNow(), false);
       keepImage(url(`${shapeNow()}-rain`)).then((img) => painted.current?.replaceChildren(img), () => {});
     };
     turned.addEventListener("change", onTurn);
     return () => {
-      scene.current?.end();
+      removeEventListener("scroll", onScroll);
       clearTimeout(early);
       clearTimeout(alone);
       for (const e of ["pointerdown", "keydown", "wheel"] as const) removeEventListener(e, touched);
       turned.removeEventListener("change", onTurn);
     };
-  }, [fly, tap]);
+  }, [tap]);
 
-  const goTo = (n: number) => scene.current && glideTo(scene.current.topOf(n), 850 + 120 * Math.min(4, Math.abs(n - step)));
-  const press = () => {
-    if (step < 0) tap();
-    else if (step < LAST) goTo(step + 1);
-    else glideToId("rain");
+  useEffect(() => {
+    if (step < 0 || step >= LAST || !playing || calm()) return;
+    const on = setTimeout(() => setStep(step + 1), step ? REST_MS : FIRST_MS);
+    return () => clearTimeout(on);
+  }, [step, playing]);
+
+  const pick = (n: number) => {
+    setPlaying(false);
+    setStep(n);
   };
-
   const open = step >= 0;
   const part = step > 0 ? TOUR.parts[step - 1] : null;
-  const label = !open ? "Tap the plate" : step === 0 ? "Show me around" : step < LAST ? `Next: ${TOUR.parts[step].name}` : "Now try it in the rain";
+  // The second half of a double tap isn't a wish to leave
+  const onward = () => performance.now() - openedAt.current > 900 && glideToId("rain");
+  const label = open ? "See it in the rain" : "Tap the plate";
+  const at = part ? part.top / TOUR.h : 0;
 
   return (
-    <section className={`po-hero${open ? " po-open" : ""}`} id="hero" ref={tall} aria-labelledby="h-hero">
-      <div className="po-stage" ref={stage}>
-        {/* The whole picture can be pressed; keyboards and screen readers use the green button */}
-        <div className="po-scene" onClick={press}>
+    <section className={`po-hero${open ? " po-open" : ""}`} id="hero" ref={tall} aria-labelledby="h-hero" suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: EARLY }} />
+      {/* Before it opens, a press anywhere counts, on the card as well: it can lie over part of the plate */}
+      <div className="po-stage" onClick={open ? undefined : () => tap()}>
+        <div className="po-scene">
           <picture>
             <source media={WIDE} srcSet={url("w-ink")} />
-            { }
             <img src={url("t-ink")} alt="" fetchPriority="high" />
           </picture>
           <div className="po-painted" ref={painted} />
           <canvas ref={canvas} aria-hidden="true" />
-          <div className="po-sky" ref={sky} aria-hidden="true" />
           <picture>
             <source media={WIDE} srcSet={url("w-front")} />
             <img className="po-front" src={url("t-front")} alt="A walker holding a phone to the TrailTap plate on a wooden waymark post" fetchPriority="high" />
@@ -222,7 +201,7 @@ export default function PosterHero({ foot }: { foot: string }) {
           <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              ref={shot}
+              style={{ transform: `translateY(${-at * 100}%)` }}
               src={TOUR.src}
               alt=""
               width={TOUR.w}
@@ -238,7 +217,7 @@ export default function PosterHero({ foot }: { foot: string }) {
           </p>
           {/* every part is laid out on top of the others, so the card is always the same size */}
           <div className="po-stack" hidden={!open} aria-hidden="true">
-            {[{ name: "That\u2019s all it takes.", say: "This is the real page for Broadway Tower. It opens by itself." }, ...TOUR.parts].map((p, i) => (
+            {[{ name: "That\u2019s all it takes.", say: "This is the real page for Broadway Tower." }, ...TOUR.parts].map((p, i) => (
               <div key={p.name} className={step === i ? "now" : undefined}>
                 <h2>{p.name}</h2>
                 <p>{p.say}</p>
@@ -246,14 +225,18 @@ export default function PosterHero({ foot }: { foot: string }) {
             ))}
           </div>
           <p className="vh" role="status">
-            {step === 0 ? "The page for Broadway Tower has opened." : part ? `${part.name}. ${part.say}` : ""}
+            {open && playing ? "The page for Broadway Tower has opened." : part ? part.say : ""}
           </p>
           {open && (
-            <div className="po-way" aria-hidden="true">
-              <i style={{ transform: `scaleX(${step / LAST})` }} />
+            <div className={`po-parts${playing ? "" : " po-picked"}`} role="group" aria-label="Parts of the page">
+              {TOUR.parts.map((p, i) => (
+                <button type="button" key={p.name} aria-pressed={step === i + 1} className={step > i + 1 ? "been" : undefined} onClick={() => pick(i + 1)}>
+                  {p.name}
+                </button>
+              ))}
             </div>
           )}
-          <button type="button" className="po-btn po-main" onClick={press}>
+          <button type="button" className="po-btn po-main" onClick={open ? onward : undefined}>
             <span key={label}>{label}</span>
           </button>
         </div>

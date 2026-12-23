@@ -197,6 +197,11 @@ describe("saving markers", () => {
     ]);
     expect(picturesIn(html)).toEqual(["/images/logo.webp"]);
   });
+
+  it("finds them at the host's fast address too", () => {
+    const html = `<link href="/wp-content/uploads/a/_next/static/chunks/a1.css"/><script src="/wp-content/uploads/a/_next/static/chunks/b.js"></script>`;
+    expect(assetsIn(html)).toEqual(["/wp-content/uploads/a/_next/static/chunks/a1.css", "/wp-content/uploads/a/_next/static/chunks/b.js"]);
+  });
 });
 
 describe("the strip map", () => {

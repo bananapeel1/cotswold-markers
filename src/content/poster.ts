@@ -16,13 +16,6 @@ const loo = DEMO_PLACES.wc[0];
 const village = DEMO_PAGE.next[1];
 export const GRID_REF = "SP 114 362";
 
-/** What flies out of the plate: picture, then left, top and width in per cent of the scene. */
-export type Bit = [name: string, left: number, top: number, width: number];
-export const FLYING: { tall: Bit[]; wide: Bit[] } = {
-  tall: [["i-pot", 22, 35, 36], ["i-cup", 66, 33.5, 22], ["i-cake", 1, 43, 20], ["i-cup", -2, 34, 18], ["i-cake", 82, 41, 15]],
-  wide: [["i-pot", 51, 9, 13.5], ["i-cup", 66, 5, 10], ["i-cake", 51, 33, 7.5], ["i-cup", 90, 8, 8.5], ["i-cake", 89, 30, 8]],
-};
-
 /**
  * The real Broadway Tower page, photographed by scripts/shoot-marker-page.mjs.
  * `top` is where each part starts on it, in the page's own pixels at 390 wide.
@@ -32,22 +25,18 @@ export const TOUR = {
   w: 390,
   h: 3670,
   parts: [
-    { name: "What\u2019s near", top: 815, say: "Food, water, shops, a bed for the night and the nearest toilets, each with how far it is." },
-    { name: "The story", top: 1345, say: "What happened where you\u2019re standing. Read it, or press Listen and keep walking." },
-    { name: "What\u2019s next", top: 1805, say: "The next three posts: how far, how long, and what you\u2019ll find there." },
-    { name: "Photo challenge", top: 2235, say: "Take the same view in every season. Some posts are still waiting for their first picture." },
-    { name: "Look out for", top: 2490, say: "The views and wildlife worth stopping for, and the months to see them." },
-    { name: "Badges", top: 3080, say: "Every post you tap counts towards your walk, and earns badges as you go." },
+    { name: "What\u2019s near", top: 815, say: "Food, water, toilets and a bed for the night, and how far each one is." },
+    { name: "The story", top: 1345, say: "What happened where you\u2019re standing, to read or to hear." },
+    { name: "What\u2019s next", top: 1805, say: "The next three posts, and how long each takes to reach." },
   ],
 } as const;
 
-/** One tap at Broadway Tower, on a wet day. */
+/** One tap at Broadway Tower, on a wet day: along a path, nearest first. */
 export const RAIN = [
-  { ask: "Where\u2019s the nearest caf\u00e9?", tell: cafe.dist, more: cafe.name },
-  { ask: "And a toilet?", tell: loo.dist, more: "At Tower Barn, with opening times" },
-  { ask: "Somewhere to fill my bottle?", tell: DEMO_PLACES.water[0].dist, more: DEMO_PLACES.water[0].name },
-  { ask: "How far to the next village?", tell: "mi" in village ? village.mi.replace(" mi", " miles") : "", more: "Broadway, about 35 minutes, 207 metres lower" },
-  { ask: "What if something goes wrong?", tell: GRID_REF, more: "Your grid reference, ready to read out to 999" },
+  { ask: "Where am I?", tell: GRID_REF, more: "Your grid reference, ready to read out to 999 if something goes wrong" },
+  { ask: "Is there a toilet?", tell: loo.dist, more: "At Tower Barn, with opening times" },
+  { ask: "A caf\u00e9, and water?", tell: cafe.dist, more: `${cafe.name}. Ask there for water too` },
+  { ask: "How far to Broadway?", tell: "mi" in village ? village.mi.replace(" mi", " miles") : "", more: "The next village, about 35\u00a0minutes, 207\u00a0metres lower" },
 ];
 
 /** Along the long painting: `x` is where the post stands, in the painting's own pixels. */

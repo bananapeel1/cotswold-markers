@@ -19,12 +19,9 @@
 .po .po-scene>picture img,
 .po .po-painted,
 .po .po-painted img,
-.po .po-sky,
 .po .po-scene>canvas { position:absolute; inset:0; width:100%; height:100%; max-width:none }
 .po .po-scene>canvas,
-.po .po-sky,
 .po .po-scene .po-front { pointer-events:none }
-.po .po-bit { position:absolute; height:auto; pointer-events:none; will-change:transform }
 .po .po-scene>canvas { opacity:0 }
 .po .po-scene>canvas.on { opacity:1 }
 .po .po-plate i { position:absolute; left:46%; top:44%; width:0; height:0 }
@@ -179,10 +176,16 @@
   from { opacity:0 }
 }
 
+.po .po-walk .po-stage { cursor:pointer; -webkit-tap-highlight-color:transparent }
+.po .po-walk .po-pass,
+.po .po-walk .po-bar { cursor:auto }
+
 /* ---------- the opening, and the page it opens ---------- */
-.po .po-hero { --h:clamp(560px,100svh,1200px); position:relative; height:calc(var(--h) + 330svh) }
+.po .po-hero { --h:clamp(560px,100svh,1200px); position:relative; height:calc(var(--h) + 30svh) }
 .po .po-hero .po-stage { position:sticky; top:0; height:var(--h); overflow:hidden; background:#f5eee1; isolation:isolate }
-.po .po-hero .po-scene { cursor:pointer; -webkit-tap-highlight-color:transparent }
+.po .po-hero:not(.po-open) .po-stage { cursor:pointer; -webkit-tap-highlight-color:transparent }
+.po .po-early .po-main { background:var(--greend) }
+.po .po-early .po-plate i::before { animation:po-touch .6s cubic-bezier(.2,.7,.3,1) both }
 .po .po-plate { position:absolute; left:62.6%; top:55.6%; width:24%; height:15.8%; pointer-events:none }
 /* the touch itself: one quick ring, the moment you press */
 .po .po-open .po-plate i::before { animation:po-touch .6s cubic-bezier(.2,.7,.3,1) both }
@@ -200,10 +203,21 @@
 .po .po-hero .po-card .po-stack p { margin:5px 0 13px; font-size:17px; line-height:1.38 }
 .po .po-hero .po-card .po-intro b { display:block }
 .po .po-hero .po-main { width:100% }
-.po .po-hero .po-way { margin:0 0 14px }
+/* its three parts: the line over each name fills while the page rests there */
+.po .po-parts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 12px }
+.po .po-parts button { position:relative; min-height:46px; padding:6px 0 0; border:0; background:none; font:inherit; font-size:15px; font-weight:650; text-align:left; white-space:nowrap; color:#5d5044; cursor:pointer }
+.po .po-parts button::before,
+.po .po-parts button::after { content:""; position:absolute; left:0; right:0; top:2px; height:4px; border-radius:4px; background:#e4d8bf }
+.po .po-parts button::after { background:var(--green); transform:scaleX(0); transform-origin:0 0 }
+.po .po-parts .been::after { transform:none }
+.po .po-parts [aria-pressed=true] { color:var(--green) }
+.po .po-parts [aria-pressed=true]::after { transform:none; animation:po-fill 4.2s linear }
+.po .po-picked button::after { animation:none!important }
+.po .po-picked .been::after { transform:scaleX(0) }
+@keyframes po-fill { from { transform:scaleX(0) } }
 .po .po-phone { --pw:min(70vw,290px); position:absolute; z-index:4; left:calc(50% - var(--pw)/2); top:70px; width:var(--pw); height:calc(var(--h) - 160px); padding:8px; border-radius:40px; background:#241c16; box-shadow:0 18px 50px #1a120a66; visibility:hidden; pointer-events:none }
 .po .po-phone>div { container-type:size; height:100%; overflow:hidden; border-radius:32px; background:#fdfaf2 }
-.po .po-phone img { width:100%; height:auto; max-width:none; will-change:transform }
+.po .po-phone img { width:100%; height:auto; max-width:none; will-change:transform; transition:transform 1.3s cubic-bezier(.65,0,.2,1) }
 .po .po-open .po-phone { visibility:visible }
 @media (max-aspect-ratio:9999/10000) {
   /* on a phone the page grows over the headline, so the words go as it covers them */
@@ -245,13 +259,21 @@
 .po .po-rain { background:#fefaf2 }
 .po .po-rain h2 span { display:block }
 .po .po-rain h2 { font-size:clamp(34px,5vw,66px) }
-.po .po-rain img { width:100%; height:auto; margin:26px 0 10px; -webkit-mask:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent); mask:linear-gradient(90deg,transparent,#000 1.6%,#000 98.4%,transparent) }
-.po .po-rain dl { margin:0 }
-.po .po-rain dl div { padding:16px 0; border-top:1px solid var(--line) }
-.po .po-rain dt { font-family:var(--font-fell),Georgia,serif; font-size:24px; line-height:1.2 }
-.po .po-rain dd { margin:4px 0 0; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px }
-.po .po-rain dd b { font-size:26px; font-weight:800; letter-spacing:-.02em; color:var(--green); white-space:nowrap }
-.po .po-rain dd span { color:#44382c }
+.po .po-rain { overflow:hidden }
+/* on a phone the painting runs off both sides, so the page in her hand can be read */
+.po .po-storm { display:block; width:124vw; max-width:none; height:auto; margin:24px 0 30px calc(-20px - 8vw) }
+/* the answers stand along one footpath, nearest first */
+.po .po-rain dl { --dot:18px; margin:0; position:relative }
+.po .po-rain dl div { position:relative; padding:0 0 30px 40px }
+.po .po-rain dl div:last-child { padding-bottom:0 }
+.po .po-rain dl div::before { content:""; position:absolute; left:calc(var(--dot)/2 - 1.5px); top:8px; bottom:-8px; border-left:3px dashed #b5452f }
+.po .po-rain dl div:last-child::before { display:none }
+.po .po-rain dl div::after { content:""; position:absolute; left:0; top:5px; width:var(--dot); height:var(--dot); border-radius:50%; background:#fefaf2; border:4px solid #b5452f }
+.po .po-rain dl .po-here::after { background:var(--green); border-color:#fefaf2; box-shadow:0 0 0 3px var(--green) }
+.po .po-rain dt { font-family:var(--font-fell),Georgia,serif; font-size:23px; line-height:1.2 }
+.po .po-rain dd { margin:3px 0 0 }
+.po .po-rain dd b { display:block; font-size:34px; line-height:1.15; font-weight:800; letter-spacing:-.03em; color:var(--green); white-space:nowrap }
+.po .po-rain dd span { display:block; margin-top:4px; color:#44382c; text-wrap:balance }
 
 /* ---------- the walk ---------- */
 .po .po-walk { --h:clamp(560px,100svh,1300px); position:relative; height:calc(var(--h) + 470svh) }
@@ -313,7 +335,6 @@
   .po .po-hero .po-card .po-intro { margin-bottom:8px; font-size:16px }
   .po .po-open .po-say { opacity:0; transition:opacity .3s .5s }
   .po .po-hero .po-card h2 { font-size:26px }
-  .po .po-hero .po-way { margin-bottom:10px }
   .po .po-phone { --ph:calc(var(--h) + 60px); --pw:230px; top:56px }
   .po .po-walk .po-intro { top:54px; width:min(52vw,450px); padding:12px 16px 14px }
   .po .po-walk .po-intro h2 { font-size:28px }
@@ -327,8 +348,13 @@
   .po .po-hero .po-card.po-lifted,
   .po .po-bar.po-lifted { --lift:0px!important; left:auto; right:10px; width:min(320px,calc(100vw - 396px)) }
 }
-@media (min-width:900px) {
-  .po .po-rain .po-wrap { display:grid; grid-template-columns:1.35fr 1fr; gap:36px 56px; align-items:center }
-  .po .po-rain h2 { grid-column:1/-1 }
-  .po .po-rain img { margin:0 }
+@media (min-width:760px) {
+  .po .po-storm { width:100%; margin:30px 0 40px }
+  .po .po-rain dl { display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:auto auto; column-gap:0 }
+  .po .po-rain dl div { display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0; padding:38px 26px 0 0 }
+  .po .po-rain dl div:last-child { padding-right:0 }
+  .po .po-rain dl div::before { left:0; right:0; top:calc(var(--dot)/2 - 1.5px); bottom:auto; border-left:0; border-top:3px dashed #b5452f }
+  .po .po-rain dl div::after { top:0 }
+  .po .po-rain dt { align-self:end; font-size:clamp(20px,2.2vw,26px) }
+  .po .po-rain dd b { font-size:clamp(28px,3.1vw,42px) }
 }

@@ -57,6 +57,7 @@ export default function PosterSite({ moment, day, preview }: { moment: Moment; d
             </h2>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              className="po-storm"
               src="/launch/poster/rain-phone.webp"
               alt="A hand holding a phone in the rain, the TrailTap page open, Broadway Tower behind it"
               width={1500}
@@ -64,8 +65,8 @@ export default function PosterSite({ moment, day, preview }: { moment: Moment; d
               loading="lazy"
             />
             <dl>
-              {RAIN.map((q) => (
-                <div key={q.ask}>
+              {RAIN.map((q, i) => (
+                <div key={q.ask} className={i === 0 ? "po-here" : undefined}>
                   <dt>{q.ask}</dt>
                   <dd>
                     <b>{q.tell}</b>

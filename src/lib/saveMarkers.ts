@@ -16,9 +16,12 @@ export const groundUrl = (markerId: string) => `/api/ground?markerId=${encodeURI
 
 export const canSave = () => "caches" in window && "serviceWorker" in navigator;
 
-/** Everything of ours a page or stylesheet needs in order to work. */
+/**
+ * Everything of ours a page or stylesheet needs in order to work. On Spacefast
+ * these files sit under /wp-content/uploads/a, which its fast cache serves.
+ */
 export function assetsIn(text: string): string[] {
-  return [...new Set(text.match(/\/_next\/static\/[\w\-./~%[\]()@]+?\.(?:js|css|woff2)(?:\?[\w=&.-]+)?/g) ?? [])];
+  return [...new Set(text.match(/(?:\/wp-content\/uploads\/a)?\/_next\/static\/[\w\-./~%[\]()@]+?\.(?:js|css|woff2)(?:\?[\w=&.-]+)?/g) ?? [])];
 }
 
 /** Our own pictures shown on a page. Nice to have: a missing one doesn't fail the save. */

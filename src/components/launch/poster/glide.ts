@@ -4,6 +4,8 @@
  * The rules: the visitor's own scrolling is never held, sped up or snapped; pictures
  * follow the scroll the whole way instead of waiting and then jumping; whatever we start
  * can be interrupted at any moment, and carries its speed into whatever comes next.
+ *
+ * One exception: the scroll that opens the phone only opens the phone (see `spend`).
  */
 export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -21,8 +23,63 @@ function stop() {
 }
 const stopOnKey = (e: KeyboardEvent) => /^(Arrow|Page|Home|End)/.test(e.key) && stop();
 
+let letGo: (() => void) | null = null;
+let pushed = 0;
+if (typeof window !== "undefined") {
+  const push = () => (pushed = performance.now());
+  addEventListener("wheel", push, { passive: true });
+  addEventListener("touchmove", push, { passive: true });
+  addEventListener("keydown", (e) => (/^(Arrow|Page|End| )/.test(e.key) ? push() : undefined));
+}
+/** Is the visitor scrolling by hand, rather than a link or the scrollbar moving the page? */
+export const byHand = () => performance.now() - pushed < 250;
+
+/**
+ * Use up the rest of the scroll that's under way. A trackpad keeps going for a second
+ * after the fingers lift, and that would carry people past what the scroll just opened.
+ * The scene is pinned, so nothing is seen to stop. A fresh push takes over at once.
+ */
+export function spend(top: number, done: () => void) {
+  const OPENING = 700, MOST = 2000, QUIET = 140; // ms
+  const began = performance.now();
+  let heard = began;
+  let least = Infinity;
+  const put = () => {
+    if (Math.abs(scrollY - top) < 1) return;
+    heard = performance.now();
+    scrollTo({ top, behavior: "instant" });
+  };
+  const wheel = (e: WheelEvent) => {
+    const size = Math.abs(e.deltaY);
+    heard = performance.now();
+    if (heard - began > OPENING && size > least * 2 + 12) return end();
+    least = Math.min(least, size);
+  };
+  const touch = () => performance.now() - began > OPENING && end();
+  const timer = setInterval(() => {
+    const now = performance.now();
+    if (now - began > MOST || (now - began > OPENING && now - heard > QUIET)) end();
+  }, 40);
+  const end = () => {
+    if (letGo !== end) return;
+    letGo = null;
+    clearInterval(timer);
+    removeEventListener("scroll", put);
+    removeEventListener("wheel", wheel);
+    removeEventListener("touchstart", touch);
+    done();
+  };
+  letGo?.();
+  letGo = end;
+  addEventListener("scroll", put, { passive: true });
+  addEventListener("wheel", wheel, { passive: true });
+  addEventListener("touchstart", touch, { passive: true });
+  put();
+}
+
 /** Move the page to a height: sets off gently, stops gently, and lets go the moment the visitor scrolls. */
 export function glideTo(top: number, ms = 900) {
+  letGo?.();
   const moving = frame || performance.now() - stopped < 80 ? speed : 0;
   stop();
   const from = scrollY;
@@ -59,6 +116,7 @@ export function glideTo(top: number, ms = 900) {
 export function glideToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
+  letGo?.();
   const goal = () => (id === "hero" ? 0 : el.getBoundingClientRect().top + scrollY - 56);
   const far = goal() - scrollY;
   el.tabIndex = -1;
@@ -124,3 +182,12 @@ export function follow(tall: HTMLElement, stage: HTMLElement, stops: number, dra
     },
   };
 }
+
+/**
+ * The host refuses bursts, so the walk's eight big paintings wait until the opening has its own
+ * pictures. Never for long: a picture that doesn't come mustn't hold up the rest of the page.
+ */
+let openingDone = () => {};
+const opening = new Promise<void>((done) => (openingDone = done));
+export const openingLoaded = () => openingDone();
+export const afterOpening = () => Promise.race([opening, new Promise<void>((done) => setTimeout(done, 6000))]);
