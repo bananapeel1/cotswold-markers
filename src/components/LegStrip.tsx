@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import type { Leg } from "@/lib/nextLeg";
 import type { Walk } from "@/lib/legWalk";
 import { arrival, clock, duration } from "@/lib/legTiming";
@@ -42,6 +42,7 @@ export default function LegStrip({ from, walk, leg, minutes, now, season }: {
   const when = (share: number) => (now ? clock(arrival(now, minutes * share)) : `${duration(minutes * share)} on`);
   const bare = walk.stops.length > 0 && !walk.there.length && !walk.stops.some((s) => s.kind in SERVICES);
   const known = leg.id in tapped;
+  const [missing, setMissing] = useState<string | null>(null); // the post whose picture didn't load
   const files = paintingView(leg.shortCode) ? paintingFiles(leg.shortCode, season ?? "summer") : null;
 
   return (
@@ -81,11 +82,11 @@ export default function LegStrip({ from, walk, leg, minutes, now, season }: {
         </li>
       </ol>
 
-      {files && (
+      {files && missing !== leg.id && (
         <figure className="mt-4">
           <span className="relative block aspect-[3/2] overflow-hidden rounded-md bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={known && season ? files.colour : files.ink} alt={`Painting of the view at ${leg.name}`} width={1200} height={800} loading="lazy" className="absolute inset-0 h-full w-full scale-[1.08]" />
+            <img src={known && season ? files.colour : files.ink} alt={`Painting of the view at ${leg.name}`} width={1200} height={800} loading="lazy" onError={() => setMissing(leg.id)} className="absolute inset-0 h-full w-full scale-[1.08] text-transparent" />
             {!known && season && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={files.colour} alt="" loading="lazy" className="colour-hint paint-in absolute inset-0 h-full w-full scale-[1.08]" />

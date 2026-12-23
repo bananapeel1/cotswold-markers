@@ -163,7 +163,7 @@ export default function MarkerPainting({
           width={1200}
           height={800}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full"
+          className="absolute inset-0 h-full w-full text-transparent"
         />
         {plain && painted && (
           // eslint-disable-next-line @next/next/no-img-element

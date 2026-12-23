@@ -10,7 +10,6 @@ import { getSiteContent } from "@/data/siteContent";
 import TopNav from "@/components/TopNav";
 import MarkerHeader from "@/components/MarkerHeader";
 import MarkerMap from "@/components/MarkerMap";
-import NextStopLink from "@/components/NextStopLink";
 import ContextualPrompts from "@/components/ContextualPrompts";
 import NextLegCard from "@/components/NextLegCard";
 import { nextLegs } from "@/lib/nextLeg";
@@ -158,9 +157,6 @@ export default async function MarkerPageView({
 
         {/* 3. Rewards — above the fold */}
         <RewardCard teaser={misc.rewardsTeaser} />
-
-        {/* 4. The next post in one line; the walk there is further down (7.4) */}
-        <NextStopLink legs={legs} />
 
         {/* 5. Discovery — weather-aware (client wrapper provides weather) */}
         <MarkerPageClient lat={marker.latitude} lng={marker.longitude}>

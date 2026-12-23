@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { pickHeading, type Heading, type NextLegs } from "@/lib/nextLeg";
 import {
   afterTap, arrival, climbText, clock, daylight, duration, groundText, miles, type Ground,
@@ -25,6 +25,15 @@ const everyHalfMinute = (cb: () => void) => {
     clearInterval(t);
     document.removeEventListener("visibilitychange", cb);
   };
+};
+
+// Folded away on one marker page, it stays folded on the next
+const FOLD = "tt-next-folded";
+const rememberFold = (open: boolean) => {
+  try {
+    if (open) localStorage.removeItem(FOLD);
+    else localStorage.setItem(FOLD, "1");
+  } catch {}
 };
 
 /**
@@ -63,6 +72,12 @@ export default function NextLegCard({
   const ahead = legs[heading]?.ahead;
   const next = ahead?.map((l) => `${l.id} ${l.shortCode}`).join();
   const [saved, setSaved] = useState(false);
+  const fold = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    try {
+      if (fold.current && localStorage.getItem(FOLD)) fold.current.open = false;
+    } catch {}
+  }, []);
 
   // They are out walking once they tap a plate: keep the next few posts, in case the signal goes.
   useEffect(() => {
@@ -106,31 +121,27 @@ export default function NextLegCard({
   const season = now ? seasonFor(new Date(now), weather?.weatherCode) : null;
 
   return (
-    <section aria-labelledby="next-leg" className="mx-4 space-y-4">
-      <div className="rounded-md bg-surface-container-lowest p-5 shadow-ambient">
-        <div className="mb-3 flex min-h-11 items-center justify-between gap-3">
-          <h3 id="next-leg" className="flex scroll-mt-24 items-center gap-2 font-headline text-lg font-bold">
+    <section aria-labelledby="next-leg" className="mx-4">
+      <details
+        ref={fold}
+        open
+        onToggle={(e) => rememberFold(e.currentTarget.open)}
+        className="group/next rounded-md bg-surface-container-lowest shadow-ambient"
+      >
+        <summary className="block cursor-pointer list-none rounded-md p-5 focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+          <span className="flex items-center gap-2">
             <span aria-hidden="true" className="material-symbols-outlined text-primary">alt_route</span>
-            What&apos;s Next
-          </h3>
-          {legs[other] && (
-            <button
-              type="button"
-              onClick={() => writeWalk({ ...memory, heading: other })}
-              aria-label={`Turn round and walk towards ${NAMES[other]}`}
-              className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-surface-container px-4 text-xs font-bold text-primary transition-colors hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-base">swap_horiz</span>
-              Turn round
-            </button>
-          )}
-        </div>
-        <h4 className="font-headline text-xl font-bold leading-snug">{leg.name}</h4>
-        <p className="mt-1 text-sm text-secondary">
-          Towards {NAMES[heading]} · {miles(leg.km)}, about {duration(minutes)}, {climbText(leg)}
-        </p>
+            <h3 id="next-leg" className="flex-1 font-headline text-lg font-bold">What&apos;s Next</h3>
+            <span aria-hidden="true" className="material-symbols-outlined text-primary transition-transform group-open/next:rotate-180">expand_more</span>
+          </span>
+          <span className="mt-3 block font-headline text-xl font-bold leading-snug">{leg.name}</span>
+          <span className="mt-1 block text-sm text-secondary">
+            Towards {NAMES[heading]} · {miles(leg.km)}, about {duration(minutes)}, {climbText(leg)}
+          </span>
+        </summary>
+        <div className="px-5 pb-5">
         {arrive && (
-          <p className="mt-3 text-sm leading-relaxed text-on-surface">
+          <p className="text-sm leading-relaxed text-on-surface">
             Leave now and you&apos;ll be there by about <strong>{clock(arrive)}</strong>.{wet && ` The ground is ${wet.summary.toLowerCase()}.`}
           </p>
         )}
@@ -143,9 +154,25 @@ export default function NextLegCard({
           </p>
         )}
 
+        {legs[other] && (
+          <button
+            type="button"
+            onClick={() => writeWalk({ ...memory, heading: other })}
+            aria-label={`Turn round and walk towards ${NAMES[other]}`}
+            className="mt-3 flex min-h-11 items-center gap-1.5 rounded-full bg-surface-container px-4 text-xs font-bold text-primary transition-colors hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-base">swap_horiz</span>
+            Turn round
+          </button>
+        )}
+
         <LegStrip from={name} walk={walk} leg={leg} minutes={minutes} now={now} season={season} />
 
-        <details className="mt-4 border-t border-outline-variant/15 pt-2 text-xs leading-relaxed text-secondary">
+        <div className="mt-4">
+          <FurtherOn legs={ahead.slice(1)} season={season} saved={saved} />
+        </div>
+
+        <details className="mt-2 text-xs leading-relaxed text-secondary">
         <summary className="w-fit cursor-pointer py-3 underline decoration-outline-variant underline-offset-4">About these times and pictures</summary>
         <p>
           All estimates, so use your own judgement. Times allow 20 minutes a mile, more for climbs, and no stops. Places close and
@@ -154,9 +181,8 @@ export default function NextLegCard({
           the real-time data API (Beta).
         </p>
         </details>
-      </div>
-
-      <FurtherOn legs={ahead.slice(1)} season={season} saved={saved} />
+        </div>
+      </details>
     </section>
   );
 }

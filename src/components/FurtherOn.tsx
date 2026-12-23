@@ -25,7 +25,7 @@ export default function FurtherOn({ legs, season, saved }: { legs: Leg[]; season
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between rounded-md px-5 py-3 text-sm font-bold text-primary focus-visible:outline-2 focus-visible:outline-primary">
         <span className="flex items-center gap-2">
           <span aria-hidden="true" className="material-symbols-outlined text-base">map</span>
-          {legs.length > 0 ? "Further on, and your painted map" : "Your painted map"}
+          {legs.length > 0 ? "Further on" : "Your painted map"}
         </span>
         <span aria-hidden="true" className="material-symbols-outlined text-base transition-transform group-open:rotate-180">expand_more</span>
       </summary>
