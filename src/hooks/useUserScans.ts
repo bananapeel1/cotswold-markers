@@ -14,6 +14,7 @@ interface UserScanData {
   loading: boolean;
   /** The scans come from their account. Otherwise they are this phone's, and a missing time reads as now. */
   signedIn: boolean;
+  displayName: string;
   scannedMarkerIds: string[];
   recordScan: (
     markerId: string,
@@ -150,5 +151,5 @@ export function useUserScans(): UserScanData {
     [user, scannedMarkerIds]
   );
 
-  return { scans, badges, streak, xp, loading, signedIn: !!user, scannedMarkerIds, recordScan };
+  return { scans, badges, streak, xp, loading, signedIn: !!user, displayName: user?.displayName ?? "", scannedMarkerIds, recordScan };
 }

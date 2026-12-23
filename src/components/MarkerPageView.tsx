@@ -10,7 +10,7 @@ import { getSiteContent } from "@/data/siteContent";
 import TopNav from "@/components/TopNav";
 import MarkerHeader from "@/components/MarkerHeader";
 import MarkerMap from "@/components/MarkerMap";
-import TrailProgress from "@/components/TrailProgress";
+import NextStopLink from "@/components/NextStopLink";
 import ContextualPrompts from "@/components/ContextualPrompts";
 import NextLegCard from "@/components/NextLegCard";
 import { nextLegs, NETWORKS } from "@/lib/nextLeg";
@@ -84,17 +84,6 @@ export default async function MarkerPageView({
     ? allMarkers.find((m) => m.id === marker.prevMarkerId) || null
     : null;
 
-  const upcomingMarkers = [];
-  let current = nextMarker;
-  const visited = new Set<string>();
-  while (current && upcomingMarkers.length < 2 && !visited.has(current.id)) {
-    visited.add(current.id);
-    upcomingMarkers.push(current);
-    current = current.nextMarkerId
-      ? allMarkers.find((m) => m.id === current!.nextMarkerId) || null
-      : null;
-  }
-
   const legs = nextLegs(marker, allMarkers);
   const walks = legWalks(marker, allMarkers, legs, allPois);
   const painting = paintingView(marker.shortCode);
@@ -102,7 +91,7 @@ export default async function MarkerPageView({
   return (
     <>
       <TopNav />
-      <main className="pt-20 pb-24 max-w-2xl mx-auto space-y-6 overflow-hidden w-full">
+      <main className="pt-20 pb-24 max-w-2xl mx-auto space-y-6 overflow-clip w-full">
         {preview && supporter && (
           <p className="mx-4 mt-4 text-center text-[11px] font-bold uppercase tracking-widest text-secondary bg-surface-container rounded-full py-2">
             Preview · how {supporter.name} would appear
@@ -170,8 +159,8 @@ export default async function MarkerPageView({
         {/* 3. Rewards — above the fold */}
         <RewardCard teaser={misc.rewardsTeaser} />
 
-        {/* 4. What's Next */}
-        <TrailProgress currentMarker={marker} upcomingMarkers={upcomingMarkers} legs={legs.bath?.ahead} />
+        {/* 4. The next post in one line; the walk there is further down (7.4) */}
+        <NextStopLink legs={legs} />
 
         {/* 5. Discovery — weather-aware (client wrapper provides weather) */}
         <MarkerPageClient lat={marker.latitude} lng={marker.longitude}>
@@ -198,9 +187,10 @@ export default async function MarkerPageView({
           afterImage={marker.seasonAfterImage}
         />
 
-        {/* 7.4 The walk to the next marker: a painting to walk through, with times and what they'll pass */}
+        {/* 7.4 The walk to the next marker: a painted strip map with times and what they'll pass */}
         <NextLegCard
           markerId={marker.id}
+          name={marker.name}
           lat={marker.latitude}
           lng={marker.longitude}
           legs={legs}

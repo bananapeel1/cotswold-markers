@@ -6,7 +6,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useUserScans } from "@/hooks/useUserScans";
 import { useJournal } from "@/hooks/useJournal";
-import CompletionCertificate from "@/components/CompletionCertificate";
+import { wayMap } from "@/lib/way";
 
 import ProfileHeader from "@/components/profile/ProfileHeader";
 import AchievementShowcase from "@/components/profile/AchievementShowcase";
@@ -180,14 +180,24 @@ export default function MyTrailPage() {
 
             <SegmentChallenges />
 
-            {/* Completion Certificate */}
-            {scanCount >= 50 && (
-              <CompletionCertificate
-                userName={user.displayName || user.email || "Trail Walker"}
-                completionDate={sortedScans[0]?.timestamp || new Date().toISOString()}
-                badgeCount={badges.length}
-              />
-            )}
+            {/* The painted map, and the print of it once every post is tapped */}
+            <Link
+              href={badges.includes("cotswold-conqueror") ? "/collection/print" : "/collection"}
+              className="flex items-center gap-4 rounded-lg bg-surface-container-lowest p-4 shadow-ambient focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={wayMap("summer")} alt="" loading="lazy" className="h-24 w-20 shrink-0 rounded-sm object-cover object-top" />
+              <span className="min-w-0 leading-snug">
+                <span className="block font-headline text-lg font-bold text-primary">
+                  {badges.includes("cotswold-conqueror") ? "Print your finished map" : "Your painted Way"}
+                </span>
+                <span className="mt-1 block text-sm text-secondary">
+                  {badges.includes("cotswold-conqueror")
+                    ? "The whole Cotswold Way with your name, dates and pictures."
+                    : "Every post you tap brings its colour to the map."}
+                </span>
+              </span>
+            </Link>
 
             {/* Leaderboard */}
             {leaderboard.length > 0 && (() => {

@@ -5,8 +5,9 @@ import { NETWORKS, nextLegs, profileIndex } from "@/lib/nextLeg";
 import {
   afterTap, arrival, climbText, clock, daylight, duration, groundText, paceAlong, signalText, type WalkMemory,
 } from "@/lib/legTiming";
-import { legWalks, stopsBetween } from "@/lib/legWalk";
-import { WAY, crestAt, crestY, metresAt, onMap, tilesFor, wayMap, wayTile } from "@/lib/way";
+import { legWalks, walkBetween } from "@/lib/legWalk";
+import { SHEET, frameCells, printDates, printMap } from "@/lib/finisherPrint";
+import { onMap, stripTile, wayMap } from "@/lib/way";
 import { SEASONS, smallPainting } from "@/lib/markerPainting";
 import VIEWS from "@/data/painting-views.json";
 import { existsSync } from "node:fs";
@@ -94,18 +95,19 @@ describe("times and wording", () => {
   });
 
   it("describes the climb", () => {
-    expect(climbText({ upM: 208, downM: 5 })).toBe("208 m up, climbing nearly all the way");
-    expect(climbText({ upM: 0, downM: 190 })).toBe("190 m down, falling nearly all the way");
+    expect(climbText({ upM: 208, downM: 5 })).toBe("208 m up");
+    expect(climbText({ upM: 0, downM: 190 })).toBe("190 m down");
     expect(climbText({ upM: 80, downM: 60 })).toBe("80 m up and 60 m down");
     expect(climbText({ upM: 8, downM: 3 })).toBe("nearly level");
   });
 
   it("answers for the network they picked", () => {
     const weak = [0, 1.6, 0.1, 0];
-    expect(signalText(weak, NETWORKS)).toMatch(/some networks/);
-    expect(signalText(weak, NETWORKS, "O2")).toBe("O2 is likely to be weak for 1.0 mi of the way.");
-    expect(signalText(weak, NETWORKS, "Three")).toMatch(/good all the way/);
-    expect(signalText([0, 0, 0, 0], NETWORKS)).toMatch(/All four/);
+    expect(signalText(weak, NETWORKS)).toBe("mixed");
+    expect(signalText(weak, NETWORKS, "O2")).toBe("weak for 1.0 mi");
+    expect(signalText(weak, NETWORKS, "Three")).toBe("good all the way");
+    expect(signalText([1, 1, 1, 1], NETWORKS)).toBe("weak in places");
+    expect(signalText([0, 0, 0, 0], NETWORKS)).toBe("good all the way");
   });
 });
 
@@ -212,17 +214,25 @@ describe("saving markers", () => {
   });
 });
 
-describe("the painted walk", () => {
+describe("the strip map", () => {
   const walks = legWalks(sud, markers, nextLegs(sud, markers), []);
 
-  it("covers the leg, in walking order, both ways", () => {
-    expect(walks.bath!.crest).toHaveLength(32);
-    expect(walks.bath!.from).toBeCloseTo(29.2, 5);
-    expect(walks.bath!.to).toBeCloseTo(32.3, 5);
-    expect(walks.campden!.to).toBeLessThan(walks.campden!.from);
-    expect(walks.bath!.crest[0]).toBe(walks.campden!.crest[0]);
-    // Belas Knap is 200 m higher, so further up the picture
-    expect(walks.bath!.crest.at(-1)!).toBeLessThan(walks.bath!.crest[0] - 100);
+  it("has a walk each way, with times that only go up", () => {
+    for (const walk of [walks.bath!, walks.campden!]) {
+      const shares = walk.stops.map((s) => s.share);
+      expect(shares).toEqual([...shares].sort((a, b) => a - b));
+      for (const s of shares) expect(s > 0 && s < 1).toBe(true);
+    }
+  });
+
+  it("keeps what is at a marker apart from what is on the way", () => {
+    const poi = (name: string, type: POI["type"], i: number): POI => ({
+      id: name, name, type, description: "", latitude: at(i / 10)[0], longitude: at(i / 10)[1], openingHours: null, nearestMarkerIds: [],
+    });
+    const walk = walkBetween(1000, 1030, [poi("Here", "cafe", 1001), poi("Way", "water", 1015), poi("There", "pub", 1029)]);
+    expect(walk.there).toEqual(["pub"]);
+    expect(walk.stops.map((s) => s.name)).toContain("Way");
+    expect(walk.stops.some((s) => s.name === "Here" || s.name === "There")).toBe(false);
   });
 
   it("lists what they pass in the order they pass it", () => {
@@ -233,29 +243,21 @@ describe("the painted walk", () => {
       poi("Far pub", "pub", 90), poi("Inn", "pub", 101.4), poi("Next door", "pub", 101.6), poi("Tap", "water", 100.6),
       poi("Bed", "accommodation", 101),
     ];
-    const there = stopsBetween(1000, 1030, pois);
+    const there = walkBetween(1000, 1030, pois).stops;
     expect(there.map((s) => s.km)).toEqual([...there.map((s) => s.km)].sort((a, b) => a - b));
     expect(there.map((s) => s.name)).toEqual(expect.arrayContaining(["Tap", "The A4135", "Dursley"]));
     expect(there.filter((s) => s.kind === "pub")).toHaveLength(1);
     expect(there.some((s) => s.name === "Far pub" || s.name === "Bed")).toBe(false);
-    const back = stopsBetween(1030, 1000, pois);
+    const back = walkBetween(1030, 1000, pois).stops;
     expect(back.find((s) => s.name === "Tap")!.km).toBeCloseTo(2.4, 5);
     expect(back.find((s) => s.name === "Tap")!.note).toBeUndefined();
   });
 
-  it("keeps the walker on the painted path", () => {
-    expect(metresAt(crestY(200))).toBeCloseTo(200, 6);
-    expect(crestAt([100, 200], 0.05)).toBe(150);
-    expect(crestAt([100, 200], 9)).toBe(200);
-  });
-
   it("has every picture it asks for", () => {
-    expect(tilesFor(0, 1)[0]).toBe(0);
-    expect(tilesFor(165, 163).at(-1)).toBe(WAY.tiles - 1);
-    for (let i = 0; i < WAY.tiles; i++)
-      for (const p of ["ink", ...SEASONS] as const) expect(existsSync(`public${wayTile(i, p)}`), wayTile(i, p)).toBe(true);
     for (const p of ["ink", ...SEASONS] as const) {
       expect(existsSync(`public${wayMap(p)}`)).toBe(true);
+      for (const k of ["here", "there", "path", "pub", "cafe", "water", "toilets", "shop", "historic", "wood", "road", "place", "top"] as const)
+        expect(existsSync(`public${stripTile(k, p)}`), `${k} ${p}`).toBe(true);
       for (const code of Object.keys(VIEWS)) expect(existsSync(`public${smallPainting(code, p)}`), `${code} ${p}`).toBe(true);
     }
   });
@@ -270,5 +272,25 @@ describe("the painted walk", () => {
     expect(time(0)).toBe(0);
     expect(time(1)).toBe(1);
     expect(time(0.5)).toBeCloseTo(22.5 / 35, 3);
+  });
+});
+
+describe("the finisher's print", () => {
+  it("gives every post a place, without overlaps", () => {
+    for (const n of [50, 57, 60]) {
+      const cells = frameCells(n);
+      expect(cells.length - n).toBe(n % 2);
+      expect(new Set(cells.map((c) => `${Math.round(c.x)},${Math.round(c.y)}`)).size).toBe(cells.length);
+      for (const c of cells) expect(c.x >= 0 && c.y >= 0 && c.x + c.w <= SHEET.w && c.y + c.h <= SHEET.h).toBe(true);
+    }
+  });
+  it("words the dates, and leaves them out when one is missing", () => {
+    expect(printDates(["2026-10-12T09:00:00Z", "2026-04-04T09:00:00Z"])).toBe("between 4 April and 12 October 2026");
+    expect(printDates(["2025-10-12T09:00:00Z", "2026-04-04T09:00:00Z"])).toBe("between 12 October 2025 and 4 April 2026");
+    expect(printDates(["2026-04-04T09:00:00Z"])).toBe("on 4 April 2026");
+    expect(printDates(["2026-04-04T09:00:00Z", undefined])).toBe("");
+  });
+  it("has a large map for each season", () => {
+    for (const s of SEASONS) expect(existsSync(`public${printMap(s)}`), s).toBe(true);
   });
 });

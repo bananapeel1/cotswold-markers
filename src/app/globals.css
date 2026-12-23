@@ -207,3 +207,24 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* A painting's colour soaks in as it scrolls up the screen. Where that isn't supported it is simply there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .paint-in {
+      animation: paint-in linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 40%;
+    }
+  }
+}
+@keyframes paint-in {
+  from { opacity: 0; }
+}
+
+/* The finisher's print fills its sheet, with nothing else on the page */
+@page finisher { size: A4 portrait; margin: 0; }
+@media print {
+  .finisher-sheet { page: finisher; width: 100%; max-height: 100vh; print-color-adjust: exact; }
+  body:has(.finisher-sheet) > :not(:has(.finisher-sheet)) { display: none !important; }
+}

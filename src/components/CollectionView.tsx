@@ -2,9 +2,8 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { useUserScans } from "@/hooks/useUserScans";
+import { PRETEND, usePaintedTaps, type Pretend } from "@/hooks/usePaintedTaps";
 import { seasonFor, smallPainting } from "@/lib/markerPainting";
-import { noneTapped, subscribeTapped, tappedHere } from "@/lib/paintedMarkers";
 import { wayMap } from "@/lib/way";
 
 export interface CollectionMarker {
@@ -16,7 +15,6 @@ export interface CollectionMarker {
   x: number;
   y: number;
 }
-interface Tap { at?: string; code?: number }
 
 // The map's own size, for the mask that lets the colour through
 const W = 1080;
@@ -25,8 +23,6 @@ const H = 1710;
 const HOUR = 3_600_000;
 const thisHour = () => Math.floor(Date.now() / HOUR) * HOUR;
 const never = () => () => {};
-
-const PRETEND = { "": "What I have tapped", first: "The first 12", some: "Every third post", all: "All of them" };
 
 function PaintedMap({ markers, has, paint }: { markers: CollectionMarker[]; has: (id: string) => boolean; paint: ReturnType<typeof seasonFor> | null }) {
   const at = (m: CollectionMarker) => [(m.x / 100) * W, (m.y / 100) * H] as const;
@@ -72,22 +68,9 @@ const day = (iso: string) =>
  */
 export default function CollectionView({ markers, canPretend = false }: { markers: CollectionMarker[]; canPretend?: boolean }) {
   const now = useSyncExternalStore(never, thisHour, () => 0);
-  const here = useSyncExternalStore(subscribeTapped, tappedHere, noneTapped);
-  const { scans, signedIn } = useUserScans();
-  const [pretend, setPretend] = useState<keyof typeof PRETEND>("");
+  const [pretend, setPretend] = useState<Pretend>("");
 
-  const taps = useMemo(() => {
-    const all = new Map<string, Tap>();
-    if (pretend) {
-      const pick = { first: (i: number) => i < 12, some: (i: number) => i % 3 === 0, all: () => true }[pretend];
-      markers.forEach((m, i) => pick(i) && all.set(m.id, {}));
-      return all;
-    }
-    for (const [id, at] of Object.entries(here)) all.set(id, { at: at || undefined });
-    if (signedIn) for (const s of scans) if (!all.get(s.markerId)?.at) all.set(s.markerId, { at: s.timestamp, code: s.weather?.code });
-    return all;
-  }, [pretend, markers, here, scans, signedIn]);
-
+  const taps = usePaintedTaps(markers, pretend);
   const has = (id: string) => taps.has(id);
   const count = markers.filter((m) => has(m.id)).length;
   const season = now ? seasonFor(new Date(now)) : null;
@@ -114,10 +97,17 @@ export default function CollectionView({ markers, canPretend = false }: { marker
             Find a post on the map
           </Link>
         )}
+        {count > 0 && (
+          <Link href="/collection/print" className={count === markers.length
+            ? "mt-4 inline-flex min-h-12 items-center rounded-full bg-primary px-5 text-sm font-bold text-on-primary hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            : "mt-1 inline-flex min-h-11 items-center text-sm font-bold text-primary underline decoration-outline-variant underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary"}>
+            {count === markers.length ? "Print your finished map" : "Finish it and it's yours to print"}
+          </Link>
+        )}
         {canPretend && (
           <label className="mt-4 flex flex-wrap items-center gap-2 rounded-md border border-dashed border-outline-variant p-3 text-sm text-secondary">
             Only on test sites: show
-            <select className="min-h-11 rounded-md bg-surface-container px-2 text-on-surface" value={pretend} onChange={(e) => setPretend(e.target.value as keyof typeof PRETEND)}>
+            <select className="min-h-11 rounded-md bg-surface-container px-2 text-on-surface" value={pretend} onChange={(e) => setPretend(e.target.value as Pretend)}>
               {Object.entries(PRETEND).map(([value, text]) => <option key={value} value={value}>{text}</option>)}
             </select>
           </label>

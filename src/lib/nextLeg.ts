@@ -121,3 +121,7 @@ export function nextLegs(marker: Marker, markers: Marker[], count = 3): NextLegs
   const campden = build(toCampden, toBath);
   return { ...(bath && { bath }), ...(campden && { campden }) };
 }
+
+/** The way they were last seen going, or towards Bath. */
+export const pickHeading = (legs: NextLegs, last?: Heading): Heading | undefined =>
+  last && legs[last] ? last : legs.bath ? "bath" : legs.campden ? "campden" : undefined;

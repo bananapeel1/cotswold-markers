@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import type { Heading, Leg, NextLegs } from "@/lib/nextLeg";
+import Link from "next/link";
+import { pickHeading, type Heading, type Leg, type NextLegs } from "@/lib/nextLeg";
 import {
   afterTap, arrival, climbText, clock, daylight, duration, groundText, miles, signalText, type Ground,
 } from "@/lib/legTiming";
-import LegWalk from "@/components/LegWalk";
+import LegStrip from "@/components/LegStrip";
 import type { Walk } from "@/lib/legWalk";
 import { seasonFor } from "@/lib/markerPainting";
 import { useWeather } from "@/hooks/useWeather";
@@ -55,21 +56,20 @@ function SaveButton({ markers }: { markers: Leg[] }) {
     }
   };
 
-  const what = codes.length === 1 ? "next marker" : `next ${codes.length} markers`;
   const names = markers.map((m) => m.name).join(", ");
   return (
     <div>
       {state !== "saved" && (
         <button type="button" onClick={save} disabled={state === "saving"} className={quiet}>
           <span aria-hidden="true" className="material-symbols-outlined text-xl">download</span>
-          {state === "saving" ? "Saving…" : `Save the ${what} for offline`}
+          {state === "saving" ? "Saving…" : "Save for offline"}
         </button>
       )}
       <div role="status">
         {state === "saved" && (
           <p className="flex items-start gap-2 text-sm leading-snug text-primary">
             <span aria-hidden="true" className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
-            <span><strong>Saved to this phone.</strong> {names} will open without signal, apart from the map.</span>
+            <span><strong>Saved to this phone.</strong> {names} will open without signal.</span>
           </p>
         )}
         {state === "failed" && <p className="mt-2 text-sm text-error">That didn&apos;t save. Try again where the signal is better.</p>}
@@ -80,14 +80,15 @@ function SaveButton({ markers }: { markers: Leg[] }) {
 
 /**
  * "Your next leg": when they'd reach the next marker if they left now, and what
- * the way there is like, on a painting they can walk through. Distance, climb
+ * the way there is like, on a painted strip map. Distance, climb
  * and signal are in the page itself; the clock, daylight and pace are worked
  * out here, so they also work offline.
  */
 export default function NextLegCard({
-  markerId, lat, lng, legs, walks, networks, preview = false,
+  markerId, name, lat, lng, legs, walks, networks, preview = false,
 }: {
   markerId: string;
+  name: string;
   lat: number;
   lng: number;
   legs: NextLegs;
@@ -121,7 +122,7 @@ export default function NextLegCard({
     };
   }, [markerId]);
 
-  const heading: Heading = memory.heading && legs[memory.heading] ? memory.heading : legs.bath ? "bath" : "campden";
+  const heading = pickHeading(legs, memory.heading) ?? "bath";
   const ahead = legs[heading]?.ahead;
   const walk = walks[heading];
   if (!ahead || !walk) return null;
@@ -132,20 +133,25 @@ export default function NextLegCard({
   const arrive = now ? arrival(now, minutes) : null;
   const light = arrive && daylight(now, arrive, lat, lng);
   const wet = ground && now ? groundText(ground, now) : null;
-  const network = memory.network ? networks.indexOf(memory.network) : -1;
-
-  const weak = network >= 0 ? leg.weakKm[network] >= 0.2 : leg.weakKm.some((km) => km >= 0.2);
+  const network = memory.network && networks.includes(memory.network) ? memory.network : "";
+  const after = ahead[1];
 
   return (
     <section aria-labelledby="next-leg" className="pt-4">
-      <div className="px-5 pb-1">
-        <h3 id="next-leg" className="font-headline text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.02em] text-primary text-balance">
-          {leg.name}{arrive ? ` by about ${clock(arrive)}` : `, about ${duration(minutes)} away`}
-        </h3>
-        <p className="mt-2 text-base leading-relaxed text-on-surface-variant text-pretty">
-          {miles(leg.km)} towards {NAMES[heading]}{arrive && ", if you leave now"}. About {duration(minutes)} of walking{memory.pace ? " at your own pace" : ""}, {climbText(leg)}.
-          {wet && ` The ground is ${wet.summary.toLowerCase()}.`}
+      <div className="px-4 pb-4">
+        <p className="mb-1 flex items-center gap-2">
+          <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>flag</span>
+          <span className="font-label text-xs font-bold uppercase tracking-widest text-secondary">Next stop, towards {NAMES[heading]}</span>
         </p>
+        <h2 id="next-leg" className="scroll-mt-32 font-headline text-4xl font-extrabold leading-none tracking-tight text-primary text-balance">{leg.name}</h2>
+        <p className="mt-2 font-headline text-lg font-bold leading-snug text-secondary">
+          {miles(leg.km)}, about {duration(minutes)}, {climbText(leg)}
+        </p>
+        {arrive && (
+          <p className="mt-3 text-base leading-relaxed text-on-surface">
+            Leave now and you&apos;ll be there by about <strong>{clock(arrive)}</strong>.{wet && ` The ground is ${wet.summary.toLowerCase()}.`}
+          </p>
+        )}
         {light && light.tone !== "fine" && (
           <p className={`mt-3 flex items-center gap-3 rounded-md px-4 py-3 text-base font-bold leading-snug ${light.tone === "dark" ? "bg-[#1a2650] text-white" : "bg-[#ffd9a8] text-[#4a2400]"}`}>
             <span aria-hidden="true" className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>
@@ -156,57 +162,45 @@ export default function NextLegCard({
         )}
       </div>
 
-      <LegWalk
-        key={heading}
-        walk={walk}
-        leg={leg}
-        heading={heading}
-        minutes={minutes}
-        now={now}
-        season={seasonFor(new Date(now), weather?.weatherCode)}
-        lat={lat}
-        lng={lng}
-      />
+      <LegStrip from={name} walk={walk} leg={leg} minutes={minutes} now={now} season={now ? seasonFor(new Date(now), weather?.weatherCode) : null} />
 
-      <div className="space-y-3 px-5 pt-5">
-        {weak && (
-          <p className="text-sm leading-snug text-on-surface-variant">
-            <strong>Phone signal.</strong> {signalText(leg.weakKm, networks, memory.network)}
-          </p>
-        )}
+      <div className="space-y-4 px-4 pt-4">
+        <label className="flex min-h-11 items-center gap-2 text-sm text-on-surface-variant">
+          <span aria-hidden="true" className="material-symbols-outlined text-xl text-primary">signal_cellular_alt</span>
+          Signal
+          <select
+            value={network}
+            onChange={(e) => writeWalk({ ...memory, network: e.target.value || undefined })}
+            className="min-h-11 rounded-full bg-surface-container px-3 font-bold text-on-surface focus-visible:outline-2 focus-visible:outline-primary"
+          >
+            <option value="">All networks</option>
+            {networks.map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+          <strong className="text-on-surface">{signalText(leg.weakKm, networks, network)}</strong>
+        </label>
         <div className="flex flex-wrap items-center gap-2">
           <SaveButton markers={ahead} />
           {legs[other] && (
             <button type="button" onClick={() => writeWalk({ ...memory, heading: other })} className={quiet}>
               <span aria-hidden="true" className="material-symbols-outlined text-xl">swap_horiz</span>
-              Walk to {NAMES[other]} instead
+              Go towards {NAMES[other]}
             </button>
           )}
         </div>
+        <p className="text-sm leading-relaxed text-on-surface-variant">
+          {after && <>After that: <Link href={`/m/${after.shortCode}`} className="font-bold text-primary underline decoration-outline-variant underline-offset-4">{after.name}</Link>, {miles(after.km)} from here. </>}
+          <Link href="/trail" className="whitespace-nowrap font-bold text-primary underline decoration-outline-variant underline-offset-4">See the whole trail</Link>
+        </p>
       </div>
 
-      <details className="px-5 pt-3 text-sm leading-relaxed text-secondary">
-        <summary className="w-fit cursor-pointer py-2 underline decoration-outline-variant underline-offset-4">Your network, and how we work this out</summary>
-        <fieldset className="pb-3 pt-1">
-          <legend className="pb-2">{signalText(leg.weakKm, networks, memory.network)}</legend>
-          <div className="flex gap-1 rounded-full bg-surface-container p-1">
-            {networks.map((name, k) => (
-              <label
-                key={name}
-                className="flex min-h-11 flex-auto cursor-pointer items-center justify-center rounded-full px-2 text-sm font-bold text-on-surface-variant transition-colors duration-200 has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-primary"
-              >
-                <input type="radio" name="next-leg-network" className="sr-only" checked={k === network} onChange={() => writeWalk({ ...memory, network: name })} />
-                {name}
-              </label>
-            ))}
-          </div>
-        </fieldset>
+      <details className="px-4 pt-2 text-sm leading-relaxed text-secondary">
+        <summary className="w-fit cursor-pointer py-3 underline decoration-outline-variant underline-offset-4">How we work this out</summary>
         <p>
-          Everything here is an estimate, so use your own judgement. Times allow 20 minutes a mile, and more for climbs, without stops.
-          In the painting the hills, woods and villages are where they really are, drawn taller than life; the rest is imagined.
-          Heights come from Mapzen Terrain Tiles. Woods, roads and villages are © OpenStreetMap contributors. Signal is Ofcom&apos;s
-          outdoor prediction from October 2026.{wet && ` ${wet.detail}.`} &ldquo;Damp&rdquo; and &ldquo;wet&rdquo; are our reading of recent rain
-          nearby: this uses Environment Agency rainfall data from the real-time data API (Beta).
+          All estimates, so use your own judgement. Times allow 20 minutes a mile, more for climbs, and no stops. Places close and
+          taps get turned off, so check before you rely on one. The pictures show the kind of place, not the place itself. Heights:
+          Mapzen Terrain Tiles. Woods, roads and villages: © OpenStreetMap contributors. Signal: Ofcom&apos;s outdoor prediction,
+          October 2026.{wet && ` ${wet.detail}.`} Ground: our reading of recent rain. This uses Environment Agency rainfall data from
+          the real-time data API (Beta).
         </p>
       </details>
     </section>

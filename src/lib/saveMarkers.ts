@@ -4,7 +4,7 @@
  */
 
 import { SKIES, paintingFiles, paintingView, seasonFor } from "@/lib/markerPainting";
-import { POST, WALKER, WAY_DIR } from "@/lib/way";
+import { STRIP_DIR } from "@/lib/way";
 
 const SAVED_CACHE = "trailtap-saved-v1"; // same name in public/sw.js
 
@@ -71,9 +71,7 @@ export async function saveMarkers(markers: { id: string; shortCode: string }[]):
   const paintings = markers
     .filter(({ shortCode }) => paintingView(shortCode))
     .flatMap(({ shortCode }) => Object.values(paintingFiles(shortCode, season)));
-  const strip = [...pictures].filter((p) => p.startsWith(`${WAY_DIR}/`));
-  strip.forEach((p) => pictures.add(p === POST.ink ? POST.colour : p.replace("-ink.webp", `-${season}.webp`)));
-  if (strip.length) pictures.add(WALKER);
+  [...pictures].filter((p) => p.startsWith(`${STRIP_DIR}/`)).forEach((p) => pictures.add(p.replace("-ink.webp", `-${season}.webp`)));
   [...paintings, ...(paintings.length ? Object.values(SKIES) : [])].forEach((p) => pictures.add(p));
 
   const extras = [
