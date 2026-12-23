@@ -20,7 +20,7 @@ export const ICON_NAMES = [
   "local_florist", "local_hospital", "local_pharmacy", "location_city", "location_on", "lock", "lock_open",
   "logout", "loyalty", "mail", "map", "medical_services", "menu", "menu_book", "military_tech", "museum",
   "my_location", "nature", "navigation", "near_me", "news", "nfc", "north", "notifications_active",
-  "open_in_new", "overview", "park", "partly_cloudy_day", "password", "pause", "person", "person_add",
+  "open_in_new", "overview", "palette", "park", "partly_cloudy_day", "password", "pause", "person", "person_add",
   "person_remove", "pets", "photo_camera", "photo_library", "picture_as_pdf", "pin_drop", "place", "play_arrow",
   "privacy", "progress_activity", "public", "public_off", "push_pin", "qr_code_2", "qr_code_scanner", "rainy",
   "redeem", "remove", "report", "restaurant", "route", "satellite", "satellite_alt", "save", "scan", "schedule",

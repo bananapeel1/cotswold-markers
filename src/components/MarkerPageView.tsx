@@ -5,7 +5,7 @@ import type { DemoSponsor } from "@/data/demoSponsors";
 import SupporterCard from "@/components/SupporterCard";
 import { getBusinessesForMarker } from "@/data/businesses";
 import { getStoriesForMarker } from "@/data/stories";
-import { getPOIsForMarker } from "@/data/pois";
+import { getPOIs, getPOIsForMarker } from "@/data/pois";
 import { getSiteContent } from "@/data/siteContent";
 import TopNav from "@/components/TopNav";
 import MarkerHeader from "@/components/MarkerHeader";
@@ -14,6 +14,7 @@ import TrailProgress from "@/components/TrailProgress";
 import ContextualPrompts from "@/components/ContextualPrompts";
 import NextLegCard from "@/components/NextLegCard";
 import { nextLegs, NETWORKS } from "@/lib/nextLeg";
+import { legWalks } from "@/lib/legWalk";
 import RewardCard from "@/components/RewardCard";
 import StoryTabs from "@/components/StoryTabs";
 import ScanTracker from "@/components/ScanTracker";
@@ -48,12 +49,13 @@ export default async function MarkerPageView({
   supporter?: DemoSponsor;
   preview?: boolean;
 }) {
-  const [businesses, stories, allMarkers, pois, misc] =
+  const [businesses, stories, allMarkers, pois, allPois, misc] =
     await Promise.all([
       getBusinessesForMarker(marker.id),
       getStoriesForMarker(marker.id),
       getMarkers(),
       getPOIsForMarker(marker.id),
+      getPOIs(),
       getSiteContent("misc"),
     ]);
 
@@ -94,6 +96,7 @@ export default async function MarkerPageView({
   }
 
   const legs = nextLegs(marker, allMarkers);
+  const walks = legWalks(marker, allMarkers, legs, allPois);
   const painting = paintingView(marker.shortCode);
 
   return (
@@ -195,12 +198,13 @@ export default async function MarkerPageView({
           afterImage={marker.seasonAfterImage}
         />
 
-        {/* 7.4 The walk to the next marker: when they'd arrive, light, climb, ground, signal */}
+        {/* 7.4 The walk to the next marker: a painting to walk through, with times and what they'll pass */}
         <NextLegCard
           markerId={marker.id}
           lat={marker.latitude}
           lng={marker.longitude}
           legs={legs}
+          walks={walks}
           networks={NETWORKS}
           preview={preview}
         />

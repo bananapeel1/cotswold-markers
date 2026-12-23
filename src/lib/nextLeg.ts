@@ -21,10 +21,6 @@ export interface Leg {
   minutes: number;
   /** Km without good predicted signal, in the order of NETWORKS. */
   weakKm: number[];
-  /** Heights in metres at even steps along the leg, for drawing the hill. */
-  shape: number[];
-  /** Networks without good signal at each of those steps: one hex digit, a bit per network. */
-  weakAt: string;
 }
 
 export interface HeadingLegs {
@@ -39,8 +35,6 @@ export type NextLegs = Partial<Record<Heading, HeadingLegs>>;
 const { pts, stepKm, weak } = profile;
 /** Further than this from the line, a marker's position can't be trusted. */
 const MAX_OFF_LINE_KM = 0.5;
-/** Enough to draw a hill well, few enough to keep the page light. */
-const MAX_STEPS = 64;
 
 /** Averaged over 300 m, so bumps in the height data don't add up to a hill. */
 const heights = profile.heights.map((_, i, h) => {
@@ -78,16 +72,12 @@ function measure(from: number, to: number) {
     });
   }
   const km = Math.abs(to - from) * stepKm;
-  const steps = Math.min(MAX_STEPS, Math.abs(to - from));
-  const at = Array.from({ length: steps + 1 }, (_, s) => Math.round(from + ((to - from) * s) / steps));
   return {
     km: Math.round(km * 10) / 10,
     upM: Math.round(upM),
     downM: Math.round(downM),
     minutes: Math.round(walkMinutes(km, upM)),
     weakKm: weakKm.map((n) => Math.round(n * 10) / 10),
-    shape: at.map((i) => Math.round(heights[i])),
-    weakAt: at.map((i) => weak[i]).join(""),
   };
 }
 

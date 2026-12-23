@@ -1,11 +1,15 @@
 import { describe, it, expect } from "vitest";
-import type { Marker } from "@/data/types";
+import type { Marker, POI } from "@/data/types";
 import profile from "@/data/trail-profile.json";
 import { NETWORKS, nextLegs, profileIndex } from "@/lib/nextLeg";
 import {
-  afterTap, arrival, climbText, clock, daylight, duration, groundText, signalText, type WalkMemory,
+  afterTap, arrival, climbText, clock, daylight, duration, groundText, paceAlong, signalText, type WalkMemory,
 } from "@/lib/legTiming";
-import { mixAt, WORDS, skyAt, inkOn, contrast, paceAlong } from "@/lib/legScene";
+import { legWalks, stopsBetween } from "@/lib/legWalk";
+import { WAY, crestAt, crestY, metresAt, onMap, tilesFor, wayMap, wayTile } from "@/lib/way";
+import { SEASONS, smallPainting } from "@/lib/markerPainting";
+import VIEWS from "@/data/painting-views.json";
+import { existsSync } from "node:fs";
 import { nearestGauges, totalRain, type Reading } from "@/lib/rainfall";
 import { assetsIn, picturesIn } from "@/lib/saveMarkers";
 
@@ -90,16 +94,16 @@ describe("times and wording", () => {
   });
 
   it("describes the climb", () => {
-    expect(climbText({ upM: 208, downM: 5 })).toEqual({ big: "208 m up", detail: "Uphill nearly all the way" });
-    expect(climbText({ upM: 0, downM: 190 }).big).toBe("190 m down");
-    expect(climbText({ upM: 80, downM: 60 })).toEqual({ big: "80 m up", detail: "and 60 m down" });
-    expect(climbText({ upM: 8, downM: 3 }).big).toBe("Level");
+    expect(climbText({ upM: 208, downM: 5 })).toBe("208 m up, climbing nearly all the way");
+    expect(climbText({ upM: 0, downM: 190 })).toBe("190 m down, falling nearly all the way");
+    expect(climbText({ upM: 80, downM: 60 })).toBe("80 m up and 60 m down");
+    expect(climbText({ upM: 8, downM: 3 })).toBe("nearly level");
   });
 
   it("answers for the network they picked", () => {
     const weak = [0, 1.6, 0.1, 0];
     expect(signalText(weak, NETWORKS)).toMatch(/some networks/);
-    expect(signalText(weak, NETWORKS, "O2")).toBe("O2 is weak for 1.0 mi, shown dotted on the path.");
+    expect(signalText(weak, NETWORKS, "O2")).toBe("O2 is likely to be weak for 1.0 mi of the way.");
     expect(signalText(weak, NETWORKS, "Three")).toMatch(/good all the way/);
     expect(signalText([0, 0, 0, 0], NETWORKS)).toMatch(/All four/);
   });
@@ -208,21 +212,57 @@ describe("saving markers", () => {
   });
 });
 
-describe("the drawing", () => {
-  it("has a height and a signal value for each step, and stays small", () => {
-    const leg = nextLegs(sud, markers).bath!.ahead[0];
-    expect(leg.shape).toHaveLength(32);
-    expect(leg.weakAt).toHaveLength(32);
-    const long = nextLegs({ ...sud, nextMarkerId: "pos" }, markers).bath!.ahead[0];
-    expect(long.shape.length).toBeLessThanOrEqual(65);
+describe("the painted walk", () => {
+  const walks = legWalks(sud, markers, nextLegs(sud, markers), []);
+
+  it("covers the leg, in walking order, both ways", () => {
+    expect(walks.bath!.crest).toHaveLength(32);
+    expect(walks.bath!.from).toBeCloseTo(29.2, 5);
+    expect(walks.bath!.to).toBeCloseTo(32.3, 5);
+    expect(walks.campden!.to).toBeLessThan(walks.campden!.from);
+    expect(walks.bath!.crest[0]).toBe(walks.campden!.crest[0]);
+    // Belas Knap is 200 m higher, so further up the picture
+    expect(walks.bath!.crest.at(-1)!).toBeLessThan(walks.bath!.crest[0] - 100);
   });
 
-  it("keeps the words on the sky readable at every height of the sun", () => {
-    for (let alt = -20; alt <= 62; alt += 0.25) {
-      const sky = skyAt(alt);
-      const ink = inkOn(sky);
-      for (const t of [0, WORDS / 2, WORDS]) expect(contrast(ink, mixAt(sky.top, sky.low, t)), `sun at ${alt}, ${t}`).toBeGreaterThan(4.1) // 4.5 but for the minute the words change colour;
+  it("lists what they pass in the order they pass it", () => {
+    const poi = (name: string, type: POI["type"], km: number, extra: Partial<POI> = {}): POI => ({
+      id: name, name, type, description: "", latitude: at(km)[0], longitude: at(km)[1], openingHours: null, nearestMarkerIds: [], ...extra,
+    });
+    const pois = [
+      poi("Far pub", "pub", 90), poi("Inn", "pub", 101.4), poi("Next door", "pub", 101.6), poi("Tap", "water", 100.6),
+      poi("Bed", "accommodation", 101),
+    ];
+    const there = stopsBetween(1000, 1030, pois);
+    expect(there.map((s) => s.km)).toEqual([...there.map((s) => s.km)].sort((a, b) => a - b));
+    expect(there.map((s) => s.name)).toEqual(expect.arrayContaining(["Tap", "The A4135", "Dursley"]));
+    expect(there.filter((s) => s.kind === "pub")).toHaveLength(1);
+    expect(there.some((s) => s.name === "Far pub" || s.name === "Bed")).toBe(false);
+    const back = stopsBetween(1030, 1000, pois);
+    expect(back.find((s) => s.name === "Tap")!.km).toBeCloseTo(2.4, 5);
+    expect(back.find((s) => s.name === "Tap")!.note).toBeUndefined();
+  });
+
+  it("keeps the walker on the painted path", () => {
+    expect(metresAt(crestY(200))).toBeCloseTo(200, 6);
+    expect(crestAt([100, 200], 0.05)).toBe(150);
+    expect(crestAt([100, 200], 9)).toBe(200);
+  });
+
+  it("has every picture it asks for", () => {
+    expect(tilesFor(0, 1)[0]).toBe(0);
+    expect(tilesFor(165, 163).at(-1)).toBe(WAY.tiles - 1);
+    for (let i = 0; i < WAY.tiles; i++)
+      for (const p of ["ink", ...SEASONS] as const) expect(existsSync(`public${wayTile(i, p)}`), wayTile(i, p)).toBe(true);
+    for (const p of ["ink", ...SEASONS] as const) {
+      expect(existsSync(`public${wayMap(p)}`)).toBe(true);
+      for (const code of Object.keys(VIEWS)) expect(existsSync(`public${smallPainting(code, p)}`), `${code} ${p}`).toBe(true);
     }
+  });
+
+  it("puts Chipping Campden top right and Bath bottom left on the map", () => {
+    expect(onMap(52.0503, -1.7817, 140)).toMatchObject({ x: expect.closeTo(83, 0), y: expect.closeTo(12.7, 0) });
+    expect(onMap(51.3813, -2.3595, 25).y).toBeGreaterThan(85);
   });
 
   it("walks slower uphill", () => {

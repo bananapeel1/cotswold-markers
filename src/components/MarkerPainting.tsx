@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { useWeather } from "@/hooks/useWeather";
 import { createPaintEngine, type PaintEngine } from "@/lib/paintEngine";
 import {
@@ -203,6 +204,7 @@ export default function MarkerPainting({
               {state === "failed" ? "Try again" : "See it in colour"}
             </button>
           )}
+          {painted && !preview && <Link href="/collection" className={`${pill} inline-flex items-center`}>See them all</Link>}
           {view.hills.length > 0 && (
             <button type="button" aria-pressed={naming} className={`${pill} ${naming ? "bg-surface-container" : ""}`} onClick={() => setNaming(!naming)}>
               {naming ? "Hide the names" : "Name the hills"}

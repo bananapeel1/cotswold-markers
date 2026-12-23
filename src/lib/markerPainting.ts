@@ -24,6 +24,8 @@ export const paintingFiles = (shortCode: string, season: Season) => {
   const base = `${DIR}/${shortCode.toUpperCase()}`;
   return { ink: `${base}-ink.webp`, mask: `${base}-mask.webp`, colour: `${base}-${season}.webp` };
 };
+/** The same picture for the collection: 480 px wide, about 18 KB. */
+export const smallPainting = (shortCode: string, paint: Season | "ink") => `/images/paint/small-v1/${shortCode.toUpperCase()}-${paint}.webp`;
 export const SKIES = { gold: `${DIR}/sky-gold.webp`, night: `${DIR}/sky-night.webp` };
 
 /** WMO weather codes, as Open-Meteo sends them. */

@@ -31,21 +31,34 @@ export function arrival(now: number, minutes: number): Date {
   return new Date(Math.round((now + minutes * MIN) / (5 * MIN)) * 5 * MIN);
 }
 
-export function climbText({ upM, downM }: Pick<Leg, "upM" | "downM">): { big: string; detail: string } {
-  if (upM < 20 && downM < 20) return { big: "Level", detail: "Hardly any climb" };
-  if (upM >= 4 * downM) return { big: `${upM} m up`, detail: "Uphill nearly all the way" };
-  if (downM >= 4 * upM) return { big: `${downM} m down`, detail: "Downhill nearly all the way" };
-  return { big: `${upM} m up`, detail: `and ${downM} m down` };
+/** Finishes "about 45 min of walking, ..." */
+export function climbText({ upM, downM }: Pick<Leg, "upM" | "downM">): string {
+  if (upM < 20 && downM < 20) return "nearly level";
+  if (upM >= 4 * downM) return `${upM} m up, climbing nearly all the way`;
+  if (downM >= 4 * upM) return `${downM} m down, falling nearly all the way`;
+  return `${upM} m up and ${downM} m down`;
+}
+
+/** Share of the walking time used after a share of the distance: climbs take longer. Heights in metres, evenly spaced. */
+export function paceAlong(shape: number[], km: number): (f: number) => number {
+  const steps = shape.length - 1;
+  const sum = [0];
+  for (let i = 0; i < steps; i++) sum.push(sum[i] + (km / steps) * 12.5 + Math.max(0, shape[i + 1] - shape[i]) / 10);
+  return (f) => {
+    const x = Math.min(1, Math.max(0, f)) * steps;
+    const i = Math.min(steps - 1, Math.floor(x));
+    return (sum[i] + (sum[i + 1] - sum[i]) * (x - i)) / sum[steps];
+  };
 }
 
 /** One network by name, or the range across all of them when none is picked. */
 export function signalText(weakKm: number[], networks: string[], picked?: string): string {
   const k = picked ? networks.indexOf(picked) : -1;
   if (k >= 0)
-    return weakKm[k] < 0.2 ? `${picked} should be good all the way.` : `${picked} is weak for ${miles(weakKm[k])}, shown dotted on the path.`;
+    return weakKm[k] < 0.2 ? `${picked} should be good all the way.` : `${picked} is likely to be weak for ${miles(weakKm[k])} of the way.`;
   const patchy = weakKm.filter((km) => km >= 0.2);
   if (!patchy.length) return "All four networks should be good all the way.";
-  return patchy.length === networks.length ? "Weak in places on every network. Pick yours." : "Weak in places on some networks. Pick yours.";
+  return patchy.length === networks.length ? "Likely to be weak in places on every network." : "Likely to be weak in places on some networks.";
 }
 
 export type LightTone = "fine" | "low" | "dark";
