@@ -124,7 +124,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
         {/* Audio player */}
         {!isLocked && (
           <div className="mt-4">
-            <AudioPlayer storyTitle={activeStory.title} audioUrl={activeStory.audioUrl} />
+            <AudioPlayer key={activeStory.id} storyTitle={activeStory.title} audioUrl={activeStory.audioUrl} />
           </div>
         )}
       </div>

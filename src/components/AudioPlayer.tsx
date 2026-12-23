@@ -23,10 +23,6 @@ export default function AudioPlayer({
   const [totalDuration, setTotalDuration] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
-  const [speed, setSpeed] = useState(1);
-  const progressRef = useRef<HTMLDivElement>(null);
-
-  const SPEEDS = [1, 1.5, 2];
 
   const togglePlay = useCallback(async () => {
     if (!audioUrl) return;
@@ -60,7 +56,6 @@ export default function AudioPlayer({
       });
       audio.addEventListener("error", fail);
 
-      audio.playbackRate = speed;
       try {
         await audio.play();
         setPlaying(true);
@@ -83,7 +78,7 @@ export default function AudioPlayer({
         // playback blocked
       }
     }
-  }, [audioUrl, playing, speed]);
+  }, [audioUrl, playing]);
 
   useEffect(() => {
     return () => {
@@ -94,22 +89,10 @@ export default function AudioPlayer({
     };
   }, []);
 
-  function cycleSpeed() {
-    const nextIdx = (SPEEDS.indexOf(speed) + 1) % SPEEDS.length;
-    const newSpeed = SPEEDS[nextIdx];
-    setSpeed(newSpeed);
-    if (audioRef.current) {
-      audioRef.current.playbackRate = newSpeed;
-    }
-  }
-
-  function handleSeek(e: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>) {
-    if (!audioRef.current || !progressRef.current) return;
-    const rect = progressRef.current.getBoundingClientRect();
-    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
-    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    audioRef.current.currentTime = ratio * totalDuration;
-    setCurrentTime(audioRef.current.currentTime);
+  function seek(seconds: number) {
+    if (!audioRef.current) return;
+    audioRef.current.currentTime = seconds;
+    setCurrentTime(seconds);
   }
 
   // No audioUrl — show placeholder
@@ -127,53 +110,42 @@ export default function AudioPlayer({
     );
   }
 
-  const progress = totalDuration > 0 ? (currentTime / totalDuration) * 100 : 0;
-
   return (
-    <div className="flex items-center gap-4 bg-surface-container rounded-full px-5 py-3">
+    <div className="flex items-center gap-3 rounded-full bg-surface-container p-2 pr-5">
       <button
+        type="button"
         onClick={togglePlay}
         disabled={loading}
-        aria-label={loading ? "Loading story audio" : playing ? "Pause story" : "Play story"}
-        className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center active:scale-90 transition-transform disabled:opacity-60"
+        aria-label={`${loading ? "Loading" : playing ? "Pause" : "Listen to"} ${storyTitle}`}
+        className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-primary text-on-primary transition-transform active:scale-90 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        {loading ? (
-          <span aria-hidden="true" className="material-symbols-outlined text-lg animate-spin">progress_activity</span>
-        ) : (
-          <span aria-hidden="true" className="material-symbols-outlined text-lg">
-            {playing ? "pause" : "play_arrow"}
-          </span>
-        )}
+        <span aria-hidden="true" className={`material-symbols-outlined text-2xl ${loading ? "animate-spin" : ""}`}>
+          {loading ? "progress_activity" : playing ? "pause" : "play_arrow"}
+        </span>
       </button>
-      <div className="flex-1 min-w-0">
-        <p className="text-xs font-bold truncate">{storyTitle}</p>
-        {error && (
-          <p role="alert" className="text-[10px] text-error mt-0.5">
-            Audio unavailable right now. Tap play to try again.
-          </p>
-        )}
-        <div className="flex items-center gap-3 mt-1">
-          <div
-            ref={progressRef}
-            className="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden cursor-pointer"
-            onClick={handleSeek}
-            onTouchStart={handleSeek}
-          >
-            <div
-              className="h-full bg-primary rounded-full transition-[width] duration-200"
-              style={{ width: `${progress}%` }}
+      <div className="min-w-0 flex-1">
+        {error ? (
+          <p role="alert" className="text-sm text-error">The sound didn&apos;t load. Tap play to try again.</p>
+        ) : totalDuration > 0 ? (
+          <div className="flex items-center gap-3">
+            <input
+              type="range"
+              min={0}
+              max={totalDuration}
+              step={1}
+              value={currentTime}
+              onChange={(e) => seek(Number(e.target.value))}
+              aria-label="Place in the story"
+              aria-valuetext={`${formatTime(currentTime)} of ${formatTime(totalDuration)}`}
+              className="h-11 min-w-0 flex-1 cursor-pointer accent-primary"
             />
+            <span className="flex-shrink-0 text-xs tabular-nums text-secondary">
+              {formatTime(currentTime)} / {formatTime(totalDuration)}
+            </span>
           </div>
-          <span className="text-[10px] text-secondary font-mono flex-shrink-0">
-            {totalDuration > 0 ? `${formatTime(currentTime)} / ${formatTime(totalDuration)}` : "0:00"}
-          </span>
-          <button
-            onClick={cycleSpeed}
-            className="text-[10px] font-bold text-secondary bg-surface-variant rounded-full px-1.5 py-0.5 flex-shrink-0 active:scale-90 transition-transform"
-          >
-            {speed}x
-          </button>
-        </div>
+        ) : (
+          <p className="text-sm font-bold text-primary">Listen to this story</p>
+        )}
       </div>
     </div>
   );

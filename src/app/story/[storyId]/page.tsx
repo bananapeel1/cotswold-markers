@@ -71,7 +71,7 @@ export default async function StoryPage({
 
         {told ? (
           <PaintedStory
-            story={{ title: story.title, body: story.body, more: story.more, attribution: story.attribution }}
+            story={{ title: story.title, body: story.body, more: story.more, attribution: story.attribution, audioUrl: story.audioUrl }}
             painting={told.painting}
           />
         ) : (

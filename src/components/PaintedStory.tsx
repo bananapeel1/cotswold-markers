@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import AudioPlayer from "@/components/AudioPlayer";
 import { ReadMore, StorySources, StoryText, StoryTitle } from "@/components/StoryExtras";
 import type { Story } from "@/data/types";
 import { createPaintEngine, type PaintEngine } from "@/lib/paintEngine";
@@ -13,7 +14,7 @@ import { storyFiles, type StoryPainting } from "@/lib/storyPaintings";
 export default function PaintedStory({
   story, painting,
 }: {
-  story: Pick<Story, "title" | "body" | "more" | "attribution">;
+  story: Pick<Story, "title" | "body" | "more" | "attribution" | "audioUrl">;
   painting: StoryPainting;
 }) {
   const [tries, setTries] = useState(0);
@@ -78,6 +79,11 @@ export default function PaintedStory({
       <div className="p-5">
         <p className="text-sm font-bold text-secondary">{painting.when}</p>
         <StoryTitle id="painted-story">{story.title}</StoryTitle>
+        {story.audioUrl && (
+          <div className="mt-4">
+            <AudioPlayer storyTitle={story.title} audioUrl={story.audioUrl} />
+          </div>
+        )}
         <StoryText body={story.body} />
         <p className="mt-4 text-xs leading-relaxed text-secondary">{painting.note}</p>
         <p role="status" className="sr-only">{painted ? "The picture is in colour." : state === "failed" ? "The colour didn't load." : ""}</p>
