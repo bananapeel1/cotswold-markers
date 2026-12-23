@@ -19,9 +19,12 @@ const CATEGORY_ICONS: Record<string, string> = {
   folklore: "candle",
 };
 
+// Built on first visit, then cached and rebuilt at most every 5 minutes, like
+// marker pages. Built in advance, they would keep the old texts in public/data.
+export const revalidate = 300;
+
 export async function generateStaticParams() {
-  const stories = await getStories();
-  return stories.map((s) => ({ storyId: s.id }));
+  return [];
 }
 
 export async function generateMetadata({
