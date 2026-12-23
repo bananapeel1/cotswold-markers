@@ -30,6 +30,9 @@ import MarkerHint from "@/components/MarkerHint";
 import SignUpNudge from "@/components/SignUpNudge";
 import { SEASONAL_NOTES } from "@/data/seasonal";
 import PilotPlateLine from "@/components/PilotPlateLine";
+import MarkerPainting from "@/components/MarkerPainting";
+import { paintingView } from "@/lib/markerPainting";
+import { isProduction } from "@/lib/appEnv";
 
 /**
  * The full marker page. /m/[markerId] renders it for real plates; the
@@ -91,6 +94,7 @@ export default async function MarkerPageView({
   }
 
   const legs = nextLegs(marker, allMarkers);
+  const painting = paintingView(marker.shortCode);
 
   return (
     <>
@@ -103,6 +107,20 @@ export default async function MarkerPageView({
         )}
 
         {!preview && <PilotPlateLine markerId={marker.id} />}
+
+        {/* 0. The view, painted: ink until the plate is tapped, then colour in today's season and light */}
+        {painting && (
+          <MarkerPainting
+            markerId={marker.id}
+            shortCode={marker.shortCode}
+            name={marker.name}
+            lat={marker.latitude}
+            lng={marker.longitude}
+            view={painting}
+            preview={preview}
+            canTryScenes={!isProduction()}
+          />
+        )}
 
         {/* 1. Marker Title */}
         <MarkerHeader marker={marker} />

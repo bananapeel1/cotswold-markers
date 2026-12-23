@@ -3,6 +3,8 @@
  * worker (public/sw.js) looks in this cache when the network fails.
  */
 
+import { SKIES, paintingFiles, paintingView, seasonFor } from "@/lib/markerPainting";
+
 const SAVED_CACHE = "trailtap-saved-v1"; // same name in public/sw.js
 
 const pageUrl = (shortCode: string) => `${window.location.origin}/m/${shortCode.toUpperCase()}`;
@@ -63,6 +65,13 @@ export async function saveMarkers(markers: { id: string; shortCode: string }[]):
 
   // The icon font comes from Google. Without it icons show as words, so keep a copy too.
   const icons = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"][href^="https://fonts.googleapis.com/"]')];
+  // The paintings' ink is on the page already; their colour is fetched by script.
+  const season = seasonFor(new Date());
+  const paintings = markers
+    .filter(({ shortCode }) => paintingView(shortCode))
+    .flatMap(({ shortCode }) => Object.values(paintingFiles(shortCode, season)));
+  [...paintings, ...(paintings.length ? Object.values(SKIES) : [])].forEach((p) => pictures.add(p));
+
   const extras = [
     ...icons.map(async ({ href }) => {
       const res = await get(href);
