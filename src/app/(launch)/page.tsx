@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import PaintedSite from "@/components/launch/painted/PaintedSite";
+import PosterSite from "@/components/launch/poster/PosterSite";
 import { momentOn, ukDate } from "@/content/launch";
 
 // Rebuilt every hour, so the site switches to its 1 March and whole-Way versions
@@ -30,10 +30,10 @@ export const metadata: Metadata = {
 // The root layout caps zoom for the map pages; this is a reading page, so allow it
 export const viewport: Viewport = {
   maximumScale: 5,
-  themeColor: "#fefaf2",
+  themeColor: "#f5eee1",
 };
 
 export default function HomePage() {
   const day = ukDate();
-  return <PaintedSite moment={momentOn(day)} day={day} />;
+  return <PosterSite moment={momentOn(day)} day={day} />;
 }
