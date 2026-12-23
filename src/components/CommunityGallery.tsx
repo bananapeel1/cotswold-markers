@@ -18,7 +18,7 @@ const SEASON_MONTHS: Record<SeasonFilter, number[]> = {
 
 const MONTH_NAMES = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-export default function CommunityGallery({ markerId }: { markerId: string }) {
+export default function CommunityGallery({ markerId, hideEmpty = false }: { markerId: string; hideEmpty?: boolean }) {
   const { photos, loading } = useCommunityPhotos(markerId);
   const [filter, setFilter] = useState<SeasonFilter>("all");
   const [viewing, setViewing] = useState<CommunityPhoto | null>(null);
@@ -35,6 +35,7 @@ export default function CommunityGallery({ markerId }: { markerId: string }) {
 
   // "Needs photos" prompt when no community photos exist
   if (photos.length === 0) {
+    if (hideEmpty) return null;
     return (
       <section className="mx-4">
         <div className="flex items-center gap-2 mb-2">

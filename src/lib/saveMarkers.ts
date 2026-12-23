@@ -75,6 +75,9 @@ export async function saveMarkers(markers: { id: string; shortCode: string }[]):
   [...pictures].filter((p) => p.startsWith(`${STRIP_DIR}/`)).forEach((p) => pictures.add(p.replace("-ink.webp", `-${season}.webp`)));
   [...paintings, ...(paintings.length ? Object.values(SKIES) : [])].forEach((p) => pictures.add(p));
 
+  // The same for a painted story: its ink is in the page, the rest isn't
+  [...pictures].filter((p) => p.startsWith("/images/stories/") && p.endsWith("-ink.webp")).forEach((p) => ["mask", "colour"].forEach((k) => pictures.add(p.replace("-ink.webp", `-${k}.webp`))));
+
   const extras = [
     ...icons.map(async ({ href }) => {
       const res = await get(href);
