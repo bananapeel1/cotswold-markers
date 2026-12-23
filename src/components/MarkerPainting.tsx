@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
 import { useWeather } from "@/hooks/useWeather";
 import { createPaintEngine, type PaintEngine } from "@/lib/paintEngine";
 import {
@@ -59,8 +58,8 @@ function HillNames({ hills }: { hills: Hill[] }) {
   );
 }
 
-const pill =
-  "min-h-11 rounded-full border border-outline-variant px-4 text-sm font-bold text-primary transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const chip =
+  "relative min-h-9 rounded-full px-3.5 text-xs font-bold shadow-ambient transition-colors after:absolute after:-inset-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /**
  * The view from the post, in watercolour. It waits in ink; a tap of the plate
@@ -152,8 +151,10 @@ export default function MarkerPainting({
   const scene = sceneText(season, light, rain, !tried.light && sunBearing(date, lat, lng) < 180);
 
   return (
-    <section aria-label={`The view from ${name}, painted`} className="mb-0">
-      <div className="relative aspect-[3/2] w-full overflow-hidden bg-surface">
+    <section aria-label={`The view from ${name}, painted`} className="mx-4">
+      <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md bg-surface shadow-ambient">
+        {/* A little larger than its frame, so the torn edge of the paper stays outside. Naming the hills shows all of it. */}
+        <div className={`absolute inset-0 transition-transform duration-500 motion-reduce:transition-none ${naming ? "" : "scale-[1.08]"}`}>
         {/* The ink is in the page itself, so there is a picture before any script runs */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -176,23 +177,12 @@ export default function MarkerPainting({
           className={`absolute inset-0 h-full w-full ${painted && !plain ? "" : "invisible"}`}
         />
         {naming && <HillNames hills={view.hills} />}
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pt-1">
-        <p role="status" className="min-w-0 flex-1 basis-44 text-sm leading-snug text-secondary">
-          {painted
-            ? plain ? "Imagined from the shape of the hills and the stories here." : `${Object.values(tried).some((v) => v !== undefined) ? "Trying out" : "Painted for right now"}: ${scene}.`
-            : state === "failed"
-              ? "The colour didn't load. Try again where the signal is better."
-              : state === "loading"
-                ? "Mixing the colours…"
-                : "Still in ink. Tapping the plate on the post brings the colour."}
-        </p>
-        <div className="flex flex-wrap gap-2">
+        </div>
+        <div className="absolute bottom-3 right-3 flex gap-2">
           {(state === "failed" || (!wanted && !painted)) && (
             <button
               type="button"
-              className={pill}
+              className={`${chip} bg-primary text-on-primary hover:bg-primary-container`}
               onClick={() => {
                 if (state === "failed" && engine.current) {
                   setState("loading");
@@ -204,23 +194,35 @@ export default function MarkerPainting({
               {state === "failed" ? "Try again" : "See it in colour"}
             </button>
           )}
-          {painted && !preview && <Link href="/collection" className={`${pill} inline-flex items-center`}>See them all</Link>}
-          {view.hills.length > 0 && (
-            <button type="button" aria-pressed={naming} className={`${pill} ${naming ? "bg-surface-container" : ""}`} onClick={() => setNaming(!naming)}>
+          {painted && view.hills.length > 0 && (
+            <button type="button" aria-pressed={naming} className={`${chip} bg-surface/95 text-primary hover:bg-surface`} onClick={() => setNaming(!naming)}>
               {naming ? "Hide the names" : "Name the hills"}
             </button>
           )}
         </div>
       </div>
+
+      {/* In colour the picture speaks for itself; what it shows is still read out */}
+      <p role="status" className={painted ? "sr-only" : "pt-2 text-xs leading-snug text-secondary"}>
+        {painted
+          ? plain ? "Imagined from the shape of the hills and the stories here." : `${Object.values(tried).some((v) => v !== undefined) ? "Trying out" : "Painted for right now"}: ${scene}.`
+          : state === "failed"
+            ? "The colour didn't load. Try again where the signal is better."
+            : state === "loading"
+              ? "Mixing the colours…"
+              : "Tap the plate on the post to bring the colour."}
+      </p>
       {naming && (
-        <p className="px-4 pt-2 text-xs leading-snug text-secondary">
+        <p className="pt-2 text-xs leading-snug text-secondary">
           Worked out from height data and drawn taller than life. Trees, walls or haze may hide some of them.
         </p>
       )}
 
       {canTryScenes && painted && !plain && (
-        <fieldset className="mx-4 mt-3 flex flex-wrap items-center gap-2 rounded-md border border-dashed border-outline-variant p-3 text-sm">
-          <legend className="px-1 text-xs font-bold text-secondary">Only on test sites: try another day</legend>
+        <details className="pt-2 text-xs text-secondary">
+          <summary className="w-fit cursor-pointer">Test sites only: try another day</summary>
+          <fieldset className="flex flex-wrap items-center gap-2 pt-2 text-sm">
+          <legend className="sr-only">Only on test sites: try another day</legend>
           <select aria-label="Season" className="min-h-11 rounded-md bg-surface-container px-2" value={tried.season ?? ""} onChange={(e) => { const { value } = e.target; setTried((t) => ({ ...t, season: (value || undefined) as Season | undefined })); }}>
             <option value="">Season now</option>
             {SEASONS.map((s) => <option key={s} value={s}>{s[0].toUpperCase() + s.slice(1)}</option>)}
@@ -233,6 +235,7 @@ export default function MarkerPainting({
             <input type="checkbox" checked={rain} onChange={(e) => { const { checked } = e.target; setTried((t) => ({ ...t, rain: checked })); }} /> Rain
           </label>
         </fieldset>
+        </details>
       )}
     </section>
   );

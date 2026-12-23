@@ -106,47 +106,46 @@ export default function NextLegCard({
   const season = now ? seasonFor(new Date(now), weather?.weatherCode) : null;
 
   return (
-    <section aria-labelledby="next-leg" className="pt-4">
-      <div className="px-4 pb-4">
-        <div className="mb-1 flex min-h-11 items-center gap-2">
-          <span aria-hidden="true" className="material-symbols-outlined text-sm text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>flag</span>
-          <span className="font-label text-xs font-bold uppercase tracking-widest text-secondary text-balance">Next stop, towards {NAMES[heading]}</span>
+    <section aria-labelledby="next-leg" className="mx-4 space-y-4">
+      <div className="rounded-md bg-surface-container-lowest p-5 shadow-ambient">
+        <div className="mb-3 flex min-h-11 items-center justify-between gap-3">
+          <h3 id="next-leg" className="flex scroll-mt-24 items-center gap-2 font-headline text-lg font-bold">
+            <span aria-hidden="true" className="material-symbols-outlined text-primary">alt_route</span>
+            What&apos;s Next
+          </h3>
           {legs[other] && (
             <button
               type="button"
               onClick={() => writeWalk({ ...memory, heading: other })}
               aria-label={`Turn round and walk towards ${NAMES[other]}`}
-              className="ml-auto flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-outline-variant px-3 text-sm font-bold text-primary transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-surface-container px-4 text-xs font-bold text-primary transition-colors hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <span aria-hidden="true" className="material-symbols-outlined text-lg">swap_horiz</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-base">swap_horiz</span>
               Turn round
             </button>
           )}
         </div>
-        <h2 id="next-leg" className="scroll-mt-32 font-headline text-4xl font-extrabold leading-none tracking-tight text-primary text-balance">{leg.name}</h2>
-        <p className="mt-2 font-headline text-lg font-bold leading-snug text-secondary">
-          {miles(leg.km)}, about {duration(minutes)}, {climbText(leg)}
+        <h4 className="font-headline text-xl font-bold leading-snug">{leg.name}</h4>
+        <p className="mt-1 text-sm text-secondary">
+          Towards {NAMES[heading]} · {miles(leg.km)}, about {duration(minutes)}, {climbText(leg)}
         </p>
         {arrive && (
-          <p className="mt-3 text-base leading-relaxed text-on-surface">
+          <p className="mt-3 text-sm leading-relaxed text-on-surface">
             Leave now and you&apos;ll be there by about <strong>{clock(arrive)}</strong>.{wet && ` The ground is ${wet.summary.toLowerCase()}.`}
           </p>
         )}
         {light && light.tone !== "fine" && (
-          <p className={`mt-3 flex items-center gap-3 rounded-md px-4 py-3 text-base font-bold leading-snug ${light.tone === "dark" ? "bg-[#1a2650] text-white" : "bg-[#ffd9a8] text-[#4a2400]"}`}>
+          <p className={`mt-3 flex items-center gap-3 rounded-md px-4 py-3 text-sm font-bold leading-snug ${light.tone === "dark" ? "bg-[#1a2650] text-white" : "bg-[#ffd9a8] text-[#4a2400]"}`}>
             <span aria-hidden="true" className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>
               {light.tone === "dark" ? "dark_mode" : "wb_twilight"}
             </span>
             <span>{light.text}{light.tone === "dark" && " You'll need a torch."}</span>
           </p>
         )}
-      </div>
 
-      <LegStrip from={name} walk={walk} leg={leg} minutes={minutes} now={now} season={season} />
+        <LegStrip from={name} walk={walk} leg={leg} minutes={minutes} now={now} season={season} />
 
-      <FurtherOn legs={ahead.slice(1)} season={season} saved={saved} />
-
-      <details className="px-4 pt-4 text-sm leading-relaxed text-secondary">
+        <details className="mt-4 border-t border-outline-variant/15 pt-2 text-xs leading-relaxed text-secondary">
         <summary className="w-fit cursor-pointer py-3 underline decoration-outline-variant underline-offset-4">About these times and pictures</summary>
         <p>
           All estimates, so use your own judgement. Times allow 20 minutes a mile, more for climbs, and no stops. Places close and
@@ -154,7 +153,10 @@ export default function NextLegCard({
           Mapzen Terrain Tiles. Woods, roads and villages: © OpenStreetMap contributors.{wet && ` ${wet.detail}.`} Ground: our reading of recent rain. This uses Environment Agency rainfall data from
           the real-time data API (Beta).
         </p>
-      </details>
+        </details>
+      </div>
+
+      <FurtherOn legs={ahead.slice(1)} season={season} saved={saved} />
     </section>
   );
 }

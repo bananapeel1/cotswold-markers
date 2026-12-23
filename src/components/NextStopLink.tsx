@@ -12,9 +12,10 @@ export default function NextStopLink({ legs }: { legs: NextLegs }) {
   const leg = heading && legs[heading]?.ahead[0];
   if (!leg) return null;
   return (
-    <a href="#next-leg" className="mx-4 flex min-h-16 items-center gap-4 rounded-md bg-surface-container-low px-5 py-3 transition-colors hover:bg-surface-container focus-visible:outline-2 focus-visible:outline-primary">
+    <a href="#next-leg" className="mx-4 flex min-h-14 items-center gap-3 rounded-md bg-surface-container px-4 py-3 transition-colors hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-primary">
+      <span aria-hidden="true" className="material-symbols-outlined text-primary">alt_route</span>
       <span className="min-w-0 flex-1 leading-snug">
-        <span className="block font-headline text-lg font-bold text-on-surface">Next: {leg.name}</span>
+        <span className="block text-sm font-bold text-on-surface">Next: {leg.name}</span>
         <span className="block text-sm text-secondary">{miles(leg.km)}, about {duration(leg.minutes * (memory.pace ?? 1))} on foot</span>
       </span>
       <span aria-hidden="true" className="material-symbols-outlined text-primary">arrow_downward</span>
