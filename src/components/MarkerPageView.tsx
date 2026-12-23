@@ -146,16 +146,6 @@ export default async function MarkerPageView({
           />
         )}
 
-        {/* 2c. The walk to the next marker: when they'd arrive, light, climb, ground, signal */}
-        <NextLegCard
-          markerId={marker.id}
-          lat={marker.latitude}
-          lng={marker.longitude}
-          legs={legs}
-          networks={NETWORKS}
-          preview={preview}
-        />
-
         {/* 3. Rewards — above the fold */}
         <RewardCard teaser={misc.rewardsTeaser} />
 
@@ -185,6 +175,16 @@ export default async function MarkerPageView({
           afterLabel={marker.seasonAfterLabel || "Winter"}
           beforeImage={marker.seasonBeforeImage}
           afterImage={marker.seasonAfterImage}
+        />
+
+        {/* 7.4 The walk to the next marker: when they'd arrive, light, climb, ground, signal */}
+        <NextLegCard
+          markerId={marker.id}
+          lat={marker.latitude}
+          lng={marker.longitude}
+          legs={legs}
+          networks={NETWORKS}
+          preview={preview}
         />
 
         {/* 7.5 Community Photos */}
