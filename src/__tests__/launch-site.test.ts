@@ -12,23 +12,25 @@ describe("which version of the site shows", () => {
     expect(ukDate(new Date("2027-06-13T23:30:00Z"))).toBe("2027-06-14");
   });
 
-  it("opens the first stretch on 1 March and the whole Way on the June date", () => {
+  it("opens the first stretch on 1 March and never the whole Way until a date is set", () => {
     expect(momentOn("2026-10-26")).toBe("before");
     expect(momentOn("2027-02-28")).toBe("before");
     expect(momentOn(OPENS.firstStretch)).toBe("first");
-    expect(momentOn("2027-06-13")).toBe("first");
-    expect(momentOn(OPENS.wholeWay)).toBe("whole");
+    expect(OPENS.wholeWay).toBeNull();
+    expect(momentOn("2027-06-14")).toBe("first");
+    expect(momentOn("2028-01-01")).toBe("first");
   });
 
-  it("counts whole weeks to each opening", () => {
+  it("counts whole weeks to the opening", () => {
     expect(weeksBetween("2026-10-26", OPENS.firstStretch)).toBe(18);
-    expect(weeksBetween(OPENS.firstStretch, OPENS.wholeWay)).toBe(15);
   });
 
-  it("never promises the whole Way before June", () => {
+  it("never promises the whole Way, or a month for it", () => {
     for (const moment of ["before", "first"] as const) {
       const all = JSON.stringify({ ...copyFor(moment), ...signupWordsFor(moment) }).toLowerCase();
       expect(all).not.toMatch(/fifty trailtap plates are on|all 50 (are )?open|open now.*bath/);
+      expect(all).not.toMatch(/june|december/);
+      expect(all).not.toMatch(/fortnight|every month|once a month/); // no regular emails
     }
   });
 

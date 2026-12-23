@@ -6,7 +6,7 @@
  *
  * Rules (launch plan, 19 Oct 2026): no early-access words, no CWA/CNL names,
  * no marker locations before they're agreed, and never imply markers on the
- * whole Way before June. Since 24 Oct 2026 nothing is held back for effect:
+ * whole Way, or a month for it, until its date is set. Since 24 Oct 2026 nothing is held back for effect:
  * each question shows its short answer here, and the full story is at the post.
  * Answers checked 1 Nov 2026 against marketing/ten-stories/research (Field Guide).
  */
@@ -15,11 +15,12 @@ export const OPENS = {
   /** The first stretch, 20 markers, Chipping Campden to Cleeve Hill. Confirmed. */
   firstStretch: "2027-03-01",
   /**
-   * The whole Way, all 50 markers. Planning date only: public copy says just
-   * "June 2027". Change this if the day moves; the site flips on it.
+   * The whole Way, all 50 markers. No date yet (23 Dec 2026): public copy says
+   * "later in 2027". The site flips to "fifty plates are up" on this day, so
+   * set it as YYYY-MM-DD only once the plates are certain.
    */
-  wholeWay: "2027-06-14",
-} as const;
+  wholeWay: null as string | null,
+};
 
 /** The first stretch ends here on the strip map (km along the Way). */
 export const FIRST_STRETCH_KM = 36;
@@ -39,7 +40,7 @@ export function ukDate(now: Date = new Date()): string {
 }
 
 export function momentOn(day: string): Moment {
-  if (day >= OPENS.wholeWay) return "whole";
+  if (OPENS.wholeWay && day >= OPENS.wholeWay) return "whole";
   if (day >= OPENS.firstStretch) return "first";
   return "before";
 }
@@ -53,7 +54,7 @@ export function weeksBetween(from: string, to: string): number {
 export const PREVIEW_DAYS: Record<Moment, string> = {
   before: "2026-10-26",
   first: OPENS.firstStretch,
-  whole: OPENS.wholeWay,
+  whole: OPENS.wholeWay ?? "2027-10-01",
 };
 
 /**
@@ -169,13 +170,13 @@ export const DEMO_PAGE = {
   credit: "Photo: Newton2, cropped by Yummifruitbat · CC BY 2.5",
   next: [
     { name: "Broadway Tower", here: true, detail: "You are here · Mile 4.5 · 312m" },
-    { name: "Broadway Village Green", mi: "1.4 mi", time: "~34min", drop: "↓207m" },
+    { name: "Broadway Village Green", mi: "1.7 mi", time: "~35min", drop: "↓207m" },
     { name: "Snowshill Lavender View", mi: "3.2 mi", time: "~1h 17min", drop: "↓124m" },
   ],
   weather: "6°C · Partly cloudy",
   discovery: [
     { ask: "Need a break?", what: "The Broadway Hotel", dist: "1.4 mi", icon: "stay", tint: "#10b981", bg: "#ecfdf5", ink: "#047857" },
-    { ask: "Hungry?", what: "Broadway Tower Café", dist: "241 yards", icon: "food", tint: "#f59e0b", bg: "#fffbeb", ink: "#b45309" },
+    { ask: "Hungry?", what: "Morris & Brown Café", dist: "376 yards", icon: "food", tint: "#f59e0b", bg: "#fffbeb", ink: "#b45309" },
     { ask: "Thirsty?", what: "Ask at Morris & Brown Café", dist: "376 yards", icon: "water", tint: "#0ea5e9", bg: "#f0f9ff", ink: "#0284c7" },
     { ask: "Need supplies?", what: "Broadway Deli", dist: "1.3 mi", icon: "shop", tint: "#8b5cf6", bg: "#f5f3ff", ink: "#7c3aed" },
   ],
@@ -195,14 +196,12 @@ export const DEMO_PAGE = {
  */
 export const DEMO_PLACES = {
   food: [
-    { name: "Broadway Tower Café", type: "Café", dist: "241 yards", hours: "Daily: 10am-5pm (Apr-Oct), 10am-4pm (Nov-Mar)", lat: 52.0232, lng: -1.8368 },
-    { name: "Morris & Brown Café", type: "Café", dist: "376 yards", hours: "Mon-Sun: 9am-5pm", lat: 52.0219, lng: -1.8363 },
+    { name: "Morris & Brown Café", type: "Café", dist: "376 yards", hours: "Apr-Oct: 9am-5pm daily; Nov-Mar: 10am-4.30pm weekdays, 9am-5pm weekends", lat: 52.0219, lng: -1.8363 },
     { name: "Tisanes Tea Rooms", type: "Café", dist: "1.4 mi", hours: "Daily: 10am-5pm", lat: 52.0357, lng: -1.8623 },
   ],
   water: [
     // No public tap on this stretch has a source (pilot research, Dec 2026): cafés give tap water to customers who ask.
     { name: "Ask at Morris & Brown Café", type: "Water", dist: "376 yards", hours: "Tap water for customers who ask", lat: 52.0219, lng: -1.8363 },
-    { name: "Ask at Broadway Tower Café", type: "Water", dist: "241 yards", hours: "Tap water for customers who ask", lat: 52.0232, lng: -1.8368 },
   ],
   stay: [
     { name: "The Broadway Hotel", type: "Stay", dist: "1.4 mi", hours: "Reception: 24 hours", lat: 52.0355, lng: -1.863 },
@@ -277,7 +276,7 @@ export function copyFor(moment: Moment) {
       ? "Fifty TrailTap plates are on the waymark posts from Chipping Campden to Bath. Tap or scan one and your phone shows the nearest water, food and toilets, the way ahead, and the story of where you're standing."
       : before
         ? "TrailTap plates are going on the waymark posts. Tap or scan one with your phone and it shows the nearest water, food and toilets, the way ahead, and the story of where you're standing. Free, with nothing to download."
-        : "The first twenty TrailTap plates are on the waymark posts from Chipping Campden. Tap or scan one and your phone shows the nearest water, food and toilets, the way ahead, and the story of where you're standing. The rest of the Way follows in June.",
+        : "The first twenty TrailTap plates are on the waymark posts from Chipping Campden. Tap or scan one and your phone shows the nearest water, food and toilets, the way ahead, and the story of where you're standing. The rest of the Way follows later in 2027.",
     heroLede:
       "Tap a plate on a waymark post and your phone shows the nearest water, food and toilets, the way ahead, and the story of where you're standing. No app, no account.",
     heroWhen: whole
@@ -290,7 +289,7 @@ export function copyFor(moment: Moment) {
       : "The first 22 miles, Chipping Campden to Cleeve Hill.",
     walkEnd: whole
       ? "The highest ground on the whole Cotswold Way is just above you. The plates carry on all the way to Bath."
-      : "The highest ground on the whole Cotswold Way is just above you. The plates on to Bath follow in June.",
+      : "The highest ground on the whole Cotswold Way is just above you. The plates on to Bath follow later in 2027.",
     joinHeading: whole
       ? "Fifty plates, Chipping Campden to Bath."
       : before
@@ -299,50 +298,37 @@ export function copyFor(moment: Moment) {
     joinText: whole
       ? "All the way along the Cotswold Way, on the posts that are already there."
       : before
-        ? "Chipping Campden to Cleeve Hill. The rest of the Way, on to Bath, follows in June."
-        : "Chipping Campden to Cleeve Hill, since 1 March. The rest of the Way, on to Bath, follows in June.",
-    primaryCta: "Get the stories",
+        ? "Chipping Campden to Cleeve Hill. The rest of the Way, on to Bath, follows later in 2027."
+        : "Chipping Campden to Cleeve Hill, since 1 March. The rest of the Way, on to Bath, follows later in 2027.",
+    primaryCta: whole ? "Keep in touch" : before ? "Tell me when it opens" : "Tell me when the rest opens",
     secondaryCta: before ? "Walk the first stretch" : "Start at Chipping Campden",
     southText: whole
-      ? "From Cleeve Hill the Way runs another 80 miles along the edge of the Cotswolds, past Painswick, Dursley and Wotton-under-Edge, to Bath Abbey. Since June all 50 plates are on the trail."
-      : "From Cleeve Hill the Way runs another 80 miles along the edge of the Cotswolds, past Painswick, Dursley and Wotton-under-Edge, to Bath Abbey. In June the other 30 plates go up, and all 50 are on the trail.",
+      ? "From Cleeve Hill the Way runs another 80 miles along the edge of the Cotswolds, past Painswick, Dursley and Wotton-under-Edge, to Bath Abbey. All 50 plates are now on the trail."
+      : "From Cleeve Hill the Way runs another 80 miles along the edge of the Cotswolds, past Painswick, Dursley and Wotton-under-Edge, to Bath Abbey. The other 30 plates follow later in 2027.",
     fullStory: before ? "The full story is on the post from 1 March." : "The full story is on the post: walk up and tap.",
     paperHeading: whole
-      ? "A story from the Cotswold Way, every fortnight."
+      ? "Hear from us when there's news."
       : before
-        ? "A story from the first stretch, every fortnight."
-        : "A story from further along the Way, every fortnight.",
+        ? "One email, the evening before it opens."
+        : "One email, when the rest of the Way opens.",
     paperSub: whole
-      ? "Checked stories from all along the Way, Chipping Campden to Bath."
+      ? "A short email when something changes on the Way, and nothing in between."
       : before
-        ? "Checked stories from the places between Chipping Campden and Cleeve Hill, from December until the plates go up."
-        : "Checked stories from the stretch on to Bath, until those plates go up in June.",
-    firstStory: before ? "Your first story arrives in December." : "Your first story arrives within a fortnight.",
+        ? "Then one more when the plates carry on to Bath. That's all we send."
+        : "That's all we send.",
+    afterSignup: whole
+      ? "We'll write when there's news."
+      : before
+        ? "We'll write the evening before the first stretch opens."
+        : "We'll write when the rest of the Way opens.",
     gets: before
       ? [
-          {
-            when: "From December",
-            what: "A story from the first stretch every fortnight: the people and places behind the plates, checked before it's sent.",
-          },
           { when: "28 February", what: "One email the evening before the first stretch opens." },
-          { when: "June", what: "One email when the whole Way opens." },
+          { when: "Later in 2027", what: "One email when the whole Way opens." },
         ]
       : whole
-        ? [
-            { when: "Every fortnight", what: "A story from somewhere on the Way, checked before it's sent." },
-            {
-              when: "Monthly",
-              what: "Notes from the trail, if you tick the box: the season and what's changed on the Way.",
-            },
-          ]
-        : [
-            { when: "Every fortnight", what: "A story from the stretch on to Bath, until those plates go up." },
-            { when: "June", what: "One email when the whole Way opens." },
-            {
-              when: "Monthly",
-              what: "Notes from the trail, if you tick the box: the season and how the rest of the Way is coming along.",
-            },
-          ],
+        ? [{ when: "Now and then", what: "A short email when something changes on the Way." }]
+        : [{ when: "Later in 2027", what: "One email when the whole Way opens." }],
   };
 }
 
@@ -351,21 +337,16 @@ export function copyFor(moment: Moment) {
  * sign-up as the consent record, so bump SIGNUP_CONSENT_VERSION whenever any
  * of them change.
  */
-export const SIGNUP_CONSENT_VERSION = "2026-12-18";
+export const SIGNUP_CONSENT_VERSION = "2026-12-23";
 
 export function signupWordsFor(moment: Moment) {
   return {
     button:
       moment === "before"
-        ? "Pressing the button means we email you a story from the first stretch every fortnight until 1 March, and tell you when each stretch opens. Nothing else unless you tick a box above. Every email has an unsubscribe link."
+        ? "Pressing the button means we email you the evening before the first stretch opens, and once more when the whole Way opens. Nothing else unless you tick the box above. Every email says how to stop them."
         : moment === "first"
-          ? "Pressing the button means we email you a story from further along the Way every fortnight, and tell you when the whole Way opens in June. Nothing else unless you tick a box above. Every email has an unsubscribe link."
-          : "Pressing the button means we email you a story from the Cotswold Way every fortnight. Nothing else unless you tick a box above. Every email has an unsubscribe link.",
-    notesLabel: "Also send Notes from the trail",
-    notesHint:
-      moment === "before"
-        ? "The season on the Way, about once a month from December. Stop any time."
-        : "The season on the Way, about once a month. Stop any time.",
+          ? "Pressing the button means we email you once, when the whole Way opens. Nothing else unless you tick the box above. Every email says how to stop them."
+          : "Pressing the button means we email you when something changes on the Way. Nothing else unless you tick the box above. Every email says how to stop them.",
     leaderLabel: "I lead walks, or run an inn or holiday company on the trail",
     leaderHint:
       moment === "before"

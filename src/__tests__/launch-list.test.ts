@@ -106,9 +106,9 @@ describe("POST /api/launch-list", () => {
   it("records the wording of each box that was ticked", async () => {
     await POST(makeRequest({ email: "leader@example.com", notes: true, leader: true }));
     const stored = mockCreate.mock.calls[0][0] as { notes: boolean; leader: boolean; consentText: Record<string, string> };
-    expect(stored.notes).toBe(true);
+    expect(stored.notes).toBe(false); // the monthly notes were dropped; old cached pages may still send it
     expect(stored.leader).toBe(true);
-    expect(stored.consentText.notes).toContain("Notes from the");
+    expect(stored.consentText).not.toHaveProperty("notes");
     expect(stored.consentText.leader).toContain("walk leaders' pack");
   });
 
@@ -141,13 +141,13 @@ describe("POST /api/launch-list", () => {
 
   it("adds a newly ticked box to an existing entry, and never unticks one", async () => {
     mockCreate.mockRejectedValueOnce(Object.assign(new Error("exists"), { code: 6 }));
-    const res = await POST(makeRequest({ email: "walker@example.com", notes: true }));
+    const res = await POST(makeRequest({ email: "walker@example.com", leader: true }));
     expect(res.status).toBe(200);
     expect(mockSet).toHaveBeenCalledTimes(1);
     const [data, opts] = mockSet.mock.calls[0];
     expect(opts).toEqual({ merge: true });
-    expect(data.notes).toBe(true);
-    expect(data).not.toHaveProperty("leader");
+    expect(data.leader).toBe(true);
+    expect(data).not.toHaveProperty("notes");
   });
 
   it("returns 400 for an invalid email", async () => {

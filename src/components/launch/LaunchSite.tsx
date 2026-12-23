@@ -64,7 +64,7 @@ export default function LaunchSite({
           Preview: {preview.label}. Sign-ups from this page go to a test list.
           <Link href="/launch-preview/before">Now</Link>
           <Link href="/launch-preview/first">1 March</Link>
-          <Link href="/launch-preview/whole">June</Link>
+          <Link href="/launch-preview/whole">Whole Way</Link>
         </p>
       )}
 
@@ -134,8 +134,8 @@ export default function LaunchSite({
               <p className="count">
                 {before && days > 1 ? (
                   <>
-                    Chipping Campden to Cleeve Hill, <b>in {days} days</b>. The rest of the Way, on to Bath, follows in
-                    June.
+                    Chipping Campden to Cleeve Hill, <b>in {days} days</b>. The rest of the Way, on to Bath, follows
+                    later in 2027.
                   </>
                 ) : (
                   c.joinText
@@ -160,7 +160,7 @@ export default function LaunchSite({
             <div className="form-card">
               <h3 id="paperh">{c.paperHeading}</h3>
               <p className="sub">
-                {c.paperSub} Using the plates never needs an account or an email: this is only for the stories.
+                {c.paperSub} Using the plates never needs an account or an email.
               </p>
               <LaunchSignup moment={moment} walkMin={walkMin} walkDefault={saturdayFrom(walkMin)} />
             </div>

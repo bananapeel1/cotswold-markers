@@ -72,6 +72,8 @@ const TEXTURES = ["prev", "next", "ink", "mask", "skyGold", "skyNight"] as const
 const UNIFORMS = ["p", "rain", "t", "gold", "night", "fromInk", "sunOn", "sun"] as const;
 type Texture = (typeof TEXTURES)[number];
 const FLOOD_SECONDS = 3.1;
+const FIRST_DROP = 0.13; // where the first colour shows beside the plate; before it there is nothing to see
+const HURRY = 3.2; // the most of the picture that may colour in a second when it has to catch up
 const RAIN_FRAME = 1000 / 30; // rain needs no more, and it saves the battery
 
 export interface Mood { rain: boolean; gold: number; night: number; sun: [number, number] | null }
@@ -79,12 +81,32 @@ export interface Files { ink: string; mask: string; colour: string }
 
 export interface PaintEngine {
   /** Paints a picture in, over the ink or over the picture before it. Rejects if a file can't be fetched. */
-  show(files: Files, how: "flood" | "at-once"): Promise<void>;
+  show(files: Files, how: "flood" | "at-once" | "wait"): Promise<void>;
+  /** Lets a picture shown with "wait" start, with the first colour there at once; `pace` 2 runs twice as fast. */
+  start(pace?: number): void;
+  /** The colour should have come at least this far (0 to 1); it catches up smoothly. */
+  hurry(to: number): void;
   setMood(mood: Mood): Promise<void>;
+  /** Resolves when the colour has reached every edge (or the engine is gone). It waits while the picture is off the screen. */
+  finished(): Promise<void>;
   destroy(): void;
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
+const kept = new Map<string, Promise<HTMLImageElement>>();
+/** Fetches a picture and holds on to it: the host tells browsers not to store our pictures, so fetching ahead alone is lost. */
+export function keepImage(src: string): Promise<HTMLImageElement> {
+  let img = kept.get(src);
+  if (!img) {
+    img = loadImage(src);
+    kept.set(src, img);
+    img.catch(() => kept.delete(src));
+  }
+  return img;
+}
+
+export function loadImage(src: string): Promise<HTMLImageElement> {
+  const have = kept.get(src);
+  if (have) return have;
   return new Promise((resolve, reject) => {
     const img = new Image();
     let tries = 0;
@@ -139,12 +161,20 @@ export function createPaintEngine(canvas: HTMLCanvasElement, onLost: () => void)
   let want: Mood = { rain: false, gold: 0, night: 0, sun: null };
   let shown: HTMLImageElement | null = null;
   let progress = 0;
+  let held = false;
+  let pace = 0; // 0: the marker pages' own slow opening
+  let least = 0;
   let turn = 0;
   let moodTurn = 0;
   let frame = 0;
   let last = 0;
   let visible = true;
   let dead = false;
+  let waiting: (() => void)[] = [];
+  const tellFinished = () => {
+    for (const done of waiting) done();
+    waiting = [];
+  };
 
   const draw = () => {
     gl.uniform1f(u.p, progress);
@@ -166,21 +196,26 @@ export function createPaintEngine(canvas: HTMLCanvasElement, onLost: () => void)
   function tick(at: number) {
     frame = 0;
     if (dead) return;
-    const flooding = progress < 1;
+    const flooding = progress < 1 && !held;
     if (!flooding && now.rain > 0 && at - last < RAIN_FRAME - 2) {
       frame = requestAnimationFrame(tick);
       return;
     }
     const dt = Math.min(0.05, Math.max(0, at - last) / 1000);
     last = at;
-    if (flooding) progress = still.matches ? 1 : Math.min(1, progress + (dt / FLOOD_SECONDS) * (0.55 + progress * 0.9));
-    let moving = progress < 1;
+    if (flooding) {
+      const step = (dt / FLOOD_SECONDS) * (pace ? (1.2 - progress * 0.3) * pace : 0.55 + progress * 0.9);
+      const catchUp = Math.min(dt * HURRY, least - progress);
+      progress = still.matches ? 1 : Math.min(1, progress + Math.max(step, catchUp));
+    }
+    let moving = flooding && progress < 1;
     for (const [key, goal] of [["rain", want.rain ? 1 : 0], ["gold", want.gold], ["night", want.night]] as const) {
       const gap = goal - now[key];
       now[key] = still.matches || Math.abs(gap) < 0.004 ? goal : now[key] + gap * Math.min(1, dt * 1.6);
       if (now[key] !== goal) moving = true;
     }
     draw();
+    if (progress >= 1) tellFinished();
     if (visible && (moving || (now.rain > 0 && !still.matches))) frame = requestAnimationFrame(tick);
   }
 
@@ -208,9 +243,22 @@ export function createPaintEngine(canvas: HTMLCanvasElement, onLost: () => void)
       // The first picture opens in today's light; later changes of light fade in
       if (!shown) Object.assign(now, { gold: want.gold, night: want.night });
       shown = colour;
-      progress = how === "flood" ? 0 : 1;
+      progress = how === "at-once" ? 1 : 0;
+      held = how === "wait";
+      pace = 0;
+      least = 0;
       draw();
       wake();
+    },
+    start(speed = 1) {
+      held = false;
+      pace = speed;
+      progress = Math.max(progress, FIRST_DROP);
+      draw();
+      wake();
+    },
+    hurry(to) {
+      least = Math.max(least, Math.min(1, to));
     },
     async setMood(mood) {
       const mine = ++moodTurn;
@@ -230,8 +278,10 @@ export function createPaintEngine(canvas: HTMLCanvasElement, onLost: () => void)
       want = mood;
       wake();
     },
+    finished: () => (dead || !shown || progress >= 1 ? Promise.resolve() : new Promise((done) => waiting.push(done))),
     destroy() {
       dead = true;
+      tellFinished();
       cancelAnimationFrame(frame);
       watcher.disconnect();
       canvas.removeEventListener("webglcontextlost", lost);

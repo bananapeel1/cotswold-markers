@@ -18,7 +18,7 @@ export const launchListSignupSchema = z.object({
     .min(1, "Please enter your email address")
     .max(254, "That email address is too long")
     .pipe(z.email("That doesn't look like an email address. Check for a missing @ or dot.")),
-  /** Ticked "Also send Notes from the trail". */
+  /** The monthly notes, dropped on 23 Dec 2026. Accepted from old cached pages, never stored. */
   notes: z.boolean().optional().default(false),
   /** Ticked "I lead walks, or run an inn or holiday company". */
   leader: z.boolean().optional().default(false),

@@ -58,16 +58,15 @@ export async function POST(request: NextRequest) {
   // The words on the page the person saw today, stored as the consent record
   const moment = momentOn(ukDate());
   const words = signupWordsFor(moment);
-  const { email, notes, leader } = parsed.data;
+  const { email, leader } = parsed.data;
 
   try {
     await getLaunchListStore().add({
       email,
-      notes,
+      notes: false, // the monthly notes were dropped on 23 Dec 2026
       leader,
       consentText: {
         button: words.button,
-        ...(notes ? { notes: `${words.notesLabel}. ${words.notesHint}` } : {}),
         ...(leader ? { leader: `${words.leaderLabel}. ${words.leaderHint}` } : {}),
       },
       consentVersion: SIGNUP_CONSENT_VERSION,

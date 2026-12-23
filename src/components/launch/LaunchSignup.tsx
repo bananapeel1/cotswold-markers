@@ -44,7 +44,6 @@ export default function LaunchSignup({
 }) {
   const words = signupWordsFor(moment);
   const [email, setEmail] = useState("");
-  const [notes, setNotes] = useState(false);
   const [leader, setLeader] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
   const [emailError, setEmailError] = useState("");
@@ -78,7 +77,7 @@ export default function LaunchSignup({
 
     // the checks load when someone first sends, so the page itself stays light
     const { launchListSignupSchema } = await import("@/lib/validation/launchList");
-    const parsed = launchListSignupSchema.safeParse({ email, notes, leader, source, website });
+    const parsed = launchListSignupSchema.safeParse({ email, leader, source, website });
     if (!parsed.success) {
       setEmailError(parsed.error.issues.find((i) => i.path[0] === "email")?.message ?? "Please check your email address");
       const el = emailRef.current;
@@ -172,13 +171,6 @@ export default function LaunchSignup({
             />
           </div>
 
-          <label className="check" htmlFor={`${id}-notes`}>
-            <input id={`${id}-notes`} type="checkbox" checked={notes} onChange={(e) => setNotes(e.target.checked)} />
-            <span>
-              {words.notesLabel}
-              <small>{words.notesHint}</small>
-            </span>
-          </label>
           <label className="check" htmlFor={`${id}-leader`}>
             <input id={`${id}-leader`} type="checkbox" checked={leader} onChange={(e) => setLeader(e.target.checked)} />
             <span>
@@ -194,7 +186,7 @@ export default function LaunchSignup({
           )}
 
           <button className="btn btn-primary wide" type="submit" aria-disabled={sending || undefined}>
-            {sending ? "Sending…" : "Send me the stories"} <Arrow />
+            {sending ? "Sending…" : moment === "whole" ? "Keep me posted" : "Email me when it opens"} <Arrow />
           </button>
           <p className="fine">
             {words.button} <a href="#promises">Our promises</a> · <Link href="/privacy">Privacy</Link>
@@ -218,7 +210,7 @@ export default function LaunchSignup({
           </svg>
           <h3 id={`${id}-done-h`}>You&rsquo;re on the list.</h3>
           <p>
-            {copyFor(moment).firstStory}{" "}
+            {copyFor(moment).afterSignup}{" "}
             While you&rsquo;re here: when do you think you&rsquo;ll walk it?
           </p>
           <div className="row">
@@ -255,7 +247,7 @@ export default function LaunchSignup({
               Send to whoever you walk with
             </a>
           </div>
-          <p className="fine">Changed your mind? Every email has an unsubscribe link.</p>
+          <p className="fine">Changed your mind? Every email says how to stop them.</p>
         </div>
       )}
     </form>

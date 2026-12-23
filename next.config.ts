@@ -23,12 +23,17 @@ const nextConfig: NextConfig = {
       { source: "/launch", destination: "/", permanent: true },
       // The prototype's own homepage moved under /development on 1 Nov 2026
       { source: "/home", destination: "/development", permanent: true },
+      // The old price list (£45 and £120) contradicts the pitch; /partners is the current page
+      { source: "/sponsors", destination: "/partners", permanent: false },
+      // One page for businesses: the short one. The long one it replaced stays in the repo only.
+      { source: "/partners/new", destination: "/partners", permanent: false },
+      { source: "/partners/businesses", destination: "/partners", permanent: false },
     ];
   },
   async rewrites() {
     // Partner pages for sponsor visits are static HTML in public/partners
     return [
-      { source: "/partners", destination: "/partners/businesses.html" },
+      { source: "/partners", destination: "/partners/new.html" },
       { source: "/partners/:slug", destination: "/partners/:slug.html" },
     ];
   },
