@@ -87,8 +87,13 @@ export interface PaintEngine {
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
+    let tries = 0;
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`${src} did not load`));
+    // The host refuses bursts of requests, so ask again before giving up
+    img.onerror = () => {
+      if (++tries > 3) reject(new Error(`${src} did not load`));
+      else setTimeout(() => (img.src = src), 1200 * tries);
+    };
     img.src = src;
   });
 }

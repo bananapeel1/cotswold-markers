@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { patientFetch } from "@/lib/patientFetch";
 
 function getCurrentSeason(): string {
   const month = new Date().getMonth() + 1;
@@ -30,7 +31,7 @@ export default function SeasonalChallenge({ currentMarkerId }: { currentMarkerId
   const season = getCurrentSeason();
 
   useEffect(() => {
-    fetch(`/api/community-photos/seasonal?season=${season}`)
+    patientFetch(`/api/community-photos/seasonal?season=${season}`)
       .then((r) => r.json())
       .then((data) => setCoveredMarkers(data.coveredMarkers || []))
       .catch(() => setCoveredMarkers([]))

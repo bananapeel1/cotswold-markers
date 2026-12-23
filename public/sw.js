@@ -1,5 +1,5 @@
-const CACHE_NAME = "trailtap-v7";
-const DATA_CACHE = "trailtap-data-v7";
+const CACHE_NAME = "trailtap-v8";
+const DATA_CACHE = "trailtap-data-v8";
 const MAP_CACHE = "trailtap-maps-v1";
 const API_CACHE = "trailtap-api-v7";
 // Markers the walker saved for later (src/lib/saveMarkers.ts writes it)
@@ -278,10 +278,12 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const clone = response.clone();
-          caches
-            .open(DATA_CACHE)
-            .then((cache) => cache.put(event.request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches
+              .open(DATA_CACHE)
+              .then((cache) => cache.put(event.request, clone));
+          }
           return response;
         })
         .catch(() => caches.match(event.request))
@@ -338,10 +340,13 @@ self.addEventListener("fetch", (event) => {
         (cached) =>
           cached ||
           fetch(event.request).then((response) => {
-            const clone = response.clone();
-            caches
-              .open(CACHE_NAME)
-              .then((cache) => cache.put(event.request, clone));
+            // Only good answers: a refusal kept here would break the page for good
+            if (response.ok) {
+              const clone = response.clone();
+              caches
+                .open(CACHE_NAME)
+                .then((cache) => cache.put(event.request, clone));
+            }
             return response;
           })
       )

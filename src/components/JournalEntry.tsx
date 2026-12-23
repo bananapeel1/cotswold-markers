@@ -165,7 +165,7 @@ export default function JournalEntry({ markerId }: { markerId: string }) {
             Add entry
           </button>
         ) : (
-          <Link
+          <Link prefetch={false}
             href="/login"
             onClick={(e) => e.stopPropagation()}
             className="text-[11px] font-bold text-primary bg-primary-fixed px-3 py-1 rounded-full"
@@ -181,7 +181,7 @@ export default function JournalEntry({ markerId }: { markerId: string }) {
           <span aria-hidden="true" className="material-symbols-outlined text-secondary text-xs">lock</span>
           <p className="text-[11px] text-secondary">
             {!user ? (
-              <><Link href="/login" className="text-primary font-bold">Sign in</Link>{" "}to write journal entries</>
+              <><Link prefetch={false} href="/login" className="text-primary font-bold">Sign in</Link>{" "}to write journal entries</>
             ) : (
               <>Scan this marker to write journal entries</>
             )}

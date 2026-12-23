@@ -5,6 +5,7 @@ import { onAuthStateChanged, type User } from "firebase/auth";
 import { auth, getAppCheckToken } from "@/lib/firebase-client";
 import { checkBadges, calculateStreak, type ScanEntry, type StreakData } from "@/lib/badges";
 import { useGameConfig } from "@/hooks/useGameConfig";
+import { patientFetch } from "@/lib/patientFetch";
 
 interface UserScanData {
   scans: ScanEntry[];
@@ -51,7 +52,7 @@ export function useUserScans(): UserScanData {
     if (!authReady) return;
     if (user) {
       // Authenticated — load from server
-      fetch("/api/user/scans")
+      patientFetch("/api/user/scans", undefined, { now: true })
         .then((r) => r.json())
         .then((data) => {
           setScans(data.scans || []);
@@ -96,11 +97,12 @@ export function useUserScans(): UserScanData {
         const appCheck = await getAppCheckToken();
         const headers: Record<string, string> = { "Content-Type": "application/json" };
         if (appCheck) headers["X-Firebase-AppCheck"] = appCheck;
-        const res = await fetch("/api/scan", {
+        const res = await patientFetch("/api/scan", {
           method: "POST",
           headers,
           body: JSON.stringify({ markerId, source, weather, idToken }),
-        });
+          keepalive: true,
+        }, { now: true });
         const data = await res.json();
         const newBadges: string[] = data.newBadges || [];
 
@@ -127,11 +129,12 @@ export function useUserScans(): UserScanData {
         getAppCheckToken().then((appCheck) => {
           const headers: Record<string, string> = { "Content-Type": "application/json" };
           if (appCheck) headers["X-Firebase-AppCheck"] = appCheck;
-          fetch("/api/scan", {
+          return patientFetch("/api/scan", {
             method: "POST",
             headers,
             body: JSON.stringify({ markerId, source }),
-          });
+            keepalive: true,
+          }, { now: true });
         });
 
         const newScan: ScanEntry = { markerId, timestamp: new Date().toISOString() };

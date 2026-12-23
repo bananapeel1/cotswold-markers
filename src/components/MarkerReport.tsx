@@ -92,7 +92,7 @@ export default function MarkerReport({ markerId }: { markerId: string }) {
             }
           </button>
           {!user && (
-            <Link href="/login" className="text-[10px] text-primary font-medium">
+            <Link prefetch={false} href="/login" className="text-[10px] text-primary font-medium">
               Sign in
             </Link>
           )}

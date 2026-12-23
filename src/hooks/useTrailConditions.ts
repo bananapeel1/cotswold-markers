@@ -3,13 +3,14 @@
 import { useState, useEffect, useCallback } from "react";
 import type { TrailConditionReport, TrailConditionType } from "@/data/types";
 import { auth } from "@/lib/firebase-client";
+import { patientFetch } from "@/lib/patientFetch";
 
 export function useTrailConditions(markerId: string) {
   const [conditions, setConditions] = useState<TrailConditionReport[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`/api/trail-conditions?markerId=${markerId}`)
+    patientFetch(`/api/trail-conditions?markerId=${markerId}`)
       .then((r) => r.json())
       .then((data) => setConditions(data.conditions || []))
       .catch(() => setConditions([]))

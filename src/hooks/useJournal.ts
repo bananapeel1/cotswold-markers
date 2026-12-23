@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { patientFetch } from "@/lib/patientFetch";
 
 export interface JournalEntryData {
   id: string;
@@ -18,7 +19,7 @@ export function useJournal(markerId?: string) {
 
   useEffect(() => {
     const url = markerId ? `/api/journal?markerId=${markerId}` : "/api/journal";
-    fetch(url)
+    patientFetch(url)
       .then((r) => {
         if (!r.ok) throw new Error();
         return r.json();

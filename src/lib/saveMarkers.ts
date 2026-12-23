@@ -4,6 +4,7 @@
  */
 
 import { SKIES, paintingFiles, paintingView, seasonFor } from "@/lib/markerPainting";
+import { patientFetch } from "@/lib/patientFetch";
 import { STRIP_DIR } from "@/lib/way";
 
 const SAVED_CACHE = "trailtap-saved-v1"; // same name in public/sw.js
@@ -25,26 +26,8 @@ export function picturesIn(html: string): string[] {
   return [...new Set([...html.matchAll(/<img[^>]+src="(\/[^/"][^"]*)"/g)].map((m) => m[1].replaceAll("&amp;", "&")))];
 }
 
-// The host refuses bursts, so only a few downloads run at once
-const MOST = 4;
-let running = 0;
-const waiting: (() => void)[] = [];
-
 async function get(url: string): Promise<Response> {
-  if (running >= MOST) await new Promise<void>((go) => waiting.push(go));
-  else running++;
-  let res: Response;
-  try {
-    res = await fetch(url);
-    if (res.status === 429) {
-      await new Promise((r) => setTimeout(r, 2000));
-      res = await fetch(url);
-    }
-  } finally {
-    const go = waiting.shift();
-    if (go) go();
-    else running--;
-  }
+  const res = await patientFetch(url);
   if (!res.ok) throw new Error(`${url} answered ${res.status}`);
   return res;
 }

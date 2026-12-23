@@ -248,14 +248,14 @@ export default async function MarkerPageView({
 
       {/* Floating action buttons — side by side */}
       <div className="fixed bottom-8 right-6 z-40 md:hidden flex gap-3 items-center">
-        <Link
+        <Link prefetch={false}
           href="/my-trail"
           aria-label="My trail"
           className="bg-surface-container-lowest text-primary shadow-[0px_12px_32px_rgba(28,28,24,0.15)] h-12 w-12 rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-all"
         >
           <span aria-hidden="true" className="material-symbols-outlined">person</span>
         </Link>
-        <Link
+        <Link prefetch={false}
           href="/trail"
           aria-label="Trail map"
           className="bg-primary text-on-primary shadow-[0px_12px_32px_rgba(28,28,24,0.15)] h-12 w-12 rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-all"

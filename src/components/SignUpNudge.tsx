@@ -48,7 +48,7 @@ export default function SignUpNudge() {
               Your scans are saved on this device only. Sign up free to sync across devices, earn badges, and keep a trail journal.
             </p>
             <div className="flex items-center gap-2">
-              <Link
+              <Link prefetch={false}
                 href="/login"
                 className="bg-primary text-on-primary text-xs font-bold px-4 py-2 rounded-full active:scale-95 transition-transform"
               >

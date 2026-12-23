@@ -28,11 +28,11 @@ export default function SupporterCard({
           </span>
           Partner
         </span>
-        <Link href={`/${sponsor.slug}/business`} className="text-xs font-bold text-primary hover:underline">
+        <Link prefetch={false} href={`/${sponsor.slug}/business`} className="text-xs font-bold text-primary hover:underline">
           More
         </Link>
       </div>
-      <Link href={`/${sponsor.slug}/business`}>
+      <Link prefetch={false} href={`/${sponsor.slug}/business`}>
         <h3 className="font-headline font-extrabold text-2xl text-primary leading-tight">{sponsor.name}</h3>
       </Link>
       <p className="text-sm text-secondary mt-1">

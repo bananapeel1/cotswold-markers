@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { patientFetch } from "@/lib/patientFetch";
 
 export default function RewardCard({
   teaser = "Launching Summer 2026",
@@ -12,7 +13,7 @@ export default function RewardCard({
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/settings")
+    patientFetch("/api/settings")
       .then((r) => r.json())
       .then((data) => {
         setRewardsLive(data.rewardsLive === true);

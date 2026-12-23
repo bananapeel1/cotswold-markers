@@ -12,7 +12,7 @@ export default function TopNav({ transparent = false }: { transparent?: boolean 
     >
       <div className="max-w-7xl mx-auto h-full flex items-center justify-between">
         {/* Left: logo */}
-        <Link href="/development" className="flex items-center gap-2">
+        <Link prefetch={false} href="/development" className="flex items-center gap-2">
           {/* 96 px WebP (6 KB) for the 32 px slot, sent as is: the image
               optimiser would re-encode the 302 px PNG and cannot be cached. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -34,7 +34,7 @@ export default function TopNav({ transparent = false }: { transparent?: boolean 
 
         {/* Center: desktop nav links */}
         <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
-          <Link
+          <Link prefetch={false}
             href="/development"
             className={`font-bold font-headline hover:opacity-80 transition-opacity ${
               transparent ? "text-white" : "text-primary"
@@ -42,7 +42,7 @@ export default function TopNav({ transparent = false }: { transparent?: boolean 
           >
             Home
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/trail"
             className={`font-bold font-headline transition-colors ${
               transparent
@@ -52,7 +52,7 @@ export default function TopNav({ transparent = false }: { transparent?: boolean 
           >
             Explore
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/routes"
             className={`font-bold font-headline transition-colors ${
               transparent
@@ -62,7 +62,7 @@ export default function TopNav({ transparent = false }: { transparent?: boolean 
           >
             Routes
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/blog"
             className={`font-bold font-headline transition-colors ${
               transparent
@@ -72,7 +72,7 @@ export default function TopNav({ transparent = false }: { transparent?: boolean 
           >
             Blog
           </Link>
-          <Link
+          <Link prefetch={false}
             href="/sponsors"
             className={`hidden font-bold font-headline transition-colors ${
               transparent
@@ -86,7 +86,7 @@ export default function TopNav({ transparent = false }: { transparent?: boolean 
 
         {/* Right: map icon (desktop) + hamburger (mobile only) */}
         <div className="flex items-center gap-2">
-          <Link aria-label="Trail map"
+          <Link prefetch={false} aria-label="Trail map"
             href="/trail"
             className="hidden md:flex active:scale-95 transition-transform p-2 hover:bg-surface-container/50 rounded-full"
           >

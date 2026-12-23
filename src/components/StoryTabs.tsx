@@ -118,7 +118,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
             )}
 
             <div className="flex items-center justify-between">
-              <Link
+              <Link prefetch={false}
                 href={`/story/${activeStory.id}`}
                 className="inline-flex items-center gap-1 text-sm text-primary font-bold group"
               >

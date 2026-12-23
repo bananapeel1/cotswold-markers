@@ -32,7 +32,7 @@ export default function FurtherOn({ legs, season, saved }: { legs: Leg[]; season
       <ul className="space-y-3 px-5 pb-5 pt-2">
         {rows.map((r) => (
           <li key={r.href}>
-            <Link href={r.href} className="group/row grid min-h-16 grid-cols-[6.5rem_1fr_auto] items-center gap-x-3 rounded-md focus-visible:outline-2 focus-visible:outline-primary ">
+            <Link prefetch={false} href={r.href} className="group/row grid min-h-16 grid-cols-[6.5rem_1fr_auto] items-center gap-x-3 rounded-md focus-visible:outline-2 focus-visible:outline-primary ">
               {r.picture ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={r.picture} alt="" loading="lazy" className="aspect-[3/2] w-full rounded-md object-cover object-[50%_20%]" />

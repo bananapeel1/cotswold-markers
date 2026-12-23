@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { Marker } from "@/data/types";
+import { patientFetch } from "@/lib/patientFetch";
 
 export default function MarkerHeader({ marker }: { marker: Marker }) {
   const [scanCount, setScanCount] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch("/api/scan")
+    patientFetch("/api/scan")
       .then((r) => r.json())
       .then((data) => {
         const count = data.counts?.[marker.id] || 0;

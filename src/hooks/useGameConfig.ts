@@ -16,6 +16,7 @@ import {
   type Badge,
 } from "@/lib/badges";
 import { RANKS, XP_VALUES, type Rank, type XPValues } from "@/lib/xp";
+import { patientFetch } from "@/lib/patientFetch";
 
 interface ClientGameConfig {
   badges: Badge[];
@@ -40,7 +41,7 @@ let configPromise: Promise<ClientGameConfig> | null = null;
 
 function fetchGameConfig(): Promise<ClientGameConfig> {
   if (!configPromise) {
-    configPromise = fetch("/api/game-config")
+    configPromise = patientFetch("/api/game-config")
       .then((res) => {
         if (!res.ok) throw new Error(`game-config ${res.status}`);
         return res.json();

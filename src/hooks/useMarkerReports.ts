@@ -3,13 +3,14 @@
 import { useState, useEffect, useCallback } from "react";
 import type { MarkerReport, MarkerIssueType } from "@/data/types";
 import { auth } from "@/lib/firebase-client";
+import { patientFetch } from "@/lib/patientFetch";
 
 export function useMarkerReports(markerId: string) {
   const [reports, setReports] = useState<MarkerReport[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`/api/marker-reports?markerId=${markerId}`)
+    patientFetch(`/api/marker-reports?markerId=${markerId}`)
       .then((r) => r.json())
       .then((data) => setReports(data.reports || []))
       .catch(() => setReports([]))

@@ -111,7 +111,7 @@ export default function TrailConditions({ markerId }: { markerId: string }) {
             Report
           </button>
         ) : (
-          <Link
+          <Link prefetch={false}
             href="/login"
             onClick={(e) => e.stopPropagation()}
             className="text-[11px] font-bold text-primary bg-primary-fixed px-3 py-1 rounded-full"

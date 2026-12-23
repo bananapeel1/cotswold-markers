@@ -12,6 +12,7 @@ import { seasonFor } from "@/lib/markerPainting";
 import { useWeather } from "@/hooks/useWeather";
 import { emptyWalk, readWalk, subscribeWalk, writeWalk } from "@/lib/walkMemory";
 import { areSaved, canSave, groundUrl, saveMarkers } from "@/lib/saveMarkers";
+import { patientFetch } from "@/lib/patientFetch";
 
 const NAMES: Record<Heading, string> = { bath: "Bath", campden: "Chipping Campden" };
 
@@ -100,7 +101,7 @@ export default function NextLegCard({
 
   useEffect(() => {
     let live = true;
-    fetch(groundUrl(markerId))
+    patientFetch(groundUrl(markerId))
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => live && setGround(d?.ground ?? null))
       .catch(() => live && setGround(null));

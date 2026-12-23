@@ -42,7 +42,16 @@ export default function MarkerMap({
     // weak signal.
     const start = async () => {
       observer?.disconnect();
-      const mapboxgl = (await import("mapbox-gl")).default;
+      const load = async (tries = 3): Promise<Mapbox> => {
+        try {
+          return (await import("mapbox-gl")).default;
+        } catch (e) {
+          if (!tries || cancelled) throw e;
+          await new Promise((r) => setTimeout(r, 2500));
+          return load(tries - 1);
+        }
+      };
+      const mapboxgl = await load();
       if (cancelled || !mapContainer.current) return;
       mapboxgl.accessToken = token;
       build(mapboxgl, mapContainer.current);
