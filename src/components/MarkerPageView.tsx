@@ -4,16 +4,16 @@ import type { Marker } from "@/data/types";
 import type { DemoSponsor } from "@/data/demoSponsors";
 import SupporterCard from "@/components/SupporterCard";
 import { getBusinessesForMarker } from "@/data/businesses";
-import { getStoriesForMarker } from "@/data/stories";
+import { getStories } from "@/data/stories";
 import { getPOIs, getPOIsForMarker } from "@/data/pois";
 import { getSiteContent } from "@/data/siteContent";
 import TopNav from "@/components/TopNav";
 import MarkerHeader from "@/components/MarkerHeader";
 import MarkerMap from "@/components/MarkerMap";
 import ContextualPrompts from "@/components/ContextualPrompts";
-import NextLegCard from "@/components/NextLegCard";
+import NextStops from "@/components/NextStops";
 import { nextLegs } from "@/lib/nextLeg";
-import { legWalks } from "@/lib/legWalk";
+import { servicesAhead } from "@/lib/legWalk";
 import RewardCard from "@/components/RewardCard";
 import StoryTabs from "@/components/StoryTabs";
 import ScanTracker from "@/components/ScanTracker";
@@ -48,10 +48,10 @@ export default async function MarkerPageView({
   supporter?: DemoSponsor;
   preview?: boolean;
 }) {
-  const [businesses, stories, allMarkers, pois, allPois, misc] =
+  const [businesses, allStories, allMarkers, pois, allPois, misc] =
     await Promise.all([
       getBusinessesForMarker(marker.id),
-      getStoriesForMarker(marker.id),
+      getStories(),
       getMarkers(),
       getPOIsForMarker(marker.id),
       getPOIs(),
@@ -84,7 +84,12 @@ export default async function MarkerPageView({
     : null;
 
   const legs = nextLegs(marker, allMarkers);
-  const walks = legWalks(marker, allMarkers, legs, allPois);
+  const stories = allStories.filter((s) => s.markerIds.includes(marker.id));
+  const storyAhead = Object.fromEntries([legs.bath, legs.campden].flatMap((l) => {
+    const id = l?.ahead[0].id;
+    const story = id && allStories.find((s) => !s.isHidden && s.markerIds.includes(id));
+    return story ? [[id, story.title]] : [];
+  }));
   const painting = paintingView(marker.shortCode);
 
   return (
@@ -183,14 +188,15 @@ export default async function MarkerPageView({
           afterImage={marker.seasonAfterImage}
         />
 
-        {/* 7.4 The walk to the next marker: a painted strip map with times and what they'll pass */}
-        <NextLegCard
+        {/* 7.4 The next three posts: how far, how long and what is there */}
+        <NextStops
           markerId={marker.id}
           name={marker.name}
           lat={marker.latitude}
           lng={marker.longitude}
           legs={legs}
-          walks={walks}
+          services={servicesAhead(allMarkers, legs, allPois)}
+          stories={storyAhead}
           preview={preview}
         />
 
