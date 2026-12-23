@@ -294,6 +294,21 @@ export default function StoryForm({
             </p>
           </div>
 
+          {/* Read more */}
+          <div>
+            <label htmlFor="story-more" className="block text-xs font-bold text-on-surface-variant mb-1.5">
+              Read more
+            </label>
+            <textarea
+              id="story-more"
+              value={draft.more || ""}
+              onChange={(e) => updateDraft("more", e.target.value)}
+              rows={5}
+              placeholder="The longer version, folded under the story (optional)"
+              className="w-full px-4 py-2.5 rounded-xl bg-surface-container-low border border-outline-variant/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+
           {/* Trail Secret */}
           <div>
             <label className="block text-xs font-bold text-on-surface-variant mb-1.5">

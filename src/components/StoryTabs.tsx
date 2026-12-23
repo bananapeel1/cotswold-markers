@@ -4,18 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Story } from "@/data/types";
 import { useUserScans } from "@/hooks/useUserScans";
+import { storyCategory } from "@/lib/storyCategories";
 import AudioPlayer from "./AudioPlayer";
-
-const CATEGORY_CONFIG: Record<string, { label: string; icon: string }> = {
-  history: { label: "History", icon: "castle" },
-  nature: { label: "Nature", icon: "eco" },
-  legend: { label: "Legend", icon: "auto_awesome" },
-  local: { label: "Local", icon: "location_city" },
-  geology: { label: "Geology", icon: "terrain" },
-  culture: { label: "Culture", icon: "theater_comedy" },
-  heritage: { label: "Heritage", icon: "museum" },
-  folklore: { label: "Folklore", icon: "candle" },
-};
 
 export default function StoryTabs({ stories }: { stories: Story[] }) {
   const categories = [...new Set(stories.map((s) => s.category))];
@@ -25,7 +15,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
   if (stories.length === 0) return null;
 
   const activeStory = stories.find((s) => s.category === activeTab) || stories[0];
-  const config = CATEGORY_CONFIG[activeStory.category] || { label: activeStory.category, icon: "menu_book" };
+  const config = storyCategory(activeStory.category);
   const isLocked = activeStory.isHidden && !activeStory.markerIds.some(id => scannedMarkerIds.includes(id));
 
   return (
@@ -39,7 +29,7 @@ export default function StoryTabs({ stories }: { stories: Story[] }) {
       {categories.length > 1 && (
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
           {categories.map((cat) => {
-            const cfg = CATEGORY_CONFIG[cat] || { label: cat, icon: "menu_book" };
+            const cfg = storyCategory(cat);
             const isActive = activeTab === cat;
             return (
               <button

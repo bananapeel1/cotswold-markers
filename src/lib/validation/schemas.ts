@@ -181,6 +181,7 @@ export const storySchema = z.object({
   title: z.string().min(1, "Title is required"),
   summary: z.string().min(1, "Summary is required — it becomes the page description"),
   body: z.string().min(1, "Body is required"),
+  more: z.string().optional(),
   category: z.enum(STORY_CATEGORIES),
   imageUrl: z.string().nullable().optional(),
   attribution: z.string().nullable().optional(),

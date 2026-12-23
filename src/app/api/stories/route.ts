@@ -41,6 +41,7 @@ export async function POST(request: NextRequest) {
     markerIds: story.markerIds || [],
     ...(story.audioUrl ? { audioUrl: story.audioUrl } : {}),
     ...(story.isHidden !== undefined ? { isHidden: story.isHidden } : {}),
+    ...(story.more ? { more: story.more } : {}),
     ...(story.trailSecret ? { trailSecret: story.trailSecret } : {}),
   };
 

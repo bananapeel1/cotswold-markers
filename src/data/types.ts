@@ -91,6 +91,8 @@ export interface Story {
   title: string;
   summary: string;
   body: string;
+  /** The longer version, folded under the story */
+  more?: string;
   category: StoryCategory;
   imageUrl: string | null;
   attribution: string | null;

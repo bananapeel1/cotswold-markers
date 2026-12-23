@@ -1,21 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { ReadMore, StorySources, StoryText, StoryTitle } from "@/components/StoryExtras";
 import type { Story } from "@/data/types";
 import { createPaintEngine, type PaintEngine } from "@/lib/paintEngine";
 import { storyFiles, type StoryPainting } from "@/lib/storyPaintings";
 
 /**
  * A story with its scene painted: it opens in ink, and the colour runs in by
- * itself. The other stories at the same post follow, folded.
+ * itself.
  */
 export default function PaintedStory({
-  story, painting, others,
+  story, painting,
 }: {
-  story: Pick<Story, "title" | "body" | "attribution">;
+  story: Pick<Story, "title" | "body" | "more" | "attribution">;
   painting: StoryPainting;
-  others: Pick<Story, "id" | "title" | "summary">[];
 }) {
   const [tries, setTries] = useState(0);
   const [state, setState] = useState<"ink" | "painted" | "failed">("ink");
@@ -78,34 +77,14 @@ export default function PaintedStory({
 
       <div className="p-5">
         <p className="text-sm font-bold text-secondary">{painting.when}</p>
-        <h1 id="painted-story" className="mt-1 font-headline text-2xl font-extrabold leading-tight text-primary">{story.title}</h1>
-        {story.body.split(/\n\n+/).map((p) => (
-          <p key={p} className="mt-3 text-base leading-relaxed text-on-surface">{p}</p>
-        ))}
-        <p className="mt-4 text-xs leading-relaxed text-secondary">
-          {painting.note}{story.attribution && ` ${story.attribution}`}
-        </p>
+        <StoryTitle id="painted-story">{story.title}</StoryTitle>
+        <StoryText body={story.body} />
+        <p className="mt-4 text-xs leading-relaxed text-secondary">{painting.note}</p>
         <p role="status" className="sr-only">{painted ? "The picture is in colour." : state === "failed" ? "The colour didn't load." : ""}</p>
       </div>
 
-      {others.length > 0 && (
-        <details className="group border-t border-outline-variant/30 [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between px-5 text-sm font-bold text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary">
-            {others.length === 1 ? "One more story here" : `${others.length} more stories here`}
-            <span aria-hidden="true" className="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
-          </summary>
-          <ul className="space-y-5 px-5 pb-5 pt-1">
-            {others.map((o) => (
-              <li key={o.id}>
-                <Link prefetch={false} href={`/story/${o.id}`} className="group/story block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
-                  <span className="block font-headline text-base font-bold leading-snug group-hover/story:underline">{o.title}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-secondary">{o.summary}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <ReadMore text={story.more} />
+      <StorySources text={story.attribution} />
     </section>
   );
 }
