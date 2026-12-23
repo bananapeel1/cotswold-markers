@@ -12,6 +12,8 @@ import MarkerHeader from "@/components/MarkerHeader";
 import MarkerMap from "@/components/MarkerMap";
 import TrailProgress from "@/components/TrailProgress";
 import ContextualPrompts from "@/components/ContextualPrompts";
+import NextLegCard from "@/components/NextLegCard";
+import { nextLegs, NETWORKS } from "@/lib/nextLeg";
 import RewardCard from "@/components/RewardCard";
 import StoryTabs from "@/components/StoryTabs";
 import ScanTracker from "@/components/ScanTracker";
@@ -88,6 +90,7 @@ export default async function MarkerPageView({
       : null;
   }
 
+  const legs = nextLegs(marker, allMarkers);
 
   return (
     <>
@@ -143,11 +146,21 @@ export default async function MarkerPageView({
           />
         )}
 
+        {/* 2c. The walk to the next marker: when they'd arrive, light, climb, ground, signal */}
+        <NextLegCard
+          markerId={marker.id}
+          lat={marker.latitude}
+          lng={marker.longitude}
+          legs={legs}
+          networks={NETWORKS}
+          preview={preview}
+        />
+
         {/* 3. Rewards — above the fold */}
         <RewardCard teaser={misc.rewardsTeaser} />
 
         {/* 4. What's Next */}
-        <TrailProgress currentMarker={marker} upcomingMarkers={upcomingMarkers} />
+        <TrailProgress currentMarker={marker} upcomingMarkers={upcomingMarkers} legs={legs.bath?.ahead} />
 
         {/* 5. Discovery — weather-aware (client wrapper provides weather) */}
         <MarkerPageClient lat={marker.latitude} lng={marker.longitude}>

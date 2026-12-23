@@ -207,3 +207,24 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* "Your next leg": the walker you drag along the hill (src/components/LegScene.tsx).
+   The thumb is invisible but finger sized; the drawing shows the real one. */
+.leg-range {
+  appearance: none;
+  background: transparent;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.leg-range:active { cursor: grabbing; }
+.leg-range:focus { outline: none; }
+.leg-range::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.leg-range::-moz-range-track { height: 100%; background: transparent; }
+.leg-range::-webkit-slider-thumb { appearance: none; width: 48px; height: 100%; background: transparent; }
+.leg-range::-moz-range-thumb { width: 48px; height: 100%; border: 0; background: transparent; }
+.leg-range:focus-visible ~ .leg-walker .leg-dot { outline: 3px solid #fff; outline-offset: 3px; }
+@keyframes leg-star { 50% { opacity: 0.25; } }
+.leg-star { animation: leg-star 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .leg-star { animation: none; }
+}

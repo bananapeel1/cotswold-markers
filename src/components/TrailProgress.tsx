@@ -1,22 +1,19 @@
 import Link from "next/link";
 import { Marker } from "@/data/types";
+import type { Leg } from "@/lib/nextLeg";
+import { duration, miles } from "@/lib/legTiming";
 
 interface TrailProgressProps {
   currentMarker: Marker;
   upcomingMarkers: Marker[];
-}
-
-function formatWalkTime(miles: number): string {
-  const hours = miles / 2.5; // average walking pace
-  if (hours < 1) return `${Math.round(hours * 60)} min`;
-  const h = Math.floor(hours);
-  const m = Math.round((hours - h) * 60);
-  return m > 0 ? `${h}h ${m}min` : `${h}h`;
+  /** Measured walks to the upcoming markers, where known. */
+  legs?: Leg[];
 }
 
 export default function TrailProgress({
   currentMarker,
   upcomingMarkers,
+  legs = [],
 }: TrailProgressProps) {
   const stops = [currentMarker, ...upcomingMarkers.slice(0, 2)];
 
@@ -24,7 +21,7 @@ export default function TrailProgress({
     <section className="bg-surface-container-low rounded-md p-6 mx-4">
       <h3 className="font-headline font-bold text-lg mb-6 flex items-center gap-2">
         <span aria-hidden="true" className="material-symbols-outlined text-primary">alt_route</span>
-        What&apos;s Next
+        What&apos;s Next, towards Bath
       </h3>
 
       <div className="space-y-0 mb-3">
@@ -33,6 +30,7 @@ export default function TrailProgress({
           const isLast = i === stops.length - 1;
           // Round to 0.1 mi: subtracting decimal miles can give 3.4000000000000004
           const distance = Math.round((stop.trailMile - currentMarker.trailMile) * 10) / 10;
+          const leg = legs.find((l) => l.id === stop.id);
 
           return (
             <div key={stop.id} className="relative pl-8 pb-6 last:pb-0">
@@ -54,9 +52,9 @@ export default function TrailProgress({
                   <p className="text-sm text-secondary">You are here · Mile {stop.trailMile} · {stop.elevation_m}m</p>
                 ) : (
                   <p className="text-sm text-secondary flex items-center gap-2">
-                    <span>{distance} mi</span>
+                    <span>{leg ? miles(leg.km) : `${distance} mi`}</span>
                     <span className="text-tertiary font-bold">
-                      ~{formatWalkTime(distance)}
+                      ~{duration(leg ? leg.minutes : distance * 24)}
                     </span>
                     {stop.elevation_m !== undefined && currentMarker.elevation_m !== undefined && (
                       <span className="text-tertiary">

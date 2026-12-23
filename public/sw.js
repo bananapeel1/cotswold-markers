@@ -2,6 +2,8 @@ const CACHE_NAME = "trailtap-v7";
 const DATA_CACHE = "trailtap-data-v7";
 const MAP_CACHE = "trailtap-maps-v1";
 const API_CACHE = "trailtap-api-v7";
+// Markers the walker saved for later (src/lib/saveMarkers.ts writes it)
+const SAVED_CACHE = "trailtap-saved-v1";
 const SYNC_STORE = "trailtap-pending-scans";
 
 // Max map tiles to cache (prevent unbounded growth)
@@ -23,6 +25,7 @@ const CACHEABLE_API_PATHS = [
   "/api/user/scans",
   "/api/markers",
   "/api/pois",
+  "/api/ground",
 ];
 
 self.addEventListener("install", (event) => {
@@ -42,7 +45,8 @@ self.addEventListener("activate", (event) => {
               k !== CACHE_NAME &&
               k !== DATA_CACHE &&
               k !== MAP_CACHE &&
-              k !== API_CACHE
+              k !== API_CACHE &&
+              k !== SAVED_CACHE
           )
           .map((k) => caches.delete(k))
       )
@@ -239,6 +243,18 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Icon font (Google Fonts): the network as usual, the saved copy when offline
+  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
+    event.respondWith(
+      fetch(event.request).catch(async () => {
+        const cached = await caches.match(event.request.url, { cacheName: SAVED_CACHE, ignoreVary: true });
+        if (cached) return cached;
+        throw new Error("offline and not cached");
+      })
+    );
+    return;
+  }
+
   // API responses: network-first with cache fallback (community stats, scan counts, user scans)
   if (CACHEABLE_API_PATHS.some((p) => url.pathname.startsWith(p))) {
     event.respondWith(
@@ -297,6 +313,15 @@ self.addEventListener("fetch", (event) => {
         .catch(async () => {
           const cached = await caches.match(event.request);
           if (cached) return cached;
+          // A marker saved earlier was stored without the ?source=nfc that a
+          // tap adds. Page loads only: in-app links ask for another format.
+          if (event.request.mode === "navigate" && url.pathname.startsWith("/m/")) {
+            const saved = await caches.match(url.origin + "/m/" + url.pathname.slice(3).toUpperCase(), {
+              cacheName: SAVED_CACHE,
+              ignoreVary: true,
+            });
+            if (saved) return saved;
+          }
           throw new Error("offline and not cached");
         })
     );
@@ -306,7 +331,7 @@ self.addEventListener("fetch", (event) => {
   // Static assets (JS, CSS, fonts, images): cache-first
   if (
     url.pathname.startsWith("/_next/") ||
-    url.pathname.match(/\.(js|css|woff2?|png|jpg|svg|ico)$/)
+    url.pathname.match(/\.(js|css|woff2?|png|jpg|webp|svg|ico)$/)
   ) {
     event.respondWith(
       caches.match(event.request).then(

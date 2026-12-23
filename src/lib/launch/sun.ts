@@ -21,10 +21,10 @@ const eclipticLongitude = (M: number) =>
 const declination = (l: number) => Math.asin(Math.sin(OBL) * Math.sin(l));
 const rightAscension = (l: number) => Math.atan2(Math.sin(l) * Math.cos(OBL), Math.cos(l));
 
-/** The sun's altitude in degrees at a moment. */
-export function sunAltitude(date: Date): number {
-  const lw = rad * -LNG;
-  const phi = rad * LAT;
+/** The sun's altitude in degrees at a moment, at Chipping Campden unless told otherwise. */
+export function sunAltitude(date: Date, lat = LAT, lng = LNG): number {
+  const lw = rad * -lng;
+  const phi = rad * lat;
   const d = toDays(date);
   const L = eclipticLongitude(meanAnomaly(d));
   const dec = declination(L);
@@ -32,11 +32,11 @@ export function sunAltitude(date: Date): number {
   return Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H)) / rad;
 }
 
-/** Sunrise, sunset and civil dawn and dusk for a YYYY-MM-DD day. */
-export function sunTimes(day: string) {
+/** Sunrise, sunset and civil dawn and dusk for a YYYY-MM-DD day, at Chipping Campden unless told otherwise. */
+export function sunTimes(day: string, lat = LAT, lng = LNG) {
   const date = new Date(`${day}T12:00:00Z`);
-  const lw = rad * -LNG;
-  const phi = rad * LAT;
+  const lw = rad * -lng;
+  const phi = rad * lat;
   const d = toDays(date);
   const J0 = 0.0009;
   const n = Math.round(d - J0 - lw / (2 * PI));
