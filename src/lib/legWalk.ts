@@ -3,7 +3,6 @@ import profile from "@/data/trail-profile.json";
 import land from "@/data/trail-landscape.json";
 import { profileIndex, type Heading, type NextLegs } from "@/lib/nextLeg";
 import { miles, paceAlong } from "@/lib/legTiming";
-import { haversineDistance } from "@/lib/geo";
 import { SERVICES, onMap, type StopKind } from "@/lib/way";
 
 /** What a walker passes between two markers, in order. Server only, like nextLeg: the page gets the small result. */
@@ -122,17 +121,4 @@ export function legWalks(marker: Marker, markers: Marker[], legs: NextLegs, pois
     if (next) out[heading] = walkBetween(here, profileIndex(next.latitude, next.longitude)!, pois);
   }
   return out;
-}
-
-export type Service = keyof typeof SERVICES;
-const CLOSE_MILES = 0.25;
-/** What is about five minutes or less from each of the next posts, both ways. */
-export function servicesAhead(markers: Marker[], legs: NextLegs, pois: POI[]): Record<string, Service[]> {
-  const ids = new Set([legs.bath, legs.campden].flatMap((l) => l?.ahead.map((a) => a.id) ?? []));
-  return Object.fromEntries(
-    markers.filter((m) => ids.has(m.id)).map((m) => {
-      const near = new Set<string>(pois.filter((p) => haversineDistance(m.latitude, m.longitude, p.latitude, p.longitude) <= CLOSE_MILES).map((p) => p.type));
-      return [m.id, (Object.keys(SERVICES) as Service[]).filter((k) => near.has(k))];
-    })
-  );
 }

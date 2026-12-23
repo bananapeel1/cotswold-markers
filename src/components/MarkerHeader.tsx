@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Marker } from "@/data/types";
 import { patientFetch } from "@/lib/patientFetch";
 
-export default function MarkerHeader({ marker, brief = false }: { marker: Marker; /** Leave the description to the story below */ brief?: boolean }) {
+export default function MarkerHeader({ marker }: { marker: Marker }) {
   const [scanCount, setScanCount] = useState<number | null>(null);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function MarkerHeader({ marker, brief = false }: { marker: Marker
       {marker.subtitle && (
         <p className="mt-2 font-headline text-lg font-bold text-secondary">{marker.subtitle}</p>
       )}
-      {!brief && marker.description && (
+      {marker.description && (
         <p className="mt-3 text-base leading-relaxed text-on-surface">{marker.description}</p>
       )}
       {scanCount !== null && scanCount > 0 && (

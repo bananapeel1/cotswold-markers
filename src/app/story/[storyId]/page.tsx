@@ -4,6 +4,9 @@ import Image from "next/image";
 import { getStories, getStoryById } from "@/data/stories";
 import { getMarkers } from "@/data/markers";
 import AudioPlayer from "@/components/AudioPlayer";
+import PaintedStory from "@/components/PaintedStory";
+import TopNav from "@/components/TopNav";
+import { paintedStory } from "@/lib/storyPaintings";
 
 const CATEGORY_ICONS: Record<string, string> = {
   history: "architecture",
@@ -48,6 +51,31 @@ export default async function StoryPage({
   const linkedMarkers = allMarkers.filter((m) =>
     story.markerIds.includes(m.id)
   );
+
+  const told = paintedStory([story]);
+  if (told) {
+    const post = linkedMarkers[0];
+    const others = post
+      ? (await getStories()).filter((s) => s.id !== story.id && !s.isHidden && s.markerIds.includes(post.id))
+      : [];
+    const back = { href: post ? `/m/${post.shortCode}` : "/", name: post ? post.name : "Home" };
+    return (
+      <>
+        <TopNav />
+        <main className="mx-auto w-full max-w-2xl space-y-4 pb-16 pt-20">
+          <Link href={back.href} className="mx-4 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-bold text-primary focus-visible:outline-2 focus-visible:outline-primary">
+            <span aria-hidden="true" className="material-symbols-outlined text-lg">arrow_back</span>
+            {back.name}
+          </Link>
+          <PaintedStory
+            story={{ title: story.title, body: story.body, attribution: story.attribution }}
+            painting={told.painting}
+            others={others.map(({ id, title, summary }) => ({ id, title, summary }))}
+          />
+        </main>
+      </>
+    );
+  }
 
   const categoryIcon = CATEGORY_ICONS[story.category] || "menu_book";
 

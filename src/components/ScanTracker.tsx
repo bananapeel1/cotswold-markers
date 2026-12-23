@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
 import { useUserScans } from "@/hooks/useUserScans";
 import { useGameConfig } from "@/hooks/useGameConfig";
 import { useWeather } from "@/hooks/useWeather";
@@ -109,8 +108,7 @@ export default function ScanTracker({
 
   return (
     <section className="mx-4 space-y-4">
-      {/* On the page itself, not in here: this section can be folded away */}
-      {newBadges.length > 0 && createPortal(<ConfettiCelebration />, document.body)}
+      {newBadges.length > 0 && <ConfettiCelebration />}
       {/* New badge celebration */}
       {newBadges.length > 0 && (
         <div className="bg-primary text-on-primary rounded-md p-6 text-center animate-fade-in-up">
@@ -136,14 +134,15 @@ export default function ScanTracker({
       )}
 
       {/* Floating scan toast */}
-      {justScanned && newBadges.length === 0 && createPortal(<ScanToast markerName={markerName} />, document.body)}
-      {justScanned && newBadges.length > 0 && createPortal(
+      {justScanned && newBadges.length === 0 && (
+        <ScanToast markerName={markerName} />
+      )}
+      {justScanned && newBadges.length > 0 && (
         <ScanToast
           markerName={markerName}
           badgeName={getBadgeById(newBadges[0])?.name}
           badgeIcon={getBadgeById(newBadges[0])?.icon}
-        />,
-        document.body
+        />
       )}
 
       {/* Segment completion */}

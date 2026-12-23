@@ -5,27 +5,14 @@ import type { TrailConditionReport, TrailConditionType } from "@/data/types";
 import { auth } from "@/lib/firebase-client";
 import { patientFetch } from "@/lib/patientFetch";
 
-// Two places on a page can show these: one request serves both
-const asking = new Map<string, Promise<TrailConditionReport[]>>();
-function askOnce(markerId: string) {
-  let answer = asking.get(markerId);
-  if (!answer) {
-    answer = patientFetch(`/api/trail-conditions?markerId=${markerId}`)
-      .then((r) => r.json())
-      .then((data) => data.conditions || [])
-      .finally(() => asking.delete(markerId));
-    asking.set(markerId, answer);
-  }
-  return answer;
-}
-
 export function useTrailConditions(markerId: string) {
   const [conditions, setConditions] = useState<TrailConditionReport[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    askOnce(markerId)
-      .then(setConditions)
+    patientFetch(`/api/trail-conditions?markerId=${markerId}`)
+      .then((r) => r.json())
+      .then((data) => setConditions(data.conditions || []))
       .catch(() => setConditions([]))
       .finally(() => setLoading(false));
   }, [markerId]);

@@ -1,34 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Story } from "@/data/types";
 import { createPaintEngine, type PaintEngine } from "@/lib/paintEngine";
-import { isPainted, rememberPainted } from "@/lib/paintedMarkers";
 import { storyFiles, type StoryPainting } from "@/lib/storyPaintings";
 
-const never = () => () => {};
-const fromTap = () => {
-  const source = new URLSearchParams(window.location.search).get("source");
-  return source === "nfc" || source === "qr";
-};
-
 /**
- * What happened at this post, painted. The scene waits in ink; a tap of the
- * plate brings the day back in colour. The other stories here follow, folded.
+ * A story with its scene painted: it opens in ink, and the colour runs in by
+ * itself. The other stories at the same post follow, folded.
  */
 export default function PaintedStory({
-  markerId, story, painting, others, preview = false,
+  story, painting, others,
 }: {
-  markerId: string;
   story: Pick<Story, "title" | "body" | "attribution">;
   painting: StoryPainting;
   others: Pick<Story, "id" | "title" | "summary">[];
-  preview?: boolean;
 }) {
-  const tapped = useSyncExternalStore(never, fromTap, () => false);
-  const known = useSyncExternalStore(never, () => preview || isPainted(markerId), () => false);
-  const [asked, setAsked] = useState(0);
+  const [tries, setTries] = useState(0);
   const [state, setState] = useState<"ink" | "painted" | "failed">("ink");
   const [plain, setPlain] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -45,24 +34,18 @@ export default function PaintedStory({
     };
   }, []);
 
-  const wanted = asked > 0 || tapped || known;
-  // Known already: open in colour. A tap or a press always gets the show.
-  const atOnce = known && !tapped && !asked;
   useEffect(() => {
-    if (!wanted) return;
     let live = true;
     const paint = async () => {
-      if (engine.current) await engine.current.show({ ink, mask, colour }, atOnce ? "at-once" : "flood");
+      if (engine.current) await engine.current.show({ ink, mask, colour }, "flood");
       else setPlain(true);
-      if (!live) return;
-      setState("painted");
-      if (tapped && !preview) rememberPainted(markerId);
+      if (live) setState("painted");
     };
     paint().catch(() => live && setState("failed"));
     return () => {
       live = false;
     };
-  }, [wanted, asked, atOnce, tapped, preview, markerId, ink, mask, colour]);
+  }, [tries, ink, mask, colour]);
 
   const painted = state === "painted";
   const picture = "absolute inset-0 h-full w-full";
@@ -79,23 +62,23 @@ export default function PaintedStory({
           )}
           <canvas ref={canvas} width={1200} height={800} aria-hidden="true" className={`${picture} ${painted && !plain ? "" : "invisible"}`} />
         </div>
-        {(state === "failed" || !wanted) && (
+        {state === "failed" && (
           <button
             type="button"
             onClick={() => {
               setState("ink");
-              setAsked((n) => n + 1);
+              setTries((n) => n + 1);
             }}
             className="absolute bottom-3 right-3 min-h-11 rounded-full bg-primary px-4 text-xs font-bold text-on-primary shadow-ambient hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            {state === "failed" ? "Try again" : "See it in colour"}
+            Try the colour again
           </button>
         )}
       </div>
 
       <div className="p-5">
         <p className="text-sm font-bold text-secondary">{painting.when}</p>
-        <h3 id="painted-story" className="mt-1 font-headline text-2xl font-extrabold leading-tight text-primary">{story.title}</h3>
+        <h1 id="painted-story" className="mt-1 font-headline text-2xl font-extrabold leading-tight text-primary">{story.title}</h1>
         {story.body.split(/\n\n+/).map((p) => (
           <p key={p} className="mt-3 text-base leading-relaxed text-on-surface">{p}</p>
         ))}

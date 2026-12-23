@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import type { Heading, NextLegs } from "@/lib/nextLeg";
+import { pickHeading, type Heading, type NextLegs } from "@/lib/nextLeg";
 import {
-  arrival, climbText, clock, daylight, duration, groundText, miles, type Ground,
+  afterTap, arrival, climbText, clock, daylight, duration, groundText, miles, type Ground,
 } from "@/lib/legTiming";
 import FurtherOn from "@/components/FurtherOn";
 import LegStrip from "@/components/LegStrip";
 import type { Walk } from "@/lib/legWalk";
 import { seasonFor } from "@/lib/markerPainting";
 import { useWeather } from "@/hooks/useWeather";
-import { useWalk } from "@/hooks/useWalk";
-import { writeWalk } from "@/lib/walkMemory";
-import { groundUrl } from "@/lib/saveMarkers";
+import { emptyWalk, readWalk, subscribeWalk, writeWalk } from "@/lib/walkMemory";
+import { areSaved, canSave, groundUrl, saveMarkers } from "@/lib/saveMarkers";
 import { patientFetch } from "@/lib/patientFetch";
 
 const NAMES: Record<Heading, string> = { bath: "Bath", campden: "Chipping Campden" };
@@ -56,17 +55,49 @@ export default function NextLegCard({
   preview?: boolean;
 }) {
   const now = useSyncExternalStore(everyHalfMinute, tick, () => 0);
+  const memory = useSyncExternalStore(subscribeWalk, readWalk, emptyWalk);
   const weather = useWeather(lat, lng);
   const [ground, setGround] = useState<Ground | null | undefined>(undefined);
 
-  const { memory, heading, saved } = useWalk(markerId, legs, preview);
+  // A real tap teaches pace and direction. Opening the page from a link doesn't.
+  useEffect(() => {
+    if (preview) return;
+    const source = new URLSearchParams(window.location.search).get("source");
+    if (source !== "nfc" && source !== "qr") return;
+    const before = readWalk();
+    const after = afterTap(before, markerId, legs, Date.now());
+    if (after !== before) writeWalk(after);
+  }, [markerId, legs, preview]);
+
+  const heading = pickHeading(legs, memory.heading) ?? "bath";
   const ahead = legs[heading]?.ahead;
+  const next = ahead?.map((l) => `${l.id} ${l.shortCode}`).join();
+  const [saved, setSaved] = useState(false);
   const fold = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     try {
       if (fold.current && localStorage.getItem(FOLD)) fold.current.open = false;
     } catch {}
   }, []);
+
+  // They are out walking once they tap a plate: keep the next few posts, in case the signal goes.
+  useEffect(() => {
+    if (!next || !canSave()) return;
+    const posts = next.split(",").map((s) => ({ id: s.split(" ")[0], shortCode: s.split(" ")[1] }));
+    const source = new URLSearchParams(window.location.search).get("source");
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const keep = !preview && (source === "nfc" || source === "qr") && !connection?.saveData;
+    let live = true;
+    const check = () => areSaved(posts.map((p) => p.shortCode)).then((yes) => (live && setSaved(yes), yes));
+    // After the page itself has loaded
+    const t = setTimeout(() => {
+      check().then((yes) => (yes || !keep ? undefined : saveMarkers(posts).then(check))).catch(() => {});
+    }, 4000);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [next, preview]);
 
   useEffect(() => {
     let live = true;
